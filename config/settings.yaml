@@ -46,5 +46,9 @@ published_bands:
   "Much better than expected": favourable
   "Inside control limits": within
 
+# Only catalogue measures with these access values count as "missing" in the grid.
+# Prototype uses public data only; add "Model NHS login" etc. when closed data is in scope.
+missing_access: [Public]
+
 # Families (catalogue clusters) left out of the "flagging vs unknown" headline.
 headline_exclude_families: [J, Q]   # J regulatory and governance, Q population and case mix

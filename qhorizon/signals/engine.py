@@ -97,6 +97,9 @@ def missing(ctx, signals: pd.DataFrame) -> pd.DataFrame:
     """Catalogue measures expected for an organisation's sector with no data at all."""
     cat = ctx.catalogue
     cat = cat[cat["domain"].isin(ctx.settings["domains"]) & cat["donabedian"].isin(ctx.settings["types"])]
+    access = ctx.settings.get("missing_access")
+    if access:
+        cat = cat[cat["access"].isin(access)]
     have = set(zip(signals.get("org_code", []), signals.get("catalogue_id", [])))
     rows = []
     for _, org in ctx.organisations.iterrows():

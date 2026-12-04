@@ -124,7 +124,8 @@ with tab_overview:
                 cells.append(f'<td class="{cls}" style="background:{TINT[w]}">{" ".join(parts) or "<span class=muted>–</span>"}</td>')
         body.append("<tr>" + "".join(cells) + "</tr>")
     st.markdown(f'<table class="qh">{head1}{head2}{"".join(body)}</table>', unsafe_allow_html=True)
-    st.caption(COMBINE_NOTE + " Missing: a catalogue measure expected for this kind of organisation with no data loaded.")
+    st.caption(COMBINE_NOTE + " Missing: a catalogue measure expected for this kind of organisation with no data loaded"
+               + (f" (counting only measures with access: {', '.join(S['missing_access'])})." if S.get("missing_access") else "."))
 
     st.subheader("Explore")
     f = st.columns(4)
