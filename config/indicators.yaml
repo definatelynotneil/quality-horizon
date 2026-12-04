@@ -5,7 +5,7 @@
   name: A&E 12-hour waits from arrival (Type 1 and 2)
   set: ecds_12hr
   catalogue_id: A02
-  domain: Effectiveness
+  domain: Safety
   type: Process
   service: Emergency care
   unit: proportion
@@ -21,7 +21,7 @@
   name: Elective proportion waiting within 18 weeks
   set: nhse_gateway
   catalogue_id: B01
-  domain: Effectiveness
+  domain: Safety
   type: Process
   service: Planned care
   unit: proportion
@@ -36,7 +36,7 @@
   name: Elective proportion waiting over 52 weeks
   set: nhse_gateway
   catalogue_id: B02
-  domain: Effectiveness
+  domain: Safety
   type: Process
   service: Planned care
   unit: proportion
@@ -51,7 +51,7 @@
   name: Cancer faster diagnosis
   set: nhse_gateway
   catalogue_id: B03
-  domain: Effectiveness
+  domain: Safety
   type: Process
   service: Planned care
   unit: proportion
@@ -66,7 +66,7 @@
   name: Cancer 31-day treatment standard
   set: nhse_gateway
   catalogue_id: B05
-  domain: Effectiveness
+  domain: Safety
   type: Process
   service: Planned care
   unit: proportion
@@ -81,7 +81,7 @@
   name: Cancer 62-day combined
   set: nhse_gateway
   catalogue_id: B04
-  domain: Effectiveness
+  domain: Safety
   type: Process
   service: Planned care
   unit: proportion
@@ -96,7 +96,7 @@
   name: Diagnostics proportion waiting over 6 weeks
   set: nhse_gateway
   catalogue_id: B06
-  domain: Effectiveness
+  domain: Safety
   type: Process
   service: Planned care
   unit: proportion
@@ -111,7 +111,7 @@
   name: A&E 4-hour performance
   set: nhse_gateway
   catalogue_id: A01
-  domain: Effectiveness
+  domain: Safety
   type: Process
   service: Emergency care
   unit: proportion

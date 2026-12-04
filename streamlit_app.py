@@ -17,7 +17,7 @@ st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide"
 ICON = {"adverse": "▲", "watch": "●", "ok": "✓", "unassessed": "?", "missing": "○", "context": "·"}
 LABEL = {"adverse": "Adverse", "watch": "Watch", "ok": "OK", "unassessed": "Unassessed",
          "missing": "Missing", "context": "Context"}
-TINT = {"adverse": "#F5DED2", "watch": "#FBEBCB", "ok": "#D7E6D9", "unassessed": "#EEEEEE",
+TINT = {"adverse": "#F5DED2", "watch": "#FBEBCB", "ok": "#D7E6D9", "unassessed": "#F1E4EF",
         "missing": "#FFFFFF", "empty": "#FFFFFF"}
 
 
@@ -33,15 +33,15 @@ C = S["colours"]
 
 st.markdown(
     f"""<style>
-    h1, h2, h3 {{ color: {C['primary']}; }}
+    h1, h2, h3 {{ color: {C['heading']}; }}
     table.qh {{ border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 0.85rem; }}
-    table.qh th {{ background: {C['primary']}; color: white; padding: 6px; font-weight: 600; text-align: center; }}
-    table.qh th.row {{ text-align: left; background: #F3E8F1; color: #2B2B2B; }}
+    table.qh th {{ background: {C['heading']}; color: white; padding: 6px; font-weight: 600; text-align: center; }}
+    table.qh th.row {{ text-align: left; background: #F2F2F2; color: #2B2B2B; }}
     table.qh td {{ padding: 6px 8px; vertical-align: top; border-radius: 4px; line-height: 1.5; }}
-    table.qh td.missing {{ border: 1px dashed #BDBDBD; }}
+    table.qh td.missing {{ border: 1px dashed {C['primary']}; }}
     .qh-key span {{ margin-right: 1.2rem; font-size: 0.85rem; }}
     .adverse {{ color: {C['adverse']}; font-weight: 700; }} .watch {{ color: #8A5A00; font-weight: 700; }}
-    .ok {{ color: {C['favourable']}; }} .missing, .unassessed {{ color: #6B6B6B; }} .muted {{ color: #6B6B6B; }}
+    .ok {{ color: {C['favourable']}; }} .missing, .unassessed {{ color: {C['primary']}; }} .muted {{ color: #6B6B6B; }}
     </style>""",
     unsafe_allow_html=True,
 )
@@ -170,7 +170,8 @@ with tab_families:
             .pivot(index="org", columns="label", values="v")
 
         def colour(v):
-            return {"▲ flagging": f"background-color:{TINT['adverse']}", "✓ ok": f"background-color:{TINT['ok']}"}.get(v, "color:#8A8A8A")
+            return {"▲ flagging": f"background-color:{TINT['adverse']}", "✓ ok": f"background-color:{TINT['ok']}"}.get(
+                v, f"background-color:{TINT['unassessed']}; color:{C['primary']}")
         st.dataframe(pv.style.map(colour), width="stretch")
 
 # --------------------------------------------------------------------------- detail

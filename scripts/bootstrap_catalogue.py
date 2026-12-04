@@ -68,6 +68,7 @@ def entry(rec):
     e = {"id": iid, "name": rec["name"], "set": SET.get(src, "njr_" + ("activity" if rec["domain"] == "Context" else "outcomes")),
          "catalogue_id": catalogue_id(iid, rec), "domain": rec["domain"], "type": rec["type"], "service": SERVICE.get(iid, SERVICE[src]), "unit": unit}
     if src == "NHS England public data gateway":
+        e["domain"] = "Safety"  # waiting times are treated as safety (Neil, Dec 2026)
         e.update(polarity="lower_is_better" if iid in LOWER_IS_BETTER else "higher_is_better",
                  frequency="monthly", stale_after_days=120, national_method="comparator_gap",
                  local_method="xmr")
@@ -99,7 +100,7 @@ for r in records:
 
 ecds = {
     "id": "ae_12hr_wait", "name": "A&E 12-hour waits from arrival (Type 1 and 2)", "set": "ecds_12hr", "catalogue_id": "A02",
-    "domain": "Effectiveness", "type": "Process", "service": "Emergency care", "unit": "proportion",
+    "domain": "Safety", "type": "Process", "service": "Emergency care", "unit": "proportion",
     "polarity": "lower_is_better", "frequency": "monthly", "stale_after_days": 120,
     "national_method": "funnel_proportion", "local_method": "laney_p",
     "source": "NHS England ECDS 12-hour performance",

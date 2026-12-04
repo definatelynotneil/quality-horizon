@@ -41,7 +41,7 @@ def funnel(detail: dict, peers: pd.DataFrame, target_code: str, target_label: st
     me = pts[pts["org_code"] == target_code]
     fig.add_trace(go.Scatter(
         x=me["denominator"], y=me["rate"], mode="markers+text", name=target_label, text=[target_label] * len(me),
-        textposition="top center", marker=dict(size=13, color=colours["primary"], line=dict(color="white", width=2)),
+        textposition="top center", marker=dict(size=13, color=colours["heading"], line=dict(color="white", width=2)),
         hovertemplate=target_label + "<br>%{x:,.0f} attendances, %{y:.1%}<extra></extra>"))
     return _layout(fig, "Position against England providers (latest month)", ".0%", colours,
                    "Denominator (eligible attendances)", None)
@@ -59,9 +59,9 @@ def control_chart(dates, detail: dict, method: str, colours: dict, polarity: str
     fig.add_trace(go.Scatter(x=dates, y=[detail["centre"]] * len(dates), mode="lines", name="Centre line",
                              line=dict(color=INK, width=1), hoverinfo="skip"))
     palette = {"concern": colours["adverse"], "improvement": colours["favourable"]}
-    colour = [palette.get(lbl, colours["primary"]) for lbl in detail.get("point_labels", ["common"] * len(vals))]
+    colour = [palette.get(lbl, colours["heading"]) for lbl in detail.get("point_labels", ["common"] * len(vals))]
     fig.add_trace(go.Scatter(x=dates, y=vals, mode="lines+markers", name="Value",
-                             line=dict(color=colours["primary"], width=2),
+                             line=dict(color=colours["heading"], width=2),
                              marker=dict(size=8, color=colour, line=dict(color="white", width=1.5)),
                              hovertemplate="%{x|%b %Y}: %{y:" + (".1%" if yfmt else ".3") + "}<extra></extra>"))
     b = detail.get("baseline_points", len(dates))
@@ -80,5 +80,5 @@ def trend(series: pd.DataFrame, colours: dict, unit: str) -> go.Figure:
                                  name=series["comparator_label"].iloc[-1] or "Comparator",
                                  line=dict(color=MUTED, width=2)))
     fig.add_trace(go.Scatter(x=series["period_end"], y=series["value"], mode="lines+markers", name="Organisation",
-                             line=dict(color=colours["primary"], width=2), marker=dict(size=8)))
+                             line=dict(color=colours["heading"], width=2), marker=dict(size=8)))
     return _layout(fig, "Trend", yfmt, colours)
