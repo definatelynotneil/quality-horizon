@@ -108,6 +108,7 @@ def missing(ctx, signals: pd.DataFrame) -> pd.DataFrame:
                 "indicator_id": "", "catalogue_id": m["id"], "family": m["family"], "name": m["indicator"],
                 "domain": m["domain"], "type": m["donabedian"], "service": m["setting"],
                 "status": "missing", "national_state": "", "local_state": "", "stale": False,
-                "source": m["source"], "note": f"Access: {m['access']}. Frequency: {m['frequency']}.",
+                "source": m["source"], "note": f"Access: {m['access']}. Available to team: {m.get('available_to_team', '') or 'unknown'}. "
+                        f"Frequency: {m['frequency']}.",
             })
     return pd.DataFrame(rows)

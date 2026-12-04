@@ -250,8 +250,11 @@ with tab_coverage:
     a, b, c3 = st.columns(3)
     a.metric("Catalogue measures", len(cat))
     b.metric("With any data loaded", int((cat["organisations with data"] > 0).sum()))
-    c3.metric("Publicly available", int((cat["access"] == "Public").sum()))
-    st.dataframe(cat[["id", "indicator", "cluster", "domain", "donabedian", "source", "access", "frequency",
+    c3.metric("Available to the team, no data yet",
+              int((cat["available_to_team"].str.startswith("Yes") & (cat["organisations with data"] == 0)).sum()),
+              help="Quick wins: measures the team can already access that have no adapter yet.")
+    st.dataframe(cat[["id", "indicator", "cluster", "domain", "donabedian", "source", "access", "available_to_team",
+                      "frequency",
                       "signal_method", "organisations with data", "indicators loaded"]],
                  hide_index=True, width="stretch")
     stale = signals[signals["stale"].fillna(False).astype(bool)]

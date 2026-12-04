@@ -25,7 +25,8 @@ Tests: `pip install pytest && pytest`.
 config/
   settings.yaml        area name, adapters to run, signal thresholds, colours
   organisations.csv    organisations in scope (ODS code, sector, ICB, name aliases)
-  catalogue.csv        the measures we would like to see (160), grouped into families A–Q
+  catalogue.csv        the measures we would like to see (166), grouped into families A–Q;
+                       refresh from the shared catalogue with scripts/sync_catalogue.py
   indicators.yaml      indicators we actually have data for, each linked to a catalogue measure
 qhorizon/
   adapters/            one module per data source -> common observation table
