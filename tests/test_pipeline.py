@@ -20,3 +20,15 @@ def test_grid_counts_match_signals():
     graded = s[s["domain"].isin(["Safety", "Effectiveness", "Experience"])
                & s["type"].isin(["Structure", "Process", "Outcome"])]
     assert g["adverse"].sum() == (graded["status"] == "adverse").sum()
+
+
+def test_overview_v2_merges_unknown():
+    from qhorizon import small_multiples
+    r = pipeline.run(config.load(as_of="2026-12-04"))
+    s = r.signals
+    g = summary.grid(s, "org", ["Safety", "Effectiveness", "Experience"], ["Structure", "Process", "Outcome"])
+    v2 = small_multiples.v2_counts(g)
+    assert v2["unknown"].sum() == g["unassessed"].sum() + g["missing"].sum()
+    out = small_multiples.matrix_html(v2, "org", sorted(g["org"].unique()), ["Safety", "Effectiveness", "Experience"],
+                                      ["Structure", "Process", "Outcome"], r.ctx.settings["colours"])
+    assert "▲" not in out and "✓" not in out and "○" not in out

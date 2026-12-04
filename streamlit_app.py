@@ -9,7 +9,7 @@ import html
 import pandas as pd
 import streamlit as st
 
-from qhorizon import charts, config, pipeline, summary
+from qhorizon import charts, config, pipeline, small_multiples, summary
 from qhorizon.signals.engine import COMBINE_NOTE
 
 st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide")
@@ -76,8 +76,8 @@ st.caption(S["area_name"])
 for w in warnings:
     st.warning(w)
 
-tab_overview, tab_families, tab_detail, tab_coverage, tab_method = st.tabs(
-    ["Overview", "Families", "Indicator detail", "Coverage", "Method"])
+tab_overview, tab_overview2, tab_families, tab_detail, tab_coverage, tab_method = st.tabs(
+    ["Overview", "Overview v2", "Families", "Indicator detail", "Coverage", "Method"])
 
 
 def fmt_value(v, unit):
@@ -162,6 +162,22 @@ with tab_overview:
     if ev and ev.selection.rows:
         st.session_state["detail_key"] = table.index[ev.selection.rows[0]]
         st.info("Opened in the **Indicator detail** tab.")
+
+# --------------------------------------------------------------------------- overview v2
+with tab_overview2:
+    st.markdown(f"<style>{small_multiples.CSS}</style>", unsafe_allow_html=True)
+    st.subheader("Quality matrix at a glance")
+    st.caption("Each cell is one row × domain × Donabedian type. Bars count indicator results by status on one "
+               "scale shared by every cell, so bar lengths compare across the whole grid. Hover a cell for its counts.")
+    st.markdown(small_multiples.legend_html(C, show_closed), unsafe_allow_html=True)
+    g2 = summary.grid(view, row_col, S["domains"], S["types"])
+    v2 = small_multiples.v2_counts(g2, show_closed)
+    st.markdown(small_multiples.matrix_html(v2, row_col, sorted(view[row_col].dropna().unique()), S["domains"],
+                                            S["types"], C, show_closed), unsafe_allow_html=True)
+    st.caption("Unknown: we cannot yet say how the organisation is doing on the measure. It combines measures with "
+               "no public data loaded and measures with data where no statistical test could be applied (for example "
+               "too few time points or no comparator). Switch off \"Count missing measures\" in the sidebar to see "
+               "only results with data loaded, which also rescales the bars.")
 
 # --------------------------------------------------------------------------- families
 with tab_families:
