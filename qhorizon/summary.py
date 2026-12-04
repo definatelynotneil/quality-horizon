@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-COUNTED = ["adverse", "watch", "ok", "unassessed", "missing"]
+COUNTED = ["adverse", "watch", "ok", "unassessed", "missing", "closed"]
 
 
 def grid(signals: pd.DataFrame, row: str, domains: list[str], types: list[str]) -> pd.DataFrame:
@@ -22,7 +22,9 @@ def worst(cell: pd.Series) -> str:
             return status
     if cell.get("unassessed", 0):
         return "unassessed"
-    return "missing" if cell.get("missing", 0) else "empty"
+    if cell.get("missing", 0):
+        return "missing"
+    return "closed" if cell.get("closed", 0) else "empty"
 
 
 def families(signals: pd.DataFrame, catalogue: pd.DataFrame, exclude: list[str]) -> pd.DataFrame:

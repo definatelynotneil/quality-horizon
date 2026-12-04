@@ -33,7 +33,8 @@ Each flagged point is a *concern* or an *improvement* depending on which directi
 * **Watch**: national watch, or deteriorating locally while still within national limits. This is the early-warning group.
 * **OK**: assessed, and neither of the above.
 * **Unassessed**: data is loaded but no method can judge it (for example, a count with no benchmark).
-* **Missing**: a measure in the catalogue that this kind of organisation should have, with no data loaded.
+* **Missing**: a public measure in the catalogue that this kind of organisation should have, with no data loaded.
+* **Closed data** (⊘, hidden by default): the measure exists, but only in a closed dataset such as Model NHS, which is out of scope for the public prototype. Shown in the same plum as other unknowns, but counted separately.
 * **Out of date** (◷) is shown alongside the status when the latest period is older than the indicator's staleness rule.
 
 No method adjusts for case mix. ECDS counts are rounded to the nearest 5 by NHS England.

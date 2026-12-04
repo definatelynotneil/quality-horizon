@@ -28,7 +28,7 @@ OBSERVATION_COLUMNS = {
 }
 
 # Signal statuses, worst first. The grid colours a cell by its worst status.
-STATUSES = ["adverse", "watch", "ok", "unassessed", "missing"]
+STATUSES = ["adverse", "watch", "ok", "unassessed", "missing", "closed"]
 NATIONAL_STATES = ["adverse", "watch", "within", "favourable", "unassessed"]
 LOCAL_STATES = ["deteriorating", "improving", "stable", "unassessed"]
 

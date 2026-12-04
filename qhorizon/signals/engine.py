@@ -97,9 +97,7 @@ def missing(ctx, signals: pd.DataFrame) -> pd.DataFrame:
     """Catalogue measures expected for an organisation's sector with no data at all."""
     cat = ctx.catalogue
     cat = cat[cat["domain"].isin(ctx.settings["domains"]) & cat["donabedian"].isin(ctx.settings["types"])]
-    access = ctx.settings.get("missing_access")
-    if access:
-        cat = cat[cat["access"].isin(access)]
+    phases = ctx.settings.get("missing_phases")
     have = set(zip(signals.get("org_code", []), signals.get("catalogue_id", [])))
     rows = []
     for _, org in ctx.organisations.iterrows():
@@ -110,7 +108,8 @@ def missing(ctx, signals: pd.DataFrame) -> pd.DataFrame:
                 "org_code": org["org_code"], "org": org["short_name"], "icb": org["icb_name"], "site": "",
                 "indicator_id": "", "catalogue_id": m["id"], "family": m["family"], "name": m["indicator"],
                 "domain": m["domain"], "type": m["donabedian"], "service": m["setting"],
-                "status": "missing", "national_state": "", "local_state": "", "stale": False,
+                "status": ("missing" if not phases or "phase" not in m or m["phase"] in phases else "closed"),
+                "national_state": "", "local_state": "", "stale": False,
                 "source": m["source"], "note": f"Access: {m['access']}. Available to team: {m.get('available_to_team', '') or 'unknown'}. "
                         f"Frequency: {m['frequency']}.",
             })

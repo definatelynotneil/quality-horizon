@@ -14,11 +14,11 @@ from qhorizon.signals.engine import COMBINE_NOTE
 
 st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide")
 
-ICON = {"adverse": "▲", "watch": "●", "ok": "✓", "unassessed": "?", "missing": "○", "context": "·"}
+ICON = {"adverse": "▲", "watch": "●", "ok": "✓", "unassessed": "?", "missing": "○", "closed": "⊘", "context": "·"}
 LABEL = {"adverse": "Adverse", "watch": "Watch", "ok": "OK", "unassessed": "Unassessed",
-         "missing": "Missing", "context": "Context"}
+         "missing": "Missing", "closed": "Closed data", "context": "Context"}
 TINT = {"adverse": "#F5DED2", "watch": "#FBEBCB", "ok": "#D7E6D9", "unassessed": "#F1E4EF",
-        "missing": "#FFFFFF", "empty": "#FFFFFF"}
+        "missing": "#FFFFFF", "closed": "#FFFFFF", "empty": "#FFFFFF"}
 
 
 @st.cache_data(show_spinner="Loading indicators…")
@@ -41,7 +41,7 @@ st.markdown(
     table.qh td.missing {{ border: 1px dashed {C['primary']}; }}
     .qh-key span {{ margin-right: 1.2rem; font-size: 0.85rem; }}
     .adverse {{ color: {C['adverse']}; font-weight: 700; }} .watch {{ color: #8A5A00; font-weight: 700; }}
-    .ok {{ color: {C['favourable']}; }} .missing, .unassessed {{ color: {C['primary']}; }} .muted {{ color: #6B6B6B; }}
+    .ok {{ color: {C['favourable']}; }} .missing, .unassessed, .closed {{ color: {C['primary']}; }} .muted {{ color: #6B6B6B; }}
     </style>""",
     unsafe_allow_html=True,
 )
@@ -53,11 +53,13 @@ with st.sidebar:
     icb = st.selectbox("ICB", icbs)
     org_pool = ctx.organisations if icb == "All" else ctx.organisations[ctx.organisations["icb_name"] == icb]
     orgs = st.multiselect("Organisations", org_pool["short_name"].tolist(), default=org_pool["short_name"].tolist())
-    services = ["All"] + sorted(signals.loc[signals["status"] != "missing", "service"].dropna().unique())
+    services = ["All"] + sorted(signals.loc[~signals["status"].isin(["missing", "closed"]), "service"].dropna().unique())
     service = st.selectbox("Service", services,
                            help="Missing measures come from the catalogue and are shown only when Service is All.")
     rows_by = st.radio("Rows", ["Organisation", "ICB", "Service"], horizontal=True)
     show_missing = st.toggle("Count missing measures", value=True)
+    show_closed = st.toggle("Show closed-data measures", value=False,
+                            help="Measures that exist in closed datasets (e.g. Model NHS), out of scope for the public prototype.")
     st.caption(f"Out-of-date checks are measured from {ctx.as_of:%d %b %Y}.")
 
 view = signals[signals["org"].isin(orgs)]
@@ -65,6 +67,8 @@ if service != "All":
     view = view[view["service"] == service]
 if not show_missing:
     view = view[view["status"] != "missing"]
+if not show_closed:
+    view = view[view["status"] != "closed"]
 row_col = {"Organisation": "org", "ICB": "icb", "Service": "service"}[rows_by]
 
 st.title(S["title"])
@@ -101,7 +105,7 @@ with tab_overview:
 
     st.markdown(
         '<div class="qh-key">' + "".join(
-            f'<span class="{k}">{ICON[k]} {LABEL[k]}</span>' for k in ["adverse", "watch", "ok", "unassessed", "missing"])
+            f'<span class="{k}">{ICON[k]} {LABEL[k]}</span>' for k in ["adverse", "watch", "ok", "unassessed", "missing", "closed"])
         + f'<span class="muted">◷ out of date</span></div>', unsafe_allow_html=True)
 
     g = summary.grid(view, row_col, S["domains"], S["types"])
@@ -117,15 +121,15 @@ with tab_overview:
                 c = hit.iloc[0] if len(hit) else pd.Series(dtype=int)
                 w = summary.worst(c)
                 parts = [f'<span class="{k}">{ICON[k]}&#8239;{int(c[k])}</span>'
-                         for k in ["adverse", "watch", "ok", "unassessed", "missing"] if len(c) and c.get(k, 0)]
+                         for k in ["adverse", "watch", "ok", "unassessed", "missing", "closed"] if len(c) and c.get(k, 0)]
                 if len(c) and c.get("stale", 0):
                     parts.append(f'<span class="muted">◷{int(c["stale"])}</span>')
-                cls = "missing" if w in ("missing", "empty") else ""
+                cls = "missing" if w in ("missing", "closed", "empty") else ""
                 cells.append(f'<td class="{cls}" style="background:{TINT[w]}">{" ".join(parts) or "<span class=muted>–</span>"}</td>')
         body.append("<tr>" + "".join(cells) + "</tr>")
     st.markdown(f'<table class="qh">{head1}{head2}{"".join(body)}</table>', unsafe_allow_html=True)
     st.caption(COMBINE_NOTE + " Missing: a catalogue measure expected for this kind of organisation with no data loaded"
-               + (f" (counting only measures with access: {', '.join(S['missing_access'])})." if S.get("missing_access") else "."))
+               + ". Closed data: the measure exists in a closed dataset that is out of scope for now (hidden unless switched on).")
 
     st.subheader("Explore")
     f = st.columns(4)
@@ -142,7 +146,7 @@ with tab_overview:
         table = table[table["type"] == pick_type]
     if pick_status:
         table = table[table["status"].isin(pick_status)]
-    order = {k: i for i, k in enumerate(["adverse", "watch", "unassessed", "ok", "missing", "context"])}
+    order = {k: i for i, k in enumerate(["adverse", "watch", "unassessed", "ok", "missing", "closed", "context"])}
     table = table.assign(_o=table["status"].map(order)).sort_values(["_o", "org", "domain", "name"])
     shown = pd.DataFrame({
         "Status": table["status"].map(lambda s: f"{ICON.get(s, '')} {LABEL.get(s, s)}"),
@@ -177,7 +181,7 @@ with tab_families:
 
 # --------------------------------------------------------------------------- detail
 with tab_detail:
-    data_rows = signals[signals["status"] != "missing"].copy()
+    data_rows = signals[~signals["status"].isin(["missing", "closed"])].copy()
     data_rows["label"] = data_rows["org"] + " · " + data_rows["name"] + data_rows["site"].map(lambda s: f" ({s})" if s else "")
     rank = {k: i for i, k in enumerate(["adverse", "watch", "unassessed", "ok", "context"])}
     data_rows = data_rows.assign(_o=data_rows["status"].map(rank)).sort_values(["_o", "org", "name"])
@@ -242,7 +246,7 @@ with tab_detail:
 with tab_coverage:
     st.subheader("What do we know, and what is missing?")
     cat = ctx.catalogue.copy()
-    have = signals[signals["status"] != "missing"].groupby("catalogue_id")["org"].nunique()
+    have = signals[~signals["status"].isin(["missing", "closed"])].groupby("catalogue_id")["org"].nunique()
     cat["organisations with data"] = cat["id"].map(have).fillna(0).astype(int)
     cat["indicators loaded"] = cat["id"].map(ctx.indicators.groupby("catalogue_id").size()).fillna(0).astype(int)
     fam = st.selectbox("Family", ["All"] + sorted(cat["cluster"].unique()))
@@ -254,7 +258,7 @@ with tab_coverage:
     c3.metric("Available to the team, no data yet",
               int((cat["available_to_team"].str.startswith("Yes") & (cat["organisations with data"] == 0)).sum()),
               help="Quick wins: measures the team can already access that have no adapter yet.")
-    st.dataframe(cat[["id", "indicator", "cluster", "domain", "donabedian", "source", "access", "available_to_team",
+    st.dataframe(cat[["id", "indicator", "cluster", "domain", "donabedian", "phase", "source", "access", "available_to_team",
                       "frequency",
                       "signal_method", "organisations with data", "indicators loaded"]],
                  hide_index=True, width="stretch")

@@ -46,9 +46,10 @@ published_bands:
   "Much better than expected": favourable
   "Inside control limits": within
 
-# Only catalogue measures with these access values count as "missing" in the grid.
-# Prototype uses public data only; add "Model NHS login" etc. when closed data is in scope.
-missing_access: [Public]
+# Catalogue measures in these phases count as "missing" when an organisation has no data.
+# Measures in any other phase (e.g. "Later (closed)") are shown as "closed": data exists
+# but is out of scope for now. Add "Later (closed)" here when closed data is in scope.
+missing_phases: ["Prototype (public)"]
 
 # Families (catalogue clusters) left out of the "flagging vs unknown" headline.
 headline_exclude_families: [J, Q]   # J regulatory and governance, Q population and case mix
