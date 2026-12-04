@@ -1,0 +1,264 @@
+"""Quality horizon: Streamlit front end.
+
+Run locally with:  streamlit run streamlit_app.py
+"""
+from __future__ import annotations
+
+import html
+
+import pandas as pd
+import streamlit as st
+
+from qhorizon import charts, config, pipeline, summary
+from qhorizon.signals.engine import COMBINE_NOTE
+
+st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide")
+
+ICON = {"adverse": "▲", "watch": "●", "ok": "✓", "unassessed": "?", "missing": "○", "context": "·"}
+LABEL = {"adverse": "Adverse", "watch": "Watch", "ok": "OK", "unassessed": "Unassessed",
+         "missing": "Missing", "context": "Context"}
+TINT = {"adverse": "#F5DED2", "watch": "#FBEBCB", "ok": "#D7E6D9", "unassessed": "#EEEEEE",
+        "missing": "#FFFFFF", "empty": "#FFFFFF"}
+
+
+@st.cache_data(show_spinner="Loading indicators…")
+def load(as_of: str | None):
+    r = pipeline.run(config.load(as_of=as_of))
+    return r.signals, r.observations, r.peers, r.ctx, r.warnings
+
+
+signals, observations, peers, ctx, warnings = load(None)
+S = ctx.settings
+C = S["colours"]
+
+st.markdown(
+    f"""<style>
+    h1, h2, h3 {{ color: {C['primary']}; }}
+    table.qh {{ border-collapse: separate; border-spacing: 2px; width: 100%; font-size: 0.85rem; }}
+    table.qh th {{ background: {C['primary']}; color: white; padding: 6px; font-weight: 600; text-align: center; }}
+    table.qh th.row {{ text-align: left; background: #F3E8F1; color: #2B2B2B; }}
+    table.qh td {{ padding: 6px 8px; vertical-align: top; border-radius: 4px; line-height: 1.5; }}
+    table.qh td.missing {{ border: 1px dashed #BDBDBD; }}
+    .qh-key span {{ margin-right: 1.2rem; font-size: 0.85rem; }}
+    .adverse {{ color: {C['adverse']}; font-weight: 700; }} .watch {{ color: #8A5A00; font-weight: 700; }}
+    .ok {{ color: {C['favourable']}; }} .missing, .unassessed {{ color: #6B6B6B; }} .muted {{ color: #6B6B6B; }}
+    </style>""",
+    unsafe_allow_html=True,
+)
+
+# --------------------------------------------------------------------------- sidebar
+with st.sidebar:
+    st.header("Filters")
+    icbs = ["All"] + sorted(ctx.organisations["icb_name"].unique())
+    icb = st.selectbox("ICB", icbs)
+    org_pool = ctx.organisations if icb == "All" else ctx.organisations[ctx.organisations["icb_name"] == icb]
+    orgs = st.multiselect("Organisations", org_pool["short_name"].tolist(), default=org_pool["short_name"].tolist())
+    services = ["All"] + sorted(signals.loc[signals["status"] != "missing", "service"].dropna().unique())
+    service = st.selectbox("Service", services,
+                           help="Missing measures come from the catalogue and are shown only when Service is All.")
+    rows_by = st.radio("Rows", ["Organisation", "ICB", "Service"], horizontal=True)
+    show_missing = st.toggle("Count missing measures", value=True)
+    st.caption(f"Out-of-date checks are measured from {ctx.as_of:%d %b %Y}.")
+
+view = signals[signals["org"].isin(orgs)]
+if service != "All":
+    view = view[view["service"] == service]
+if not show_missing:
+    view = view[view["status"] != "missing"]
+row_col = {"Organisation": "org", "ICB": "icb", "Service": "service"}[rows_by]
+
+st.title(S["title"])
+st.caption(S["area_name"])
+for w in warnings:
+    st.warning(w)
+
+tab_overview, tab_families, tab_detail, tab_coverage, tab_method = st.tabs(
+    ["Overview", "Families", "Indicator detail", "Coverage", "Method"])
+
+
+def fmt_value(v, unit):
+    if v is None or pd.isna(v):
+        return "–"
+    if unit == "proportion":
+        return f"{v:.1%}"
+    if unit == "score":
+        return f"{v:.1f}/10"
+    return f"{v:,.2f}".rstrip("0").rstrip(".")
+
+
+# --------------------------------------------------------------------------- overview
+with tab_overview:
+    scored = view[view["status"].isin(["adverse", "watch", "ok", "unassessed"])]
+    fams = summary.families(view, ctx.catalogue, S.get("headline_exclude_families", []))
+    m = st.columns(5)
+    m[0].metric("Organisations", view["org"].nunique())
+    m[1].metric("▲ Adverse signals", int((scored["status"] == "adverse").sum()))
+    m[2].metric("● Watch signals", int((scored["status"] == "watch").sum()))
+    m[3].metric("Families flagging", f"{(fams['state'] == 'flagging').sum()} / {len(fams)}",
+                help="Organisation × family pairs with at least one adverse or watch signal.")
+    m[4].metric("Families unknown", f"{(fams['state'] == 'unknown').sum()} / {len(fams)}",
+                help="Organisation × family pairs with nothing assessed at all.")
+
+    st.markdown(
+        '<div class="qh-key">' + "".join(
+            f'<span class="{k}">{ICON[k]} {LABEL[k]}</span>' for k in ["adverse", "watch", "ok", "unassessed", "missing"])
+        + f'<span class="muted">◷ out of date</span></div>', unsafe_allow_html=True)
+
+    g = summary.grid(view, row_col, S["domains"], S["types"])
+    row_values = sorted(view[row_col].dropna().unique())
+    head1 = '<tr><th class="row"></th>' + "".join(f'<th colspan="{len(S["types"])}">{d}</th>' for d in S["domains"]) + "</tr>"
+    head2 = '<tr><th class="row"></th>' + "".join(f"<th>{t}</th>" for _ in S["domains"] for t in S["types"]) + "</tr>"
+    body = []
+    for rv in row_values:
+        cells = [f'<th class="row">{html.escape(str(rv))}</th>']
+        for d in S["domains"]:
+            for t in S["types"]:
+                hit = g[(g[row_col] == rv) & (g["domain"] == d) & (g["type"] == t)]
+                c = hit.iloc[0] if len(hit) else pd.Series(dtype=int)
+                w = summary.worst(c)
+                parts = [f'<span class="{k}">{ICON[k]}&#8239;{int(c[k])}</span>'
+                         for k in ["adverse", "watch", "ok", "unassessed", "missing"] if len(c) and c.get(k, 0)]
+                if len(c) and c.get("stale", 0):
+                    parts.append(f'<span class="muted">◷{int(c["stale"])}</span>')
+                cls = "missing" if w in ("missing", "empty") else ""
+                cells.append(f'<td class="{cls}" style="background:{TINT[w]}">{" ".join(parts) or "<span class=muted>–</span>"}</td>')
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    st.markdown(f'<table class="qh">{head1}{head2}{"".join(body)}</table>', unsafe_allow_html=True)
+    st.caption(COMBINE_NOTE + " Missing: a catalogue measure expected for this kind of organisation with no data loaded.")
+
+    st.subheader("Explore")
+    f = st.columns(4)
+    pick_row = f[0].selectbox(rows_by, ["All"] + row_values)
+    pick_domain = f[1].selectbox("Domain", ["All"] + S["domains"])
+    pick_type = f[2].selectbox("Type", ["All"] + S["types"])
+    pick_status = f[3].multiselect("Status", list(LABEL), default=["adverse", "watch"])
+    table = view.copy()
+    if pick_row != "All":
+        table = table[table[row_col] == pick_row]
+    if pick_domain != "All":
+        table = table[table["domain"] == pick_domain]
+    if pick_type != "All":
+        table = table[table["type"] == pick_type]
+    if pick_status:
+        table = table[table["status"].isin(pick_status)]
+    order = {k: i for i, k in enumerate(["adverse", "watch", "unassessed", "ok", "missing", "context"])}
+    table = table.assign(_o=table["status"].map(order)).sort_values(["_o", "org", "domain", "name"])
+    shown = pd.DataFrame({
+        "Status": table["status"].map(lambda s: f"{ICON.get(s, '')} {LABEL.get(s, s)}"),
+        "Organisation": table["org"], "Site": table["site"], "Indicator": table["name"],
+        "Value": [fmt_value(v, u) for v, u in zip(table["value"], table.get("unit", ""))],
+        "Period": table["period_label"], "National": table["national_state"], "Local": table["local_state"],
+        "Domain": table["domain"], "Type": table["type"], "Out of date": table["stale"].map({True: "◷", False: ""}),
+        "Source": table["source"],
+    })
+    st.caption(f"{len(shown)} rows. Select a row to open it in Indicator detail.")
+    ev = st.dataframe(shown, hide_index=True, width="stretch", on_select="rerun",
+                      selection_mode="single-row", key="explore")
+    if ev and ev.selection.rows:
+        st.session_state["detail_key"] = table.index[ev.selection.rows[0]]
+        st.info("Opened in the **Indicator detail** tab.")
+
+# --------------------------------------------------------------------------- families
+with tab_families:
+    st.subheader("Which families are flagging, and which are unknown?")
+    st.caption("A family is flagging if any indicator in it is adverse or watch, and unknown if nothing in it is "
+               "assessed. Families excluded from the headline: " + ", ".join(S.get("headline_exclude_families", [])))
+    fams = summary.families(view, ctx.catalogue, S.get("headline_exclude_families", []))
+    if len(fams):
+        mark = {"flagging": "▲ flagging", "ok": "✓ ok", "unknown": "○ unknown"}
+        pv = fams.assign(label=fams["family"] + " " + fams["family_name"], v=fams["state"].map(mark)) \
+            .pivot(index="org", columns="label", values="v")
+
+        def colour(v):
+            return {"▲ flagging": f"background-color:{TINT['adverse']}", "✓ ok": f"background-color:{TINT['ok']}"}.get(v, "color:#8A8A8A")
+        st.dataframe(pv.style.map(colour), width="stretch")
+
+# --------------------------------------------------------------------------- detail
+with tab_detail:
+    data_rows = signals[signals["status"] != "missing"].copy()
+    data_rows["label"] = data_rows["org"] + " · " + data_rows["name"] + data_rows["site"].map(lambda s: f" ({s})" if s else "")
+    rank = {k: i for i, k in enumerate(["adverse", "watch", "unassessed", "ok", "context"])}
+    data_rows = data_rows.assign(_o=data_rows["status"].map(rank)).sort_values(["_o", "org", "name"])
+    options = data_rows.index.tolist()
+    default = st.session_state.get("detail_key")
+    qp = st.query_params
+    if default is None and "indicator" in qp:  # shareable link: ?indicator=<id>&org=<ODS code>
+        hit = data_rows[(data_rows["indicator_id"] == qp["indicator"]) &
+                        (data_rows["org_code"] == qp.get("org", data_rows["org_code"]))]
+        default = hit.index[0] if len(hit) else None
+    idx = options.index(default) if default in options else 0
+    key = st.selectbox("Indicator", options, index=idx, format_func=lambda i: data_rows.loc[i, "label"])
+    x = data_rows.loc[key]
+    st.markdown(f"### {x['name']}")
+    st.markdown(f"**{x['org']}**{' · ' + x['site'] if x['site'] else ''} · {x['domain']} · {x['type']} · {x['service']}")
+    c = st.columns(4)
+    c[0].metric("Latest value", fmt_value(x["value"], x["unit"]), help=x["period_label"])
+    c[1].metric("Overall", f"{ICON.get(x['status'], '')} {LABEL.get(x['status'], x['status'])}")
+    c[2].metric("National position", x["national_state"] or "–", help=f"Method: {x['national_method']}")
+    c[3].metric("Local change", x["local_state"] or "–", help=f"Method: {x['local_method']}")
+    if x["stale"]:
+        st.warning(f"Out of date: latest period ends {x['period_end']:%d %b %Y}, {x['age_days']} days before the as-of date.")
+    if x["provisional"]:
+        st.caption("Latest period is provisional.")
+    reason = (x["local_detail"] or {}).get("reason")
+    if reason:
+        st.caption(f"Local change: {reason}.")
+    if isinstance(x.get("assurance"), str) and x["assurance"] not in ("", "no target"):
+        st.caption(f"Assurance against target: {x['assurance']}.")
+    if x["published_band"]:
+        st.caption(f"Published judgement: {x['published_band']}")
+
+    series = observations[(observations["org_code"] == x["org_code"]) & (observations["site"] == x["site"]) &
+                          (observations["indicator_id"] == x["indicator_id"])].sort_values("period_end")
+    cols = st.columns(2)
+    nd, ld = x["national_detail"] or {}, x["local_detail"] or {}
+    if x["national_method"] == "funnel_proportion" and "p0" in nd:
+        pool = peers[(peers["indicator_id"] == x["indicator_id"]) & (peers["period_end"] == x["period_end"])]
+        cols[0].plotly_chart(charts.funnel(nd, pool, x["org_code"], x["org"], C), width="stretch")
+        cols[0].caption(
+            f"England {nd['p0']:.1%} across {nd['peers']} providers. Overdispersion: {nd['overdispersion']} "
+            f"(φ = {nd['phi']:.1f}). At this volume the 99.8% limits are {nd['outer'][0]:.1%}–{nd['outer'][1]:.1%}. "
+            "No case-mix adjustment.")
+    if "values" in ld:
+        dates = list(series.dropna(subset=["value"])["period_end"])
+        target = cols[1] if x["national_method"] == "funnel_proportion" else cols[0]
+        target.plotly_chart(charts.control_chart(dates, ld, x["local_method"], C, x["polarity"], x["unit"]),
+                            width="stretch")
+        target.caption(f"Centre {fmt_value(ld['centre'], x['unit'])}, limits from the first {ld['baseline_points']} points. "
+                       "Orange points: special cause, concern. Green points: special cause, improvement. "
+                       "Special cause rules follow NHS England Making Data Count: a point outside the limits, a shift, "
+                       "a trend, or two of three points beyond 2σ. The baseline includes seasonal variation.")
+    if len(series) > 1 and series["comparator_value"].notna().any():
+        cols[1].plotly_chart(charts.trend(series, C, x["unit"]), width="stretch")
+    with st.expander("Data"):
+        st.dataframe(series[["period_label", "value", "numerator", "denominator", "comparator_value",
+                             "published_band", "provisional", "note"]], hide_index=True, width="stretch")
+    if x["source_url"]:
+        st.markdown(f"Source: [{x['source']}]({x['source_url']})")
+
+# --------------------------------------------------------------------------- coverage
+with tab_coverage:
+    st.subheader("What do we know, and what is missing?")
+    cat = ctx.catalogue.copy()
+    have = signals[signals["status"] != "missing"].groupby("catalogue_id")["org"].nunique()
+    cat["organisations with data"] = cat["id"].map(have).fillna(0).astype(int)
+    cat["indicators loaded"] = cat["id"].map(ctx.indicators.groupby("catalogue_id").size()).fillna(0).astype(int)
+    fam = st.selectbox("Family", ["All"] + sorted(cat["cluster"].unique()))
+    if fam != "All":
+        cat = cat[cat["cluster"] == fam]
+    a, b, c3 = st.columns(3)
+    a.metric("Catalogue measures", len(cat))
+    b.metric("With any data loaded", int((cat["organisations with data"] > 0).sum()))
+    c3.metric("Publicly available", int((cat["access"] == "Public").sum()))
+    st.dataframe(cat[["id", "indicator", "cluster", "domain", "donabedian", "source", "access", "frequency",
+                      "signal_method", "organisations with data", "indicators loaded"]],
+                 hide_index=True, width="stretch")
+    stale = signals[signals["stale"].fillna(False).astype(bool)]
+    st.markdown(f"**Out of date:** {len(stale)} indicator results are older than their catalogue staleness rule.")
+    if len(stale):
+        st.dataframe(stale[["org", "site", "name", "period_label", "age_days", "source"]], hide_index=True,
+                     width="stretch")
+
+# --------------------------------------------------------------------------- method
+with tab_method:
+    st.markdown(open(ctx.root / "docs" / "method.md").read())

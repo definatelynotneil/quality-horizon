@@ -1,0 +1,1745 @@
+# Indicators with data. One entry per indicator; see README for field meanings.
+# catalogue_id links each one to a measure in config/catalogue.csv.
+# Drafted by scripts/bootstrap_catalogue.py from the prototype, then edited by hand.
+- id: ae_12hr_wait
+  name: A&E 12-hour waits from arrival (Type 1 and 2)
+  set: ecds_12hr
+  catalogue_id: A02
+  domain: Effectiveness
+  type: Process
+  service: Emergency care
+  unit: proportion
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England ECDS 12-hour performance
+  description: Share of Type 1 and 2 A&E attendances spending over 12 hours from arrival to departure. Counts are
+    rounded to the nearest 5 by NHS England.
+- id: nhse_elective_proportion_waiting_within_18_weeks
+  name: Elective proportion waiting within 18 weeks
+  set: nhse_gateway
+  catalogue_id: B01
+  domain: Effectiveness
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: comparator_gap
+  local_method: xmr
+  source: NHS England public data gateway
+  description: ''
+- id: nhse_elective_proportion_waiting_over_52_weeks
+  name: Elective proportion waiting over 52 weeks
+  set: nhse_gateway
+  catalogue_id: B02
+  domain: Effectiveness
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: comparator_gap
+  local_method: xmr
+  source: NHS England public data gateway
+  description: ''
+- id: nhse_cancer_faster_diagnosis
+  name: Cancer faster diagnosis
+  set: nhse_gateway
+  catalogue_id: B03
+  domain: Effectiveness
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: comparator_gap
+  local_method: xmr
+  source: NHS England public data gateway
+  description: ''
+- id: nhse_cancer_31_day_treatment_standard
+  name: Cancer 31-day treatment standard
+  set: nhse_gateway
+  catalogue_id: B05
+  domain: Effectiveness
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: comparator_gap
+  local_method: xmr
+  source: NHS England public data gateway
+  description: ''
+- id: nhse_cancer_62_day_combined
+  name: Cancer 62-day combined
+  set: nhse_gateway
+  catalogue_id: B04
+  domain: Effectiveness
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: comparator_gap
+  local_method: xmr
+  source: NHS England public data gateway
+  description: ''
+- id: nhse_diagnostics_proportion_waiting_over_6_weeks
+  name: Diagnostics proportion waiting over 6 weeks
+  set: nhse_gateway
+  catalogue_id: B06
+  domain: Effectiveness
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: comparator_gap
+  local_method: xmr
+  source: NHS England public data gateway
+  description: ''
+- id: nhse_a_e_4_hour_performance
+  name: A&E 4-hour performance
+  set: nhse_gateway
+  catalogue_id: A01
+  domain: Effectiveness
+  type: Process
+  service: Emergency care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: comparator_gap
+  local_method: xmr
+  source: NHS England public data gateway
+  description: Admission, transfer or discharge within four hours. The gateway uses the acute trust footprint for
+    this series.
+- id: cqc_uec_explanation_for_waiting_with_ambulance_staff
+  name: Explanation for waiting with ambulance staff
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_next_steps_explained_after_assessment
+  name: Next steps explained after assessment
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_expected_wait_explained
+  name: Expected wait explained
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_updates_on_time_to_examination
+  name: Updates on time to examination
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_staff_assistance_during_the_wait
+  name: Staff assistance during the wait
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_privacy_during_reception_discussion
+  name: Privacy during reception discussion
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_privacy_during_clinical_care
+  name: Privacy during clinical care
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_enough_time_to_discuss_concerns
+  name: Enough time to discuss concerns
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_clarity_about_diagnosis_and_treatment
+  name: Clarity about diagnosis and treatment
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_staff_listened_to_the_patient
+  name: Staff listened to the patient
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_staff_discussed_worries_or_fears
+  name: Staff discussed worries or fears
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_confidence_in_the_treating_team
+  name: Confidence in the treating team
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Outcome
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_supporter_had_time_with_staff
+  name: Supporter had time with staff
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_assistance_with_existing_medicines
+  name: Assistance with existing medicines
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Safety
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_participation_in_care_decisions
+  name: Participation in care decisions
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_staff_efforts_to_relieve_pain
+  name: Staff efforts to relieve pain
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Effectiveness
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_purpose_of_investigations_explained
+  name: Purpose of investigations explained
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_investigation_findings_explained
+  name: Investigation findings explained
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_felt_safe_around_other_people
+  name: Felt safe around other people
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Safety
+  type: Outcome
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_suitable_refreshments_available
+  name: Suitable refreshments available
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Structure
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_advice_on_new_discharge_medicines
+  name: Advice on new discharge medicines
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Safety
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_sufficient_home_care_advice
+  name: Sufficient home-care advice
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Effectiveness
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_understandable_home_care_instructions
+  name: Understandable home-care instructions
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Effectiveness
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_felt_equipped_for_self_care
+  name: Felt equipped for self-care
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Effectiveness
+  type: Outcome
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_given_a_contact_for_concerns_after_discharge
+  name: Given a contact for concerns after discharge
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Safety
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_further_support_needs_discussed
+  name: Further support needs discussed
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Effectiveness
+  type: Process
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_treated_with_dignity
+  name: Treated with dignity
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Outcome
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_uec_overall_experience_of_emergency_care
+  name: Overall experience of emergency care
+  set: cqc_uec_survey
+  catalogue_id: I03
+  domain: Experience
+  type: Outcome
+  service: Emergency care
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC urgent and emergency care survey
+  description: ''
+- id: cqc_ed_assess_resuscitation_cubicles
+  name: Resuscitation cubicles
+  set: cqc_ed_assessment
+  catalogue_id: O04
+  domain: Safety
+  type: Structure
+  service: Emergency care
+  unit: number
+  polarity: neutral
+  frequency: ad hoc
+  stale_after_days: 730
+  national_method: none
+  local_method: none
+  source: CQC service assessment
+  description: ''
+- id: cqc_ed_assess_ambulance_triage_cubicles
+  name: Ambulance triage cubicles
+  set: cqc_ed_assessment
+  catalogue_id: O04
+  domain: Safety
+  type: Structure
+  service: Emergency care
+  unit: number
+  polarity: neutral
+  frequency: ad hoc
+  stale_after_days: 730
+  national_method: none
+  local_method: none
+  source: CQC service assessment
+  description: ''
+- id: cqc_ed_assess_adult_majors_cubicles
+  name: Adult majors cubicles
+  set: cqc_ed_assessment
+  catalogue_id: O04
+  domain: Effectiveness
+  type: Structure
+  service: Emergency care
+  unit: number
+  polarity: neutral
+  frequency: ad hoc
+  stale_after_days: 730
+  national_method: none
+  local_method: none
+  source: CQC service assessment
+  description: ''
+- id: cqc_ed_assess_ambulatory_majors_cubicles
+  name: Ambulatory majors cubicles
+  set: cqc_ed_assessment
+  catalogue_id: O04
+  domain: Effectiveness
+  type: Structure
+  service: Emergency care
+  unit: number
+  polarity: neutral
+  frequency: ad hoc
+  stale_after_days: 730
+  national_method: none
+  local_method: none
+  source: CQC service assessment
+  description: ''
+- id: njr_hip_90_day_mortality_ratio_5y
+  name: Hip · 90-day mortality ratio
+  set: njr_outcomes
+  catalogue_id: C09
+  domain: Safety
+  type: Outcome
+  service: Orthopaedics
+  unit: ratio
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: registry_limits
+  local_method: none
+  source: National Joint Registry
+  description: 'National ratio 1.00. Records analysed: 1948.'
+- id: njr_hip_revision_ratio_10y
+  name: Hip · Revision ratio
+  set: njr_outcomes
+  catalogue_id: N02
+  domain: Effectiveness
+  type: Outcome
+  service: Orthopaedics
+  unit: ratio
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: registry_limits
+  local_method: none
+  source: National Joint Registry
+  description: 'National ratio 1.00. Records analysed: 4174.'
+- id: njr_hip_revision_ratio_5y
+  name: Hip · Revision ratio
+  set: njr_outcomes
+  catalogue_id: N02
+  domain: Effectiveness
+  type: Outcome
+  service: Orthopaedics
+  unit: ratio
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: registry_limits
+  local_method: none
+  source: National Joint Registry
+  description: 'National ratio 1.00. Records analysed: 2002.'
+- id: njr_knee_90_day_mortality_ratio_5y
+  name: Knee · 90-day mortality ratio
+  set: njr_outcomes
+  catalogue_id: C09
+  domain: Safety
+  type: Outcome
+  service: Orthopaedics
+  unit: ratio
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: registry_limits
+  local_method: none
+  source: National Joint Registry
+  description: 'National ratio 1.00. Records analysed: 2943.'
+- id: njr_knee_revision_ratio_all_knees_10y
+  name: Knee · Revision ratio All Knees
+  set: njr_outcomes
+  catalogue_id: N02
+  domain: Effectiveness
+  type: Outcome
+  service: Orthopaedics
+  unit: ratio
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: registry_limits
+  local_method: none
+  source: National Joint Registry
+  description: 'National ratio 1.00. Records analysed: 5807.'
+- id: njr_knee_revision_ratio_total_knee_replacement_10y
+  name: Knee · Revision ratio Total Knee replacement
+  set: njr_outcomes
+  catalogue_id: N02
+  domain: Effectiveness
+  type: Outcome
+  service: Orthopaedics
+  unit: ratio
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: registry_limits
+  local_method: none
+  source: National Joint Registry
+  description: 'National ratio 1.00. Records analysed: 5145.'
+- id: njr_knee_revision_ratio_unicondylar_knees_10y
+  name: Knee · Revision ratio Unicondylar Knees
+  set: njr_outcomes
+  catalogue_id: N02
+  domain: Effectiveness
+  type: Outcome
+  service: Orthopaedics
+  unit: ratio
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: registry_limits
+  local_method: none
+  source: National Joint Registry
+  description: 'National ratio 1.00. Records analysed: 541.'
+- id: njr_knee_revision_ratio_5y
+  name: Knee · Revision ratio
+  set: njr_outcomes
+  catalogue_id: N02
+  domain: Effectiveness
+  type: Outcome
+  service: Orthopaedics
+  unit: ratio
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: registry_limits
+  local_method: none
+  source: National Joint Registry
+  description: 'National ratio 1.00. Records analysed: 2995.'
+- id: njr_hip_primary_hip_hemiarthroplasty_1y
+  name: Hip Primary · Hip hemiarthroplasty
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_hip_primary_total_hip_replacement_1y
+  name: Hip Primary · Total hip replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_hip_revision_1y
+  name: Hip Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_primary_patello_femoral_replacement_1y
+  name: Knee Primary · Patello-Femoral Replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_primary_total_knee_replacement_1y
+  name: Knee Primary · Total knee replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_primary_unicondylar_knee_replacement_1y
+  name: Knee Primary · Unicondylar Knee Replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_revision_1y
+  name: Knee Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_ankle_primary_1y
+  name: Ankle Primary
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_elbow_primary_1y
+  name: Elbow Primary
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_elbow_revision_1y
+  name: Elbow Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_shoulder_primary_1y
+  name: Shoulder Primary
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_shoulder_revision_1y
+  name: Shoulder Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_hip_primary_hip_hemiarthroplasty_3y
+  name: Hip Primary · Hip hemiarthroplasty
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_hip_primary_total_hip_replacement_3y
+  name: Hip Primary · Total hip replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_hip_revision_3y
+  name: Hip Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_primary_focal_knee_replacement_3y
+  name: Knee Primary · Focal Knee Replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_primary_patello_femoral_replacement_3y
+  name: Knee Primary · Patello-Femoral Replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_primary_total_knee_replacement_3y
+  name: Knee Primary · Total knee replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_primary_unicondylar_knee_replacement_3y
+  name: Knee Primary · Unicondylar Knee Replacement
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_knee_revision_3y
+  name: Knee Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_ankle_primary_3y
+  name: Ankle Primary
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_ankle_revision_3y
+  name: Ankle Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_elbow_primary_3y
+  name: Elbow Primary
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_elbow_revision_3y
+  name: Elbow Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_shoulder_primary_3y
+  name: Shoulder Primary
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_shoulder_revision_3y
+  name: Shoulder Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: njr_total_completed_procedures
+  name: Total completed procedures
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: '2026 year to date in the same source snapshot: 977. The page does not specify the cut-off date.'
+- id: njr_hip_procedures
+  name: Hip procedures
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: '2026 year to date in the same source snapshot: 344. The page does not specify the cut-off date.'
+- id: njr_knee_procedures
+  name: Knee procedures
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: '2026 year to date in the same source snapshot: 566. The page does not specify the cut-off date.'
+- id: njr_ankle_procedures
+  name: Ankle procedures
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: '2026 year to date in the same source snapshot: 9. The page does not specify the cut-off date.'
+- id: njr_elbow_procedures
+  name: Elbow procedures
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: '2026 year to date in the same source snapshot: 6. The page does not specify the cut-off date.'
+- id: njr_shoulder_procedures
+  name: Shoulder procedures
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: '2026 year to date in the same source snapshot: 52. The page does not specify the cut-off date.'
+- id: njr_njr_consent_rate
+  name: NJR consent rate
+  set: njr_outcomes
+  catalogue_id: L03
+  domain: Effectiveness
+  type: Process
+  service: Orthopaedics
+  unit: proportion
+  polarity: higher_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: '2026 year to date in the same source snapshot: 96%. The page does not specify the cut-off date.'
+- id: njr_ankle_revision_1y
+  name: Ankle Revision
+  set: njr_activity
+  catalogue_id: Q03
+  domain: Context
+  type: Context
+  service: Orthopaedics
+  unit: number
+  polarity: neutral
+  frequency: annual
+  stale_after_days: 550
+  national_method: none
+  local_method: none
+  source: National Joint Registry
+  description: ''
+- id: cqc_cmh_support_offered_while_waiting
+  name: Support offered while waiting
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_suitability_of_waiting_support
+  name: Suitability of waiting support
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Outcome
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_time_to_discuss_treatment
+  name: Time to discuss treatment
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_team_listened
+  name: Team listened
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_help_matched_need
+  name: Help matched need
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Outcome
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_wider_circumstances_considered
+  name: Wider circumstances considered
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_repeating_history_to_the_team
+  name: Repeating history to the team
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_contact_for_care_queries
+  name: Contact for care queries
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_involvement_in_care_planning
+  name: Involvement in care planning
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_review_in_past_year
+  name: Review in past year
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_choice_of_care_format
+  name: Choice of care format
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_shared_treatment_decisions
+  name: Shared treatment decisions
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_diagnosis_provided
+  name: Diagnosis provided
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_medication_purpose_discussed
+  name: Medication purpose discussed
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_benefits_discussed
+  name: Benefits discussed
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_side_effects_discussed
+  name: Side effects discussed
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Safety
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_stopping_medication_discussed
+  name: Stopping medication discussed
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Safety
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_medication_follow_up
+  name: Medication follow-up
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_privacy_in_therapy
+  name: Privacy in therapy
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_crisis_help_met_need
+  name: Crisis help met need
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Outcome
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_carer_support_in_crisis
+  name: Carer support in crisis
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_knowing_the_out_of_hours_contact
+  name: Knowing the out-of-hours contact
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Safety
+  type: Outcome
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_satisfaction_with_crisis_contact_time
+  name: Satisfaction with crisis contact time
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Outcome
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_physical_health_support
+  name: Physical health support
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_help_joining_activities
+  name: Help joining activities
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_employment_support
+  name: Employment support
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_help_with_money_or_benefits
+  name: Help with money or benefits
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_family_involvement
+  name: Family involvement
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_help_accessing_treatment
+  name: Help accessing treatment
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_accessibility_support_met_need
+  name: Accessibility support met need
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Outcome
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_compassionate_treatment
+  name: Compassionate treatment
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_respectful_treatment
+  name: Respectful treatment
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_overall_community_mental_health_experience
+  name: Overall community mental health experience
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Outcome
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''
+- id: cqc_cmh_invited_to_give_feedback
+  name: Invited to give feedback
+  set: cqc_cmh_survey
+  catalogue_id: I04
+  domain: Experience
+  type: Process
+  service: Community mental health
+  unit: score
+  polarity: higher_is_better
+  frequency: survey
+  stale_after_days: 900
+  national_method: published_band
+  local_method: none
+  source: CQC community mental health survey
+  description: ''

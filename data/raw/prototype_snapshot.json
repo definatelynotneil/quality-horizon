@@ -1,0 +1,5457 @@
+[
+ {
+  "trust": "Worcestershire Acute",
+  "service": "trust",
+  "name": "Elective proportion waiting within 18 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "61.8%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/worcestershire-acute-hospitals-nhs-trust",
+  "comparison": "England 65.8%",
+  "rows": [
+   [
+    "Oct 25",
+    "58.9",
+    "61.8"
+   ],
+   [
+    "Nov 25",
+    "57.5",
+    "61.8"
+   ],
+   [
+    "Dec 25",
+    "57.9",
+    "61.5"
+   ],
+   [
+    "Jan 26",
+    "57.3",
+    "61.5"
+   ],
+   [
+    "Feb 26",
+    "58.7",
+    "62.6"
+   ],
+   [
+    "Mar 26",
+    "62.6",
+    "65.3"
+   ],
+   [
+    "Apr 26",
+    "62.3",
+    "65"
+   ],
+   [
+    "May 26",
+    "62.5",
+    "65.6"
+   ],
+   [
+    "Jun 26",
+    "62.9",
+    "65.8"
+   ],
+   [
+    "Jul 26",
+    "61.7",
+    "65.4"
+   ],
+   [
+    "Aug 26",
+    "60.6",
+    "65.2"
+   ],
+   [
+    "Sep 26",
+    "61.8",
+    "65.8"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Worcestershire Acute",
+  "service": "trust",
+  "name": "Elective proportion waiting over 52 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "1.1%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/worcestershire-acute-hospitals-nhs-trust",
+  "comparison": "England 1.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "1.5",
+    "2.3"
+   ],
+   [
+    "Nov 25",
+    "1.3",
+    "2.1"
+   ],
+   [
+    "Dec 25",
+    "1.2",
+    "1.9"
+   ],
+   [
+    "Jan 26",
+    "1.3",
+    "1.9"
+   ],
+   [
+    "Feb 26",
+    "1.4",
+    "1.7"
+   ],
+   [
+    "Mar 26",
+    "1.4",
+    "1.3"
+   ],
+   [
+    "Apr 26",
+    "1.4",
+    "1.4"
+   ],
+   [
+    "May 26",
+    "1.4",
+    "1.4"
+   ],
+   [
+    "Jun 26",
+    "1",
+    "1.5"
+   ],
+   [
+    "Jul 26",
+    "1",
+    "1.5"
+   ],
+   [
+    "Aug 26",
+    "1",
+    "1.5"
+   ],
+   [
+    "Sep 26",
+    "1.1",
+    "1.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Worcestershire Acute",
+  "service": "trust",
+  "name": "Cancer faster diagnosis",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "78%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/worcestershire-acute-hospitals-nhs-trust",
+  "comparison": "England 76.2%",
+  "rows": [
+   [
+    "Oct 25",
+    "80.1",
+    "76"
+   ],
+   [
+    "Nov 25",
+    "80.4",
+    "76.4"
+   ],
+   [
+    "Dec 25",
+    "75.8",
+    "77.4"
+   ],
+   [
+    "Jan 26",
+    "63.7",
+    "72.7"
+   ],
+   [
+    "Feb 26",
+    "77.1",
+    "80.5"
+   ],
+   [
+    "Mar 26",
+    "72.2",
+    "79.5"
+   ],
+   [
+    "Apr 26",
+    "75.4",
+    "75.9"
+   ],
+   [
+    "May 26",
+    "82.3",
+    "79"
+   ],
+   [
+    "Jun 26",
+    "83.1",
+    "79"
+   ],
+   [
+    "Jul 26",
+    "82.5",
+    "79.3"
+   ],
+   [
+    "Aug 26",
+    "82.9",
+    "78.6"
+   ],
+   [
+    "Sep 26",
+    "78",
+    "76.2"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Worcestershire Acute",
+  "service": "trust",
+  "name": "Cancer 31-day treatment standard",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "82.9%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/worcestershire-acute-hospitals-nhs-trust",
+  "comparison": "England 91.5%",
+  "rows": [
+   [
+    "Oct 25",
+    "83.3",
+    "92.6"
+   ],
+   [
+    "Nov 25",
+    "85.8",
+    "91.6"
+   ],
+   [
+    "Dec 25",
+    "87.3",
+    "92.5"
+   ],
+   [
+    "Jan 26",
+    "82.9",
+    "89.8"
+   ],
+   [
+    "Feb 26",
+    "89",
+    "93"
+   ],
+   [
+    "Mar 26",
+    "83.1",
+    "92.8"
+   ],
+   [
+    "Apr 26",
+    "84.1",
+    "91.5"
+   ],
+   [
+    "May 26",
+    "84.9",
+    "92.8"
+   ],
+   [
+    "Jun 26",
+    "86.4",
+    "92.2"
+   ],
+   [
+    "Jul 26",
+    "87",
+    "92.5"
+   ],
+   [
+    "Aug 26",
+    "77.8",
+    "92.1"
+   ],
+   [
+    "Sep 26",
+    "82.9",
+    "91.5"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Worcestershire Acute",
+  "service": "trust",
+  "name": "Cancer 62-day combined",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "60.9%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/worcestershire-acute-hospitals-nhs-trust",
+  "comparison": "England 70.7%",
+  "rows": [
+   [
+    "Oct 25",
+    "60.2",
+    "69.1"
+   ],
+   [
+    "Nov 25",
+    "61.2",
+    "70.5"
+   ],
+   [
+    "Dec 25",
+    "66.5",
+    "72.1"
+   ],
+   [
+    "Jan 26",
+    "58.4",
+    "68.6"
+   ],
+   [
+    "Feb 26",
+    "57.4",
+    "68.9"
+   ],
+   [
+    "Mar 26",
+    "57.3",
+    "72.9"
+   ],
+   [
+    "Apr 26",
+    "51.8",
+    "70"
+   ],
+   [
+    "May 26",
+    "44",
+    "69.6"
+   ],
+   [
+    "Jun 26",
+    "57",
+    "69.9"
+   ],
+   [
+    "Jul 26",
+    "53",
+    "71.2"
+   ],
+   [
+    "Aug 26",
+    "55.7",
+    "71.9"
+   ],
+   [
+    "Sep 26",
+    "60.9",
+    "70.7"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Worcestershire Acute",
+  "service": "trust",
+  "name": "Diagnostics proportion waiting over 6 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "35.3%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/worcestershire-acute-hospitals-nhs-trust",
+  "comparison": "England 22.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "28.1",
+    "21.3"
+   ],
+   [
+    "Nov 25",
+    "27.4",
+    "21.7"
+   ],
+   [
+    "Dec 25",
+    "29.6",
+    "24.8"
+   ],
+   [
+    "Jan 26",
+    "27.5",
+    "24.7"
+   ],
+   [
+    "Feb 26",
+    "21.7",
+    "20.3"
+   ],
+   [
+    "Mar 26",
+    "24.4",
+    "21.2"
+   ],
+   [
+    "Apr 26",
+    "27.6",
+    "24.9"
+   ],
+   [
+    "May 26",
+    "29.5",
+    "24"
+   ],
+   [
+    "Jun 26",
+    "28.6",
+    "23.3"
+   ],
+   [
+    "Jul 26",
+    "30.6",
+    "23.1"
+   ],
+   [
+    "Aug 26",
+    "35.8",
+    "24.7"
+   ],
+   [
+    "Sep 26",
+    "35.3",
+    "22.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Worcestershire Acute",
+  "service": "ed",
+  "name": "A&E 4-hour performance",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "64.9%",
+  "period": "Oct 2026",
+  "scope": "Acute trust footprint",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/worcestershire-acute-hospitals-nhs-trust",
+  "comparison": "England 74%",
+  "rows": [
+   [
+    "Nov 25",
+    "62.7",
+    "74.2"
+   ],
+   [
+    "Dec 25",
+    "59.9",
+    "73.8"
+   ],
+   [
+    "Jan 26",
+    "62.9",
+    "72.5"
+   ],
+   [
+    "Feb 26",
+    "67.1",
+    "74.1"
+   ],
+   [
+    "Mar 26",
+    "71.4",
+    "77.1"
+   ],
+   [
+    "Apr 26",
+    "69.6",
+    "76.9"
+   ],
+   [
+    "May 26",
+    "71.9",
+    "75.7"
+   ],
+   [
+    "Jun 26",
+    "68.5",
+    "75"
+   ],
+   [
+    "Jul 26",
+    "69.2",
+    "75.4"
+   ],
+   [
+    "Aug 26",
+    "65.5",
+    "75.1"
+   ],
+   [
+    "Sep 26",
+    "66.5",
+    "74.4"
+   ],
+   [
+    "Oct 26",
+    "64.9",
+    "74"
+   ]
+  ],
+  "description": "Admission, transfer or discharge within four hours. The gateway uses the acute trust footprint for this series."
+ },
+ {
+  "trust": "Worcestershire Acute",
+  "service": "ed",
+  "name": "A&E 12-hour performance",
+  "domain": "Safety",
+  "type": "Process",
+  "value": "15.2%",
+  "period": "Oct 2026",
+  "scope": "Type 1 and 2 EDs",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/worcestershire-acute-hospitals-nhs-trust",
+  "comparison": "England 10.7%",
+  "rows": [
+   [
+    "Nov 25",
+    "16.2",
+    "10.2"
+   ],
+   [
+    "Dec 25",
+    "16.3",
+    "10.5"
+   ],
+   [
+    "Jan 26",
+    "18",
+    "13.1"
+   ],
+   [
+    "Feb 26",
+    "14.8",
+    "11.3"
+   ],
+   [
+    "Mar 26",
+    "10.5",
+    "9"
+   ],
+   [
+    "Apr 26",
+    "11.4",
+    "9.3"
+   ],
+   [
+    "May 26",
+    "11.4",
+    "9.7"
+   ],
+   [
+    "Jun 26",
+    "13.3",
+    "9.8"
+   ],
+   [
+    "Jul 26",
+    "12.1",
+    "9.6"
+   ],
+   [
+    "Aug 26",
+    "14.1",
+    "9.7"
+   ],
+   [
+    "Sep 26",
+    "14.2",
+    "10.1"
+   ],
+   [
+    "Oct 26",
+    "15.2",
+    "10.7"
+   ]
+  ],
+  "description": "Time from arrival to admission, transfer or discharge. Latest month provisional."
+ },
+ {
+  "trust": "Wye Valley",
+  "service": "trust",
+  "name": "Elective proportion waiting within 18 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "64.6%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/wye-valley-nhs-trust",
+  "comparison": "England 65.8%",
+  "rows": [
+   [
+    "Oct 25",
+    "63.5",
+    "61.8"
+   ],
+   [
+    "Nov 25",
+    "63.9",
+    "61.8"
+   ],
+   [
+    "Dec 25",
+    "64.3",
+    "61.5"
+   ],
+   [
+    "Jan 26",
+    "65.2",
+    "61.5"
+   ],
+   [
+    "Feb 26",
+    "66",
+    "62.6"
+   ],
+   [
+    "Mar 26",
+    "67.8",
+    "65.3"
+   ],
+   [
+    "Apr 26",
+    "67.3",
+    "65"
+   ],
+   [
+    "May 26",
+    "66.9",
+    "65.6"
+   ],
+   [
+    "Jun 26",
+    "66",
+    "65.8"
+   ],
+   [
+    "Jul 26",
+    "66",
+    "65.4"
+   ],
+   [
+    "Aug 26",
+    "65.8",
+    "65.2"
+   ],
+   [
+    "Sep 26",
+    "64.6",
+    "65.8"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Wye Valley",
+  "service": "trust",
+  "name": "Elective proportion waiting over 52 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "1%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/wye-valley-nhs-trust",
+  "comparison": "England 1.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "2.9",
+    "2.3"
+   ],
+   [
+    "Nov 25",
+    "2.5",
+    "2.1"
+   ],
+   [
+    "Dec 25",
+    "2.4",
+    "1.9"
+   ],
+   [
+    "Jan 26",
+    "1.9",
+    "1.9"
+   ],
+   [
+    "Feb 26",
+    "1.6",
+    "1.7"
+   ],
+   [
+    "Mar 26",
+    "0.7",
+    "1.3"
+   ],
+   [
+    "Apr 26",
+    "0.6",
+    "1.4"
+   ],
+   [
+    "May 26",
+    "0.7",
+    "1.4"
+   ],
+   [
+    "Jun 26",
+    "0.6",
+    "1.5"
+   ],
+   [
+    "Jul 26",
+    "0.8",
+    "1.5"
+   ],
+   [
+    "Aug 26",
+    "1",
+    "1.5"
+   ],
+   [
+    "Sep 26",
+    "1",
+    "1.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Wye Valley",
+  "service": "trust",
+  "name": "Cancer faster diagnosis",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "84.4%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/wye-valley-nhs-trust",
+  "comparison": "England 76.2%",
+  "rows": [
+   [
+    "Oct 25",
+    "84.6",
+    "76"
+   ],
+   [
+    "Nov 25",
+    "84.2",
+    "76.4"
+   ],
+   [
+    "Dec 25",
+    "83.5",
+    "77.4"
+   ],
+   [
+    "Jan 26",
+    "79.8",
+    "72.7"
+   ],
+   [
+    "Feb 26",
+    "86.2",
+    "80.5"
+   ],
+   [
+    "Mar 26",
+    "83.5",
+    "79.5"
+   ],
+   [
+    "Apr 26",
+    "82.2",
+    "75.9"
+   ],
+   [
+    "May 26",
+    "84.3",
+    "79"
+   ],
+   [
+    "Jun 26",
+    "86.4",
+    "79"
+   ],
+   [
+    "Jul 26",
+    "86.5",
+    "79.3"
+   ],
+   [
+    "Aug 26",
+    "85.4",
+    "78.6"
+   ],
+   [
+    "Sep 26",
+    "84.4",
+    "76.2"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Wye Valley",
+  "service": "trust",
+  "name": "Cancer 31-day treatment standard",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "95.7%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/wye-valley-nhs-trust",
+  "comparison": "England 91.5%",
+  "rows": [
+   [
+    "Oct 25",
+    "93.6",
+    "92.6"
+   ],
+   [
+    "Nov 25",
+    "90.5",
+    "91.6"
+   ],
+   [
+    "Dec 25",
+    "97.1",
+    "92.5"
+   ],
+   [
+    "Jan 26",
+    "90.2",
+    "89.8"
+   ],
+   [
+    "Feb 26",
+    "98",
+    "93"
+   ],
+   [
+    "Mar 26",
+    "96.4",
+    "92.8"
+   ],
+   [
+    "Apr 26",
+    "94.9",
+    "91.5"
+   ],
+   [
+    "May 26",
+    "95.1",
+    "92.8"
+   ],
+   [
+    "Jun 26",
+    "96.7",
+    "92.2"
+   ],
+   [
+    "Jul 26",
+    "96.3",
+    "92.5"
+   ],
+   [
+    "Aug 26",
+    "97.2",
+    "92.1"
+   ],
+   [
+    "Sep 26",
+    "95.7",
+    "91.5"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Wye Valley",
+  "service": "trust",
+  "name": "Cancer 62-day combined",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "77.3%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/wye-valley-nhs-trust",
+  "comparison": "England 70.7%",
+  "rows": [
+   [
+    "Oct 25",
+    "75.5",
+    "69.1"
+   ],
+   [
+    "Nov 25",
+    "81.8",
+    "70.5"
+   ],
+   [
+    "Dec 25",
+    "89.3",
+    "72.1"
+   ],
+   [
+    "Jan 26",
+    "81.7",
+    "68.6"
+   ],
+   [
+    "Feb 26",
+    "76.8",
+    "68.9"
+   ],
+   [
+    "Mar 26",
+    "89",
+    "72.9"
+   ],
+   [
+    "Apr 26",
+    "76.5",
+    "70"
+   ],
+   [
+    "May 26",
+    "80.5",
+    "69.6"
+   ],
+   [
+    "Jun 26",
+    "85.4",
+    "69.9"
+   ],
+   [
+    "Jul 26",
+    "85.1",
+    "71.2"
+   ],
+   [
+    "Aug 26",
+    "80.6",
+    "71.9"
+   ],
+   [
+    "Sep 26",
+    "77.3",
+    "70.7"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Wye Valley",
+  "service": "trust",
+  "name": "Diagnostics proportion waiting over 6 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "14.2%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/wye-valley-nhs-trust",
+  "comparison": "England 22.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "13.3",
+    "21.3"
+   ],
+   [
+    "Nov 25",
+    "13.9",
+    "21.7"
+   ],
+   [
+    "Dec 25",
+    "15.8",
+    "24.8"
+   ],
+   [
+    "Jan 26",
+    "14.1",
+    "24.7"
+   ],
+   [
+    "Feb 26",
+    "11.4",
+    "20.3"
+   ],
+   [
+    "Mar 26",
+    "11.8",
+    "21.2"
+   ],
+   [
+    "Apr 26",
+    "13.7",
+    "24.9"
+   ],
+   [
+    "May 26",
+    "15.2",
+    "24"
+   ],
+   [
+    "Jun 26",
+    "18.2",
+    "23.3"
+   ],
+   [
+    "Jul 26",
+    "19.3",
+    "23.1"
+   ],
+   [
+    "Aug 26",
+    "17",
+    "24.7"
+   ],
+   [
+    "Sep 26",
+    "14.2",
+    "22.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "Wye Valley",
+  "service": "trust",
+  "name": "A&E 4-hour performance",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "67.3%",
+  "period": "Oct 2026",
+  "scope": "Acute trust footprint",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/wye-valley-nhs-trust",
+  "comparison": "England 74%",
+  "rows": [
+   [
+    "Nov 25",
+    "68.5",
+    "74.2"
+   ],
+   [
+    "Dec 25",
+    "65.2",
+    "73.8"
+   ],
+   [
+    "Jan 26",
+    "65",
+    "72.5"
+   ],
+   [
+    "Feb 26",
+    "63.2",
+    "74.1"
+   ],
+   [
+    "Mar 26",
+    "63.7",
+    "77.1"
+   ],
+   [
+    "Apr 26",
+    "66.2",
+    "76.9"
+   ],
+   [
+    "May 26",
+    "63.1",
+    "75.7"
+   ],
+   [
+    "Jun 26",
+    "62.6",
+    "75"
+   ],
+   [
+    "Jul 26",
+    "65.3",
+    "75.4"
+   ],
+   [
+    "Aug 26",
+    "63.9",
+    "75.1"
+   ],
+   [
+    "Sep 26",
+    "65.3",
+    "74.4"
+   ],
+   [
+    "Oct 26",
+    "67.3",
+    "74"
+   ]
+  ],
+  "description": "Admission, transfer or discharge within four hours. The gateway uses the acute trust footprint for this series."
+ },
+ {
+  "trust": "Wye Valley",
+  "service": "trust",
+  "name": "A&E 12-hour performance",
+  "domain": "Safety",
+  "type": "Process",
+  "value": "9%",
+  "period": "Oct 2026",
+  "scope": "Type 1 and 2 EDs",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/wye-valley-nhs-trust",
+  "comparison": "England 10.7%",
+  "rows": [
+   [
+    "Nov 25",
+    "11.5",
+    "10.2"
+   ],
+   [
+    "Dec 25",
+    "11.6",
+    "10.5"
+   ],
+   [
+    "Jan 26",
+    "15.1",
+    "13.1"
+   ],
+   [
+    "Feb 26",
+    "13.9",
+    "11.3"
+   ],
+   [
+    "Mar 26",
+    "13.5",
+    "9"
+   ],
+   [
+    "Apr 26",
+    "10.5",
+    "9.3"
+   ],
+   [
+    "May 26",
+    "12.2",
+    "9.7"
+   ],
+   [
+    "Jun 26",
+    "13.2",
+    "9.8"
+   ],
+   [
+    "Jul 26",
+    "10.3",
+    "9.6"
+   ],
+   [
+    "Aug 26",
+    "11.7",
+    "9.7"
+   ],
+   [
+    "Sep 26",
+    "11.6",
+    "10.1"
+   ],
+   [
+    "Oct 26",
+    "9",
+    "10.7"
+   ]
+  ],
+  "description": "Time from arrival to admission, transfer or discharge. Latest month provisional."
+ },
+ {
+  "trust": "UHCW",
+  "service": "trust",
+  "name": "Elective proportion waiting within 18 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "60.8%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/university-hospitals-coventry-and-warwickshire-nhs-trust",
+  "comparison": "England 65.8%",
+  "rows": [
+   [
+    "Oct 25",
+    "58.1",
+    "61.8"
+   ],
+   [
+    "Nov 25",
+    "56.3",
+    "61.8"
+   ],
+   [
+    "Dec 25",
+    "55.7",
+    "61.5"
+   ],
+   [
+    "Jan 26",
+    "55.9",
+    "61.5"
+   ],
+   [
+    "Feb 26",
+    "57.8",
+    "62.6"
+   ],
+   [
+    "Mar 26",
+    "59.2",
+    "65.3"
+   ],
+   [
+    "Apr 26",
+    "58.4",
+    "65"
+   ],
+   [
+    "May 26",
+    "58",
+    "65.6"
+   ],
+   [
+    "Jun 26",
+    "57.9",
+    "65.8"
+   ],
+   [
+    "Jul 26",
+    "58.3",
+    "65.4"
+   ],
+   [
+    "Aug 26",
+    "58.8",
+    "65.2"
+   ],
+   [
+    "Sep 26",
+    "60.8",
+    "65.8"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "UHCW",
+  "service": "trust",
+  "name": "Elective proportion waiting over 52 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "2.8%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/university-hospitals-coventry-and-warwickshire-nhs-trust",
+  "comparison": "England 1.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "2.8",
+    "2.3"
+   ],
+   [
+    "Nov 25",
+    "3",
+    "2.1"
+   ],
+   [
+    "Dec 25",
+    "2.6",
+    "1.9"
+   ],
+   [
+    "Jan 26",
+    "2.8",
+    "1.9"
+   ],
+   [
+    "Feb 26",
+    "2.6",
+    "1.7"
+   ],
+   [
+    "Mar 26",
+    "2.3",
+    "1.3"
+   ],
+   [
+    "Apr 26",
+    "2.4",
+    "1.4"
+   ],
+   [
+    "May 26",
+    "3",
+    "1.4"
+   ],
+   [
+    "Jun 26",
+    "3.2",
+    "1.5"
+   ],
+   [
+    "Jul 26",
+    "3.7",
+    "1.5"
+   ],
+   [
+    "Aug 26",
+    "3.3",
+    "1.5"
+   ],
+   [
+    "Sep 26",
+    "2.8",
+    "1.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "UHCW",
+  "service": "trust",
+  "name": "Cancer faster diagnosis",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "83%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/university-hospitals-coventry-and-warwickshire-nhs-trust",
+  "comparison": "England 76.2%",
+  "rows": [
+   [
+    "Oct 25",
+    "78.4",
+    "76"
+   ],
+   [
+    "Nov 25",
+    "81.8",
+    "76.4"
+   ],
+   [
+    "Dec 25",
+    "83.6",
+    "77.4"
+   ],
+   [
+    "Jan 26",
+    "82.7",
+    "72.7"
+   ],
+   [
+    "Feb 26",
+    "85.2",
+    "80.5"
+   ],
+   [
+    "Mar 26",
+    "87.2",
+    "79.5"
+   ],
+   [
+    "Apr 26",
+    "84.3",
+    "75.9"
+   ],
+   [
+    "May 26",
+    "87.1",
+    "79"
+   ],
+   [
+    "Jun 26",
+    "87.3",
+    "79"
+   ],
+   [
+    "Jul 26",
+    "87",
+    "79.3"
+   ],
+   [
+    "Aug 26",
+    "85.6",
+    "78.6"
+   ],
+   [
+    "Sep 26",
+    "83",
+    "76.2"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "UHCW",
+  "service": "trust",
+  "name": "Cancer 31-day treatment standard",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "96.6%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/university-hospitals-coventry-and-warwickshire-nhs-trust",
+  "comparison": "England 91.5%",
+  "rows": [
+   [
+    "Oct 25",
+    "97.4",
+    "92.6"
+   ],
+   [
+    "Nov 25",
+    "96.2",
+    "91.6"
+   ],
+   [
+    "Dec 25",
+    "96.1",
+    "92.5"
+   ],
+   [
+    "Jan 26",
+    "96.2",
+    "89.8"
+   ],
+   [
+    "Feb 26",
+    "96.8",
+    "93"
+   ],
+   [
+    "Mar 26",
+    "96.7",
+    "92.8"
+   ],
+   [
+    "Apr 26",
+    "96.2",
+    "91.5"
+   ],
+   [
+    "May 26",
+    "96.7",
+    "92.8"
+   ],
+   [
+    "Jun 26",
+    "96.4",
+    "92.2"
+   ],
+   [
+    "Jul 26",
+    "96.8",
+    "92.5"
+   ],
+   [
+    "Aug 26",
+    "98.1",
+    "92.1"
+   ],
+   [
+    "Sep 26",
+    "96.6",
+    "91.5"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "UHCW",
+  "service": "trust",
+  "name": "Cancer 62-day combined",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "74.6%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/university-hospitals-coventry-and-warwickshire-nhs-trust",
+  "comparison": "England 70.7%",
+  "rows": [
+   [
+    "Oct 25",
+    "64.6",
+    "69.1"
+   ],
+   [
+    "Nov 25",
+    "73.1",
+    "70.5"
+   ],
+   [
+    "Dec 25",
+    "73.3",
+    "72.1"
+   ],
+   [
+    "Jan 26",
+    "73.3",
+    "68.6"
+   ],
+   [
+    "Feb 26",
+    "72.9",
+    "68.9"
+   ],
+   [
+    "Mar 26",
+    "76.1",
+    "72.9"
+   ],
+   [
+    "Apr 26",
+    "71.5",
+    "70"
+   ],
+   [
+    "May 26",
+    "72.6",
+    "69.6"
+   ],
+   [
+    "Jun 26",
+    "72.4",
+    "69.9"
+   ],
+   [
+    "Jul 26",
+    "77.1",
+    "71.2"
+   ],
+   [
+    "Aug 26",
+    "77.5",
+    "71.9"
+   ],
+   [
+    "Sep 26",
+    "74.6",
+    "70.7"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "UHCW",
+  "service": "trust",
+  "name": "Diagnostics proportion waiting over 6 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "5.6%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/university-hospitals-coventry-and-warwickshire-nhs-trust",
+  "comparison": "England 22.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "11.5",
+    "21.3"
+   ],
+   [
+    "Nov 25",
+    "13.5",
+    "21.7"
+   ],
+   [
+    "Dec 25",
+    "19.5",
+    "24.8"
+   ],
+   [
+    "Jan 26",
+    "17.8",
+    "24.7"
+   ],
+   [
+    "Feb 26",
+    "11.2",
+    "20.3"
+   ],
+   [
+    "Mar 26",
+    "7",
+    "21.2"
+   ],
+   [
+    "Apr 26",
+    "6.8",
+    "24.9"
+   ],
+   [
+    "May 26",
+    "5",
+    "24"
+   ],
+   [
+    "Jun 26",
+    "4.8",
+    "23.3"
+   ],
+   [
+    "Jul 26",
+    "5",
+    "23.1"
+   ],
+   [
+    "Aug 26",
+    "6.9",
+    "24.7"
+   ],
+   [
+    "Sep 26",
+    "5.6",
+    "22.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "UHCW",
+  "service": "trust",
+  "name": "A&E 4-hour performance",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "75.9%",
+  "period": "Oct 2026",
+  "scope": "Acute trust footprint",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/university-hospitals-coventry-and-warwickshire-nhs-trust",
+  "comparison": "England 74%",
+  "rows": [
+   [
+    "Nov 25",
+    "72.4",
+    "74.2"
+   ],
+   [
+    "Dec 25",
+    "72.4",
+    "73.8"
+   ],
+   [
+    "Jan 26",
+    "72.7",
+    "72.5"
+   ],
+   [
+    "Feb 26",
+    "74.1",
+    "74.1"
+   ],
+   [
+    "Mar 26",
+    "76.3",
+    "77.1"
+   ],
+   [
+    "Apr 26",
+    "75.7",
+    "76.9"
+   ],
+   [
+    "May 26",
+    "74.7",
+    "75.7"
+   ],
+   [
+    "Jun 26",
+    "75.2",
+    "75"
+   ],
+   [
+    "Jul 26",
+    "75.7",
+    "75.4"
+   ],
+   [
+    "Aug 26",
+    "74.3",
+    "75.1"
+   ],
+   [
+    "Sep 26",
+    "75.3",
+    "74.4"
+   ],
+   [
+    "Oct 26",
+    "75.9",
+    "74"
+   ]
+  ],
+  "description": "Admission, transfer or discharge within four hours. The gateway uses the acute trust footprint for this series."
+ },
+ {
+  "trust": "UHCW",
+  "service": "trust",
+  "name": "A&E 12-hour performance",
+  "domain": "Safety",
+  "type": "Process",
+  "value": "11.3%",
+  "period": "Oct 2026",
+  "scope": "Type 1 and 2 EDs",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/university-hospitals-coventry-and-warwickshire-nhs-trust",
+  "comparison": "England 10.7%",
+  "rows": [
+   [
+    "Nov 25",
+    "10.7",
+    "10.2"
+   ],
+   [
+    "Dec 25",
+    "8.6",
+    "10.5"
+   ],
+   [
+    "Jan 26",
+    "14.5",
+    "13.1"
+   ],
+   [
+    "Feb 26",
+    "13.4",
+    "11.3"
+   ],
+   [
+    "Mar 26",
+    "9.6",
+    "9"
+   ],
+   [
+    "Apr 26",
+    "11.6",
+    "9.3"
+   ],
+   [
+    "May 26",
+    "12.8",
+    "9.7"
+   ],
+   [
+    "Jun 26",
+    "11.2",
+    "9.8"
+   ],
+   [
+    "Jul 26",
+    "11.3",
+    "9.6"
+   ],
+   [
+    "Aug 26",
+    "12.7",
+    "9.7"
+   ],
+   [
+    "Sep 26",
+    "11.5",
+    "10.1"
+   ],
+   [
+    "Oct 26",
+    "11.3",
+    "10.7"
+   ]
+  ],
+  "description": "Time from arrival to admission, transfer or discharge. Latest month provisional."
+ },
+ {
+  "trust": "South Warwickshire",
+  "service": "trust",
+  "name": "Elective proportion waiting within 18 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "66.8%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/south-warwickshire-university-nhs-foundation-trust",
+  "comparison": "England 65.8%",
+  "rows": [
+   [
+    "Oct 25",
+    "64.6",
+    "61.8"
+   ],
+   [
+    "Nov 25",
+    "65.1",
+    "61.8"
+   ],
+   [
+    "Dec 25",
+    "65.4",
+    "61.5"
+   ],
+   [
+    "Jan 26",
+    "65.7",
+    "61.5"
+   ],
+   [
+    "Feb 26",
+    "66.7",
+    "62.6"
+   ],
+   [
+    "Mar 26",
+    "68.9",
+    "65.3"
+   ],
+   [
+    "Apr 26",
+    "68.7",
+    "65"
+   ],
+   [
+    "May 26",
+    "69",
+    "65.6"
+   ],
+   [
+    "Jun 26",
+    "69.3",
+    "65.8"
+   ],
+   [
+    "Jul 26",
+    "68.3",
+    "65.4"
+   ],
+   [
+    "Aug 26",
+    "67.3",
+    "65.2"
+   ],
+   [
+    "Sep 26",
+    "66.8",
+    "65.8"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "South Warwickshire",
+  "service": "trust",
+  "name": "Elective proportion waiting over 52 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "1.4%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/south-warwickshire-university-nhs-foundation-trust",
+  "comparison": "England 1.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "1.5",
+    "2.3"
+   ],
+   [
+    "Nov 25",
+    "1.4",
+    "2.1"
+   ],
+   [
+    "Dec 25",
+    "1.2",
+    "1.9"
+   ],
+   [
+    "Jan 26",
+    "1.4",
+    "1.9"
+   ],
+   [
+    "Feb 26",
+    "1.1",
+    "1.7"
+   ],
+   [
+    "Mar 26",
+    "0.6",
+    "1.3"
+   ],
+   [
+    "Apr 26",
+    "0.6",
+    "1.4"
+   ],
+   [
+    "May 26",
+    "0.7",
+    "1.4"
+   ],
+   [
+    "Jun 26",
+    "0.8",
+    "1.5"
+   ],
+   [
+    "Jul 26",
+    "1",
+    "1.5"
+   ],
+   [
+    "Aug 26",
+    "1.2",
+    "1.5"
+   ],
+   [
+    "Sep 26",
+    "1.4",
+    "1.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "South Warwickshire",
+  "service": "trust",
+  "name": "Cancer faster diagnosis",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "78.3%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/south-warwickshire-university-nhs-foundation-trust",
+  "comparison": "England 76.2%",
+  "rows": [
+   [
+    "Oct 25",
+    "75.2",
+    "76"
+   ],
+   [
+    "Nov 25",
+    "80",
+    "76.4"
+   ],
+   [
+    "Dec 25",
+    "77.6",
+    "77.4"
+   ],
+   [
+    "Jan 26",
+    "75.2",
+    "72.7"
+   ],
+   [
+    "Feb 26",
+    "84.3",
+    "80.5"
+   ],
+   [
+    "Mar 26",
+    "82.4",
+    "79.5"
+   ],
+   [
+    "Apr 26",
+    "81.6",
+    "75.9"
+   ],
+   [
+    "May 26",
+    "85.1",
+    "79"
+   ],
+   [
+    "Jun 26",
+    "84",
+    "79"
+   ],
+   [
+    "Jul 26",
+    "83.7",
+    "79.3"
+   ],
+   [
+    "Aug 26",
+    "81",
+    "78.6"
+   ],
+   [
+    "Sep 26",
+    "78.3",
+    "76.2"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "South Warwickshire",
+  "service": "trust",
+  "name": "Cancer 31-day treatment standard",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "88.4%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/south-warwickshire-university-nhs-foundation-trust",
+  "comparison": "England 91.5%",
+  "rows": [
+   [
+    "Oct 25",
+    "95.1",
+    "92.6"
+   ],
+   [
+    "Nov 25",
+    "94.5",
+    "91.6"
+   ],
+   [
+    "Dec 25",
+    "91.6",
+    "92.5"
+   ],
+   [
+    "Jan 26",
+    "84.2",
+    "89.8"
+   ],
+   [
+    "Feb 26",
+    "96",
+    "93"
+   ],
+   [
+    "Mar 26",
+    "90.7",
+    "92.8"
+   ],
+   [
+    "Apr 26",
+    "93.8",
+    "91.5"
+   ],
+   [
+    "May 26",
+    "90.4",
+    "92.8"
+   ],
+   [
+    "Jun 26",
+    "88.4",
+    "92.2"
+   ],
+   [
+    "Jul 26",
+    "87.6",
+    "92.5"
+   ],
+   [
+    "Aug 26",
+    "93.2",
+    "92.1"
+   ],
+   [
+    "Sep 26",
+    "88.4",
+    "91.5"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "South Warwickshire",
+  "service": "trust",
+  "name": "Cancer 62-day combined",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "61%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/south-warwickshire-university-nhs-foundation-trust",
+  "comparison": "England 70.7%",
+  "rows": [
+   [
+    "Oct 25",
+    "58.1",
+    "69.1"
+   ],
+   [
+    "Nov 25",
+    "64.8",
+    "70.5"
+   ],
+   [
+    "Dec 25",
+    "61.7",
+    "72.1"
+   ],
+   [
+    "Jan 26",
+    "68.4",
+    "68.6"
+   ],
+   [
+    "Feb 26",
+    "70",
+    "68.9"
+   ],
+   [
+    "Mar 26",
+    "62.7",
+    "72.9"
+   ],
+   [
+    "Apr 26",
+    "64.9",
+    "70"
+   ],
+   [
+    "May 26",
+    "64",
+    "69.6"
+   ],
+   [
+    "Jun 26",
+    "71.5",
+    "69.9"
+   ],
+   [
+    "Jul 26",
+    "68.9",
+    "71.2"
+   ],
+   [
+    "Aug 26",
+    "66.8",
+    "71.9"
+   ],
+   [
+    "Sep 26",
+    "61",
+    "70.7"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "South Warwickshire",
+  "service": "trust",
+  "name": "Diagnostics proportion waiting over 6 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "9.6%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/south-warwickshire-university-nhs-foundation-trust",
+  "comparison": "England 22.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "6.4",
+    "21.3"
+   ],
+   [
+    "Nov 25",
+    "2.1",
+    "21.7"
+   ],
+   [
+    "Dec 25",
+    "3.3",
+    "24.8"
+   ],
+   [
+    "Jan 26",
+    "4.6",
+    "24.7"
+   ],
+   [
+    "Feb 26",
+    "2.9",
+    "20.3"
+   ],
+   [
+    "Mar 26",
+    "3.5",
+    "21.2"
+   ],
+   [
+    "Apr 26",
+    "5.6",
+    "24.9"
+   ],
+   [
+    "May 26",
+    "4.7",
+    "24"
+   ],
+   [
+    "Jun 26",
+    "2.5",
+    "23.3"
+   ],
+   [
+    "Jul 26",
+    "3.2",
+    "23.1"
+   ],
+   [
+    "Aug 26",
+    "9.1",
+    "24.7"
+   ],
+   [
+    "Sep 26",
+    "9.6",
+    "22.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "South Warwickshire",
+  "service": "trust",
+  "name": "A&E 4-hour performance",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "68.4%",
+  "period": "Oct 2026",
+  "scope": "Acute trust footprint",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/south-warwickshire-university-nhs-foundation-trust",
+  "comparison": "England 74%",
+  "rows": [
+   [
+    "Nov 25",
+    "74.6",
+    "74.2"
+   ],
+   [
+    "Dec 25",
+    "76.2",
+    "73.8"
+   ],
+   [
+    "Jan 26",
+    "68.4",
+    "72.5"
+   ],
+   [
+    "Feb 26",
+    "72.8",
+    "74.1"
+   ],
+   [
+    "Mar 26",
+    "80.1",
+    "77.1"
+   ],
+   [
+    "Apr 26",
+    "77.9",
+    "76.9"
+   ],
+   [
+    "May 26",
+    "73.3",
+    "75.7"
+   ],
+   [
+    "Jun 26",
+    "77.2",
+    "75"
+   ],
+   [
+    "Jul 26",
+    "75.3",
+    "75.4"
+   ],
+   [
+    "Aug 26",
+    "72.4",
+    "75.1"
+   ],
+   [
+    "Sep 26",
+    "69.4",
+    "74.4"
+   ],
+   [
+    "Oct 26",
+    "68.4",
+    "74"
+   ]
+  ],
+  "description": "Admission, transfer or discharge within four hours. The gateway uses the acute trust footprint for this series."
+ },
+ {
+  "trust": "South Warwickshire",
+  "service": "trust",
+  "name": "A&E 12-hour performance",
+  "domain": "Safety",
+  "type": "Process",
+  "value": "4%",
+  "period": "Oct 2026",
+  "scope": "Type 1 and 2 EDs",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/south-warwickshire-university-nhs-foundation-trust",
+  "comparison": "England 10.7%",
+  "rows": [
+   [
+    "Nov 25",
+    "3.2",
+    "10.2"
+   ],
+   [
+    "Dec 25",
+    "3.1",
+    "10.5"
+   ],
+   [
+    "Jan 26",
+    "8.3",
+    "13.1"
+   ],
+   [
+    "Feb 26",
+    "4.6",
+    "11.3"
+   ],
+   [
+    "Mar 26",
+    "4.9",
+    "9"
+   ],
+   [
+    "Apr 26",
+    "2.1",
+    "9.3"
+   ],
+   [
+    "May 26",
+    "4.2",
+    "9.7"
+   ],
+   [
+    "Jun 26",
+    "3",
+    "9.8"
+   ],
+   [
+    "Jul 26",
+    "3.5",
+    "9.6"
+   ],
+   [
+    "Aug 26",
+    "3.9",
+    "9.7"
+   ],
+   [
+    "Sep 26",
+    "6.9",
+    "10.1"
+   ],
+   [
+    "Oct 26",
+    "4",
+    "10.7"
+   ]
+  ],
+  "description": "Time from arrival to admission, transfer or discharge. Latest month provisional."
+ },
+ {
+  "trust": "George Eliot",
+  "service": "trust",
+  "name": "Elective proportion waiting within 18 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "65.2%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/george-eliot-hospital-nhs-trust",
+  "comparison": "England 65.8%",
+  "rows": [
+   [
+    "Oct 25",
+    "65.6",
+    "61.8"
+   ],
+   [
+    "Nov 25",
+    "65.1",
+    "61.8"
+   ],
+   [
+    "Dec 25",
+    "64.1",
+    "61.5"
+   ],
+   [
+    "Jan 26",
+    "63.8",
+    "61.5"
+   ],
+   [
+    "Feb 26",
+    "64.2",
+    "62.6"
+   ],
+   [
+    "Mar 26",
+    "66.8",
+    "65.3"
+   ],
+   [
+    "Apr 26",
+    "64.5",
+    "65"
+   ],
+   [
+    "May 26",
+    "64.1",
+    "65.6"
+   ],
+   [
+    "Jun 26",
+    "64.5",
+    "65.8"
+   ],
+   [
+    "Jul 26",
+    "64.3",
+    "65.4"
+   ],
+   [
+    "Aug 26",
+    "64.3",
+    "65.2"
+   ],
+   [
+    "Sep 26",
+    "65.2",
+    "65.8"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "George Eliot",
+  "service": "trust",
+  "name": "Elective proportion waiting over 52 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "0.6%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/george-eliot-hospital-nhs-trust",
+  "comparison": "England 1.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "0.8",
+    "2.3"
+   ],
+   [
+    "Nov 25",
+    "0.9",
+    "2.1"
+   ],
+   [
+    "Dec 25",
+    "0.8",
+    "1.9"
+   ],
+   [
+    "Jan 26",
+    "1.2",
+    "1.9"
+   ],
+   [
+    "Feb 26",
+    "1",
+    "1.7"
+   ],
+   [
+    "Mar 26",
+    "0.5",
+    "1.3"
+   ],
+   [
+    "Apr 26",
+    "0.7",
+    "1.4"
+   ],
+   [
+    "May 26",
+    "0.6",
+    "1.4"
+   ],
+   [
+    "Jun 26",
+    "0.5",
+    "1.5"
+   ],
+   [
+    "Jul 26",
+    "0.5",
+    "1.5"
+   ],
+   [
+    "Aug 26",
+    "0.5",
+    "1.5"
+   ],
+   [
+    "Sep 26",
+    "0.6",
+    "1.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "George Eliot",
+  "service": "trust",
+  "name": "Cancer faster diagnosis",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "74.7%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/george-eliot-hospital-nhs-trust",
+  "comparison": "England 76.2%",
+  "rows": [
+   [
+    "Oct 25",
+    "78.7",
+    "76"
+   ],
+   [
+    "Nov 25",
+    "75.8",
+    "76.4"
+   ],
+   [
+    "Dec 25",
+    "75.7",
+    "77.4"
+   ],
+   [
+    "Jan 26",
+    "78.4",
+    "72.7"
+   ],
+   [
+    "Feb 26",
+    "86.6",
+    "80.5"
+   ],
+   [
+    "Mar 26",
+    "83.7",
+    "79.5"
+   ],
+   [
+    "Apr 26",
+    "75.6",
+    "75.9"
+   ],
+   [
+    "May 26",
+    "83.6",
+    "79"
+   ],
+   [
+    "Jun 26",
+    "76.7",
+    "79"
+   ],
+   [
+    "Jul 26",
+    "74.8",
+    "79.3"
+   ],
+   [
+    "Aug 26",
+    "78.6",
+    "78.6"
+   ],
+   [
+    "Sep 26",
+    "74.7",
+    "76.2"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "George Eliot",
+  "service": "trust",
+  "name": "Cancer 31-day treatment standard",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "98.8%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/george-eliot-hospital-nhs-trust",
+  "comparison": "England 91.5%",
+  "rows": [
+   [
+    "Oct 25",
+    "97.1",
+    "92.6"
+   ],
+   [
+    "Nov 25",
+    "95.7",
+    "91.6"
+   ],
+   [
+    "Dec 25",
+    "95.1",
+    "92.5"
+   ],
+   [
+    "Jan 26",
+    "97.8",
+    "89.8"
+   ],
+   [
+    "Feb 26",
+    "88.4",
+    "93"
+   ],
+   [
+    "Mar 26",
+    "95.8",
+    "92.8"
+   ],
+   [
+    "Apr 26",
+    "98.7",
+    "91.5"
+   ],
+   [
+    "May 26",
+    "96.6",
+    "92.8"
+   ],
+   [
+    "Jun 26",
+    "98.6",
+    "92.2"
+   ],
+   [
+    "Jul 26",
+    "97.8",
+    "92.5"
+   ],
+   [
+    "Aug 26",
+    "98.5",
+    "92.1"
+   ],
+   [
+    "Sep 26",
+    "98.8",
+    "91.5"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "George Eliot",
+  "service": "trust",
+  "name": "Cancer 62-day combined",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "64.4%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/george-eliot-hospital-nhs-trust",
+  "comparison": "England 70.7%",
+  "rows": [
+   [
+    "Oct 25",
+    "73.7",
+    "69.1"
+   ],
+   [
+    "Nov 25",
+    "65.5",
+    "70.5"
+   ],
+   [
+    "Dec 25",
+    "62.1",
+    "72.1"
+   ],
+   [
+    "Jan 26",
+    "61.7",
+    "68.6"
+   ],
+   [
+    "Feb 26",
+    "58.3",
+    "68.9"
+   ],
+   [
+    "Mar 26",
+    "83.1",
+    "72.9"
+   ],
+   [
+    "Apr 26",
+    "74.5",
+    "70"
+   ],
+   [
+    "May 26",
+    "61.6",
+    "69.6"
+   ],
+   [
+    "Jun 26",
+    "68.5",
+    "69.9"
+   ],
+   [
+    "Jul 26",
+    "67.2",
+    "71.2"
+   ],
+   [
+    "Aug 26",
+    "63.6",
+    "71.9"
+   ],
+   [
+    "Sep 26",
+    "64.4",
+    "70.7"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "George Eliot",
+  "service": "trust",
+  "name": "Diagnostics proportion waiting over 6 weeks",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "23.3%",
+  "period": "Sep 2026",
+  "scope": "Trust",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/george-eliot-hospital-nhs-trust",
+  "comparison": "England 22.6%",
+  "rows": [
+   [
+    "Oct 25",
+    "8.7",
+    "21.3"
+   ],
+   [
+    "Nov 25",
+    "10.6",
+    "21.7"
+   ],
+   [
+    "Dec 25",
+    "11",
+    "24.8"
+   ],
+   [
+    "Jan 26",
+    "13",
+    "24.7"
+   ],
+   [
+    "Feb 26",
+    "11.2",
+    "20.3"
+   ],
+   [
+    "Mar 26",
+    "16.5",
+    "21.2"
+   ],
+   [
+    "Apr 26",
+    "24.8",
+    "24.9"
+   ],
+   [
+    "May 26",
+    "25.9",
+    "24"
+   ],
+   [
+    "Jun 26",
+    "27.3",
+    "23.3"
+   ],
+   [
+    "Jul 26",
+    "30.2",
+    "23.1"
+   ],
+   [
+    "Aug 26",
+    "29.8",
+    "24.7"
+   ],
+   [
+    "Sep 26",
+    "23.3",
+    "22.6"
+   ]
+  ],
+  "description": ""
+ },
+ {
+  "trust": "George Eliot",
+  "service": "trust",
+  "name": "A&E 4-hour performance",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "76.3%",
+  "period": "Oct 2026",
+  "scope": "Acute trust footprint",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/george-eliot-hospital-nhs-trust",
+  "comparison": "England 74%",
+  "rows": [
+   [
+    "Nov 25",
+    "78.9",
+    "74.2"
+   ],
+   [
+    "Dec 25",
+    "78.2",
+    "73.8"
+   ],
+   [
+    "Jan 26",
+    "73.6",
+    "72.5"
+   ],
+   [
+    "Feb 26",
+    "80.2",
+    "74.1"
+   ],
+   [
+    "Mar 26",
+    "91",
+    "77.1"
+   ],
+   [
+    "Apr 26",
+    "89.6",
+    "76.9"
+   ],
+   [
+    "May 26",
+    "89.1",
+    "75.7"
+   ],
+   [
+    "Jun 26",
+    "89.2",
+    "75"
+   ],
+   [
+    "Jul 26",
+    "91.4",
+    "75.4"
+   ],
+   [
+    "Aug 26",
+    "87.7",
+    "75.1"
+   ],
+   [
+    "Sep 26",
+    "86.7",
+    "74.4"
+   ],
+   [
+    "Oct 26",
+    "76.3",
+    "74"
+   ]
+  ],
+  "description": "Admission, transfer or discharge within four hours. The gateway uses the acute trust footprint for this series."
+ },
+ {
+  "trust": "George Eliot",
+  "service": "trust",
+  "name": "A&E 12-hour performance",
+  "domain": "Safety",
+  "type": "Process",
+  "value": "10.4%",
+  "period": "Oct 2026",
+  "scope": "Type 1 and 2 EDs",
+  "source": "NHS England public data gateway",
+  "url": "https://data.england.nhs.uk/providers/george-eliot-hospital-nhs-trust",
+  "comparison": "England 10.7%",
+  "rows": [
+   [
+    "Nov 25",
+    "11.1",
+    "10.2"
+   ],
+   [
+    "Dec 25",
+    "12.2",
+    "10.5"
+   ],
+   [
+    "Jan 26",
+    "15",
+    "13.1"
+   ],
+   [
+    "Feb 26",
+    "10.5",
+    "11.3"
+   ],
+   [
+    "Mar 26",
+    "3.6",
+    "9"
+   ],
+   [
+    "Apr 26",
+    "6.8",
+    "9.3"
+   ],
+   [
+    "May 26",
+    "7.3",
+    "9.7"
+   ],
+   [
+    "Jun 26",
+    "8.8",
+    "9.8"
+   ],
+   [
+    "Jul 26",
+    "4.9",
+    "9.6"
+   ],
+   [
+    "Aug 26",
+    "11.1",
+    "9.7"
+   ],
+   [
+    "Sep 26",
+    "10.6",
+    "10.1"
+   ],
+   [
+    "Oct 26",
+    "10.4",
+    "10.7"
+   ]
+  ],
+  "description": "Time from arrival to admission, transfer or discharge. Latest month provisional."
+ },
+ {
+  "name": "Explanation for waiting with ambulance staff",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "6.7/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Next steps explained after assessment",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "9.3/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Expected wait explained",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "2.0/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Updates on time to examination",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "2.8/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Staff assistance during the wait",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "4.6/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Privacy during reception discussion",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "6.8/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Privacy during clinical care",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "8.6/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Enough time to discuss concerns",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "7.6/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Clarity about diagnosis and treatment",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "7.5/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Staff listened to the patient",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "8.2/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Staff discussed worries or fears",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "5.7/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Confidence in the treating team",
+  "domain": "Experience",
+  "type": "Outcome",
+  "value": "8.2/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Supporter had time with staff",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "6.5/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Assistance with existing medicines",
+  "domain": "Safety",
+  "type": "Process",
+  "value": "6.8/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Participation in care decisions",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "7.1/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Staff efforts to relieve pain",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "6.0/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Purpose of investigations explained",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "7.9/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Investigation findings explained",
+  "domain": "Experience",
+  "type": "Process",
+  "value": "7.4/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Felt safe around other people",
+  "domain": "Safety",
+  "type": "Outcome",
+  "value": "7.8/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Suitable refreshments available",
+  "domain": "Experience",
+  "type": "Structure",
+  "value": "7.1/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "Somewhat better than expected",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Advice on new discharge medicines",
+  "domain": "Safety",
+  "type": "Process",
+  "value": "5.0/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Sufficient home-care advice",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "6.7/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Understandable home-care instructions",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "8.7/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Felt equipped for self-care",
+  "domain": "Effectiveness",
+  "type": "Outcome",
+  "value": "8.4/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Given a contact for concerns after discharge",
+  "domain": "Safety",
+  "type": "Process",
+  "value": "7.9/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Further support needs discussed",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "value": "6.7/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Treated with dignity",
+  "domain": "Experience",
+  "type": "Outcome",
+  "value": "8.4/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "name": "Overall experience of emergency care",
+  "domain": "Experience",
+  "type": "Outcome",
+  "value": "7.0/10",
+  "period": "2024 survey",
+  "scope": "Worcestershire Acute · Type 1 EDs",
+  "source": "CQC urgent and emergency care survey",
+  "url": "https://www.cqc.org.uk/provider/RWP/surveys/55",
+  "comparison": "About the same",
+  "service": "ed",
+  "trust": "Worcestershire Acute"
+ },
+ {
+  "service": "ed",
+  "trust": "Worcestershire Acute",
+  "name": "Resuscitation cubicles",
+  "value": "7",
+  "domain": "Safety",
+  "type": "Structure",
+  "scope": "Worcestershire Royal Hospital",
+  "period": "Nov 2024 assessment",
+  "source": "CQC service assessment",
+  "url": "https://www.cqc.org.uk/location/RWP50/reports/LAP-01041/urgent-and-emergency-services",
+  "comparison": "Historical capacity • no benchmark"
+ },
+ {
+  "service": "ed",
+  "trust": "Worcestershire Acute",
+  "name": "Ambulance triage cubicles",
+  "value": "6",
+  "domain": "Safety",
+  "type": "Structure",
+  "scope": "Worcestershire Royal Hospital",
+  "period": "Nov 2024 assessment",
+  "source": "CQC service assessment",
+  "url": "https://www.cqc.org.uk/location/RWP50/reports/LAP-01041/urgent-and-emergency-services",
+  "comparison": "Historical capacity • no benchmark"
+ },
+ {
+  "service": "ed",
+  "trust": "Worcestershire Acute",
+  "name": "Adult majors cubicles",
+  "value": "18",
+  "domain": "Effectiveness",
+  "type": "Structure",
+  "scope": "Worcestershire Royal Hospital",
+  "period": "Nov 2024 assessment",
+  "source": "CQC service assessment",
+  "url": "https://www.cqc.org.uk/location/RWP50/reports/LAP-01041/urgent-and-emergency-services",
+  "comparison": "Historical capacity • no benchmark"
+ },
+ {
+  "service": "ed",
+  "trust": "Worcestershire Acute",
+  "name": "Ambulatory majors cubicles",
+  "value": "8",
+  "domain": "Effectiveness",
+  "type": "Structure",
+  "scope": "Worcestershire Royal Hospital",
+  "period": "Nov 2024 assessment",
+  "source": "CQC service assessment",
+  "url": "https://www.cqc.org.uk/location/RWP50/reports/LAP-01041/urgent-and-emergency-services",
+  "comparison": "Historical capacity • no benchmark"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip · 90-day mortality ratio",
+  "period": "Feb 2021 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Safety",
+  "value": "0.67",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 1948.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip · Revision ratio",
+  "period": "Feb 2016 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "0.90",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 4174.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip · Revision ratio",
+  "period": "Feb 2021 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "1.04",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 2002.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee · 90-day mortality ratio",
+  "period": "Feb 2021 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Safety",
+  "value": "1.09",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 2943.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee · Revision ratio All Knees",
+  "period": "Feb 2016 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "1.08",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 5807.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee · Revision ratio Total Knee replacement",
+  "period": "Feb 2016 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "0.97",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 5145.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee · Revision ratio Unicondylar Knees",
+  "period": "Feb 2016 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "1.86",
+  "comparison": "Outside control limits",
+  "description": "National ratio 1.00. Records analysed: 541.",
+  "flag": true
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee · Revision ratio",
+  "period": "Feb 2021 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "0.67",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 2995.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip Primary · Hip hemiarthroplasty",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 163"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip Primary · Total hip replacement",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "391",
+  "comparison": "National mean 294"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip Revision",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "22",
+  "comparison": "National mean 23"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Patello-Femoral Replacement",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "11",
+  "comparison": "National mean 7"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Total knee replacement",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "580",
+  "comparison": "National mean 302"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Unicondylar Knee Replacement",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "81",
+  "comparison": "National mean 66"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Revision",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "45",
+  "comparison": "National mean 18"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Ankle Primary",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "6",
+  "comparison": "National mean 8"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Elbow Primary",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "10",
+  "comparison": "National mean 6"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Elbow Revision",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 3"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Shoulder Primary",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "65",
+  "comparison": "National mean 30"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Shoulder Revision",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "8",
+  "comparison": "National mean 4"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip Primary · Hip hemiarthroplasty",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 373"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip Primary · Total hip replacement",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "1192",
+  "comparison": "National mean 868"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Hip Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "64",
+  "comparison": "National mean 63"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Focal Knee Replacement",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 1"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Patello-Femoral Replacement",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "37",
+  "comparison": "National mean 14"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Total knee replacement",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "1763",
+  "comparison": "National mean 852"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Unicondylar Knee Replacement",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "195",
+  "comparison": "National mean 171"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Knee Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "124",
+  "comparison": "National mean 51"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Ankle Primary",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "25",
+  "comparison": "National mean 19"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Ankle Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 5"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Elbow Primary",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "23",
+  "comparison": "National mean 14"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Elbow Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "6",
+  "comparison": "National mean 6"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Shoulder Primary",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "197",
+  "comparison": "National mean 81"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=Hospital+of+St+Cross",
+  "source": "National Joint Registry",
+  "name": "Shoulder Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "18",
+  "comparison": "National mean 9"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=Hospital%20of%20St%20Cross",
+  "source": "National Joint Registry",
+  "name": "Total completed procedures",
+  "period": "2025",
+  "value": "1,211",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 977. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=Hospital%20of%20St%20Cross",
+  "source": "National Joint Registry",
+  "name": "Hip procedures",
+  "period": "2025",
+  "value": "392",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 344. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=Hospital%20of%20St%20Cross",
+  "source": "National Joint Registry",
+  "name": "Knee procedures",
+  "period": "2025",
+  "value": "726",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 566. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=Hospital%20of%20St%20Cross",
+  "source": "National Joint Registry",
+  "name": "Ankle procedures",
+  "period": "2025",
+  "value": "6",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 9. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=Hospital%20of%20St%20Cross",
+  "source": "National Joint Registry",
+  "name": "Elbow procedures",
+  "period": "2025",
+  "value": "8",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 6. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=Hospital%20of%20St%20Cross",
+  "source": "National Joint Registry",
+  "name": "Shoulder procedures",
+  "period": "2025",
+  "value": "79",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 52. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "Hospital of St Cross",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=Hospital%20of%20St%20Cross",
+  "source": "National Joint Registry",
+  "name": "NJR consent rate",
+  "period": "2025",
+  "value": "97%",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "comparison": "Registry recording",
+  "description": "2026 year to date in the same source snapshot: 96%. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee · 90-day mortality ratio",
+  "period": "Feb 2021 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Safety",
+  "value": "1.47",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 367.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee · Revision ratio All Knees",
+  "period": "Feb 2016 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "1.08",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 936.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee · Revision ratio Total Knee replacement",
+  "period": "Feb 2016 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "1.27",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 882.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee · Revision ratio Unicondylar Knees",
+  "period": "Feb 2016 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "0.38",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 42.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee · Revision ratio",
+  "period": "Feb 2021 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "0.61",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 375.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip · 90-day mortality ratio",
+  "period": "Feb 2021 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Safety",
+  "value": "3.04",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 361.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip · Revision ratio",
+  "period": "Feb 2016 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "1.50",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 1314.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip · Revision ratio",
+  "period": "Feb 2021 - Feb 2026",
+  "type": "Outcome",
+  "domain": "Effectiveness",
+  "value": "1.20",
+  "comparison": "Inside control limits",
+  "description": "National ratio 1.00. Records analysed: 642.",
+  "flag": false
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip Primary · Hip hemiarthroplasty",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "192",
+  "comparison": "National mean 163"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip Primary · Total hip replacement",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "131",
+  "comparison": "National mean 294"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip Revision",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "47",
+  "comparison": "National mean 23"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Total knee replacement",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "76",
+  "comparison": "National mean 302"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Unicondylar Knee Replacement",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 66"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee Revision",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "18",
+  "comparison": "National mean 18"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Ankle Revision",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 3"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Elbow Primary",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "7",
+  "comparison": "National mean 6"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Shoulder Primary",
+  "period": "1 April 2025 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "19",
+  "comparison": "National mean 30"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip Primary · Hip hemiarthroplasty",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "602",
+  "comparison": "National mean 373"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip Primary · Total hip replacement",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "396",
+  "comparison": "National mean 868"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Hip Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "133",
+  "comparison": "National mean 63"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Total knee replacement",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "242",
+  "comparison": "National mean 852"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee Primary · Unicondylar Knee Replacement",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "9",
+  "comparison": "National mean 171"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Knee Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "62",
+  "comparison": "National mean 51"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Ankle Primary",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 19"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Ankle Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 5"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Elbow Primary",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "26",
+  "comparison": "National mean 14"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Elbow Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 6"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Shoulder Primary",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "79",
+  "comparison": "National mean 81"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile?hospitalName=University+Hospital+%28Coventry%29",
+  "source": "National Joint Registry",
+  "name": "Shoulder Revision",
+  "period": "1 April 2023 - 31 March 2026",
+  "type": "Context",
+  "domain": "Context",
+  "value": "Fewer Than 5",
+  "comparison": "National mean 9"
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=University%20Hospital%20(Coventry)",
+  "source": "National Joint Registry",
+  "name": "Total completed procedures",
+  "period": "2025",
+  "value": "537",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 379. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=University%20Hospital%20(Coventry)",
+  "source": "National Joint Registry",
+  "name": "Hip procedures",
+  "period": "2025",
+  "value": "397",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 284. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=University%20Hospital%20(Coventry)",
+  "source": "National Joint Registry",
+  "name": "Knee procedures",
+  "period": "2025",
+  "value": "106",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 80. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=University%20Hospital%20(Coventry)",
+  "source": "National Joint Registry",
+  "name": "Ankle procedures",
+  "period": "2025",
+  "value": "1",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 1. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=University%20Hospital%20(Coventry)",
+  "source": "National Joint Registry",
+  "name": "Elbow procedures",
+  "period": "2025",
+  "value": "9",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 3. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=University%20Hospital%20(Coventry)",
+  "source": "National Joint Registry",
+  "name": "Shoulder procedures",
+  "period": "2025",
+  "value": "24",
+  "domain": "Context",
+  "type": "Context",
+  "comparison": "Annual activity",
+  "description": "2026 year to date in the same source snapshot: 11. The page does not specify the cut-off date."
+ },
+ {
+  "service": "ortho",
+  "trust": "UHCW",
+  "scope": "University Hospital (Coventry)",
+  "url": "https://surgeonprofile.njrcentre.org.uk/HospitalProfile/StatsIndex?isFrom=1&searchHospital=University%20Hospital%20(Coventry)",
+  "source": "National Joint Registry",
+  "name": "NJR consent rate",
+  "period": "2025",
+  "value": "89%",
+  "domain": "Effectiveness",
+  "type": "Process",
+  "comparison": "Registry recording",
+  "description": "2026 year to date in the same source snapshot: 92%. The page does not specify the cut-off date."
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Support offered while waiting",
+  "value": "6.9/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Suitability of waiting support",
+  "value": "8.0/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Time to discuss treatment",
+  "value": "7.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Team listened",
+  "value": "7.5/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Help matched need",
+  "value": "6.4/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Wider circumstances considered",
+  "value": "6.9/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Repeating history to the team",
+  "value": "5.4/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Better than expected",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Contact for care queries",
+  "value": "7.9/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Involvement in care planning",
+  "value": "6.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Review in past year",
+  "value": "5.9/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Choice of care format",
+  "value": "6.4/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Shared treatment decisions",
+  "value": "6.4/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Diagnosis provided",
+  "value": "8.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Medication purpose discussed",
+  "value": "8.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Benefits discussed",
+  "value": "8.1/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Somewhat better than expected",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Side effects discussed",
+  "value": "6.0/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Safety",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Stopping medication discussed",
+  "value": "6.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Safety",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Medication follow-up",
+  "value": "8.8/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Privacy in therapy",
+  "value": "8.8/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Crisis help met need",
+  "value": "4.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Carer support in crisis",
+  "value": "4.0/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Knowing the out-of-hours contact",
+  "value": "8.0/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Safety",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Satisfaction with crisis contact time",
+  "value": "5.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Physical health support",
+  "value": "5.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Help joining activities",
+  "value": "4.5/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Employment support",
+  "value": "3.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Help with money or benefits",
+  "value": "3.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Family involvement",
+  "value": "6.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Help accessing treatment",
+  "value": "4.8/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Accessibility support met need",
+  "value": "4.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Compassionate treatment",
+  "value": "8.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Respectful treatment",
+  "value": "8.1/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Overall community mental health experience",
+  "value": "7.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Herefordshire & Worcestershire Health and Care",
+  "name": "Invited to give feedback",
+  "value": "2.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/R1A/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Support offered while waiting",
+  "value": "6.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Suitability of waiting support",
+  "value": "6.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Time to discuss treatment",
+  "value": "6.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Team listened",
+  "value": "6.5/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Somewhat worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Help matched need",
+  "value": "5.7/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Wider circumstances considered",
+  "value": "6.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Repeating history to the team",
+  "value": "4.1/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Somewhat worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Contact for care queries",
+  "value": "7.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Involvement in care planning",
+  "value": "5.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Somewhat worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Review in past year",
+  "value": "5.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Choice of care format",
+  "value": "7.0/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Shared treatment decisions",
+  "value": "6.0/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Diagnosis provided",
+  "value": "8.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Medication purpose discussed",
+  "value": "7.0/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Benefits discussed",
+  "value": "6.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Side effects discussed",
+  "value": "5.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Safety",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Stopping medication discussed",
+  "value": "5.4/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Safety",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Medication follow-up",
+  "value": "8.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Privacy in therapy",
+  "value": "9.1/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Crisis help met need",
+  "value": "5.5/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Carer support in crisis",
+  "value": "4.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Knowing the out-of-hours contact",
+  "value": "8.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Safety",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Satisfaction with crisis contact time",
+  "value": "4.8/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Physical health support",
+  "value": "4.0/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Somewhat worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Help joining activities",
+  "value": "3.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Somewhat worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Employment support",
+  "value": "1.9/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Help with money or benefits",
+  "value": "2.6/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Family involvement",
+  "value": "5.7/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Help accessing treatment",
+  "value": "4.7/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Accessibility support met need",
+  "value": "4.1/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Compassionate treatment",
+  "value": "7.7/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Respectful treatment",
+  "value": "7.4/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "Somewhat worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Overall community mental health experience",
+  "value": "6.3/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Outcome",
+  "comparison": "Somewhat worse than expected",
+  "flag": true
+ },
+ {
+  "service": "trust",
+  "trust": "Coventry and Warwickshire Partnership",
+  "name": "Invited to give feedback",
+  "value": "2.2/10",
+  "period": "2025 survey",
+  "scope": "Community mental health services",
+  "source": "CQC community mental health survey",
+  "url": "https://www.cqc.org.uk/provider/RYG/surveys/134",
+  "domain": "Experience",
+  "type": "Process",
+  "comparison": "About the same",
+  "flag": false
+ }
+]
