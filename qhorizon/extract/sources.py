@@ -337,3 +337,49 @@ def staff_survey(folder: Path) -> pd.DataFrame:
                                         numerator=v * nn if prop else np.nan, denominator=nn if prop else np.nan,
                                         peer_group=group, source="NHS Staff Survey", source_file=f.name))
     return tidy(out)
+
+
+# --------------------------------------------------------------------------- CQC latest ratings
+CQC_SCORE = {"Inadequate": 1, "Requires improvement": 2, "Good": 3, "Outstanding": 4}
+CQC_KEY_QUESTIONS = {"Safe": "cqc_safe", "Effective": "cqc_effective", "Caring": "cqc_caring",
+                     "Responsive": "cqc_responsive", "Well-led": "cqc_well_led"}
+
+
+@extractor("cqc_ratings")
+def cqc_ratings(folder: Path) -> pd.DataFrame:
+    """Trust-level CQC ratings (J01) from the monthly "Latest ratings" .ods.
+
+    Overall: Service = Overall, Domain = Overall; for trusts rated under CQC's new
+    approach the overall rating sits under Service = Well-led, Domain = Overall.
+    The latest publication wins. When CQC published two different ratings on the
+    same date (the README says to check the website), the band is left blank so the
+    measure shows as unassessed rather than guessing.
+    """
+    from qhorizon.extract.ods_stream import read_sheet
+    files = sorted(folder.glob("*Latest_ratings*.ods"))
+    if not files:
+        return tidy([])
+    f = files[-1]
+    df = read_sheet(f, "Providers")
+    code = df["Provider ODS Code"].where(df["Provider ODS Code"].notna() & (df["Provider ODS Code"] != "-"),
+                                         df["Provider ID"])
+    df = df.assign(org_code=code.astype(str).str.strip(),
+                   date=pd.to_datetime(df["Publication Date"], errors="coerce"))
+    df = df[df["Report Type"] == "Provider"]
+    svc, dom = df["Service / Population Group"], df["Domain"]
+    overall = df[(dom == "Overall") & svc.isin(["Overall", "Well-led"])].assign(indicator_id="cqc_overall")
+    keyq = df[(svc == "Overall") & dom.isin(list(CQC_KEY_QUESTIONS))]
+    keyq = keyq.assign(indicator_id=keyq["Domain"].map(CQC_KEY_QUESTIONS))
+    d = pd.concat([overall, keyq])
+    d = d[d["date"] == d.groupby(["indicator_id", "org_code"])["date"].transform("max")]
+    clash = d.groupby(["indicator_id", "org_code"])["Latest Rating"].transform("nunique") > 1
+    d = d.drop_duplicates(["indicator_id", "org_code"])
+    rating = d["Latest Rating"].where(~clash.loc[d.index], "")
+    out = pd.DataFrame({
+        "indicator_id": d["indicator_id"], "org_code": d["org_code"], "org_name": d["Provider Name"],
+        "period_start": d["date"], "period_end": d["date"],
+        "period_label": "Published " + d["date"].dt.strftime("%d %b %Y")
+        + np.where(d["Inherited Rating (Y/N)"] == "Y", " (inherited)", ""),
+        "value": rating.map(CQC_SCORE), "published_band": rating.fillna(""),
+        "source": "CQC latest ratings", "source_file": f.name})
+    return tidy(out)

@@ -2124,3 +2124,95 @@
   local_method: none
   source: NHS Staff Survey
   description: ''
+
+# --- CQC latest ratings (scripts/extract_all.py ... cqc_ratings)
+- id: cqc_overall
+  name: "CQC overall rating"
+  set: cqc_ratings
+  catalogue_id: J01
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: score
+  polarity: higher_is_better
+  frequency: irregular
+  stale_after_days: 1095
+  national_method: published_band
+  local_method: none
+  source: CQC latest ratings
+  description: Latest trust-level CQC rating (1 Inadequate to 4 Outstanding). Requires improvement shows as watch, Inadequate as adverse. Older than 3 years is flagged out of date.
+- id: cqc_safe
+  name: "CQC rating: Safe"
+  set: cqc_ratings
+  catalogue_id: J01
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: score
+  polarity: higher_is_better
+  frequency: irregular
+  stale_after_days: 1095
+  national_method: published_band
+  local_method: none
+  source: CQC latest ratings
+  description: Latest trust-level CQC rating (1 Inadequate to 4 Outstanding). Requires improvement shows as watch, Inadequate as adverse. Older than 3 years is flagged out of date.
+- id: cqc_effective
+  name: "CQC rating: Effective"
+  set: cqc_ratings
+  catalogue_id: J01
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: score
+  polarity: higher_is_better
+  frequency: irregular
+  stale_after_days: 1095
+  national_method: published_band
+  local_method: none
+  source: CQC latest ratings
+  description: Latest trust-level CQC rating (1 Inadequate to 4 Outstanding). Requires improvement shows as watch, Inadequate as adverse. Older than 3 years is flagged out of date.
+- id: cqc_caring
+  name: "CQC rating: Caring"
+  set: cqc_ratings
+  catalogue_id: J01
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: score
+  polarity: higher_is_better
+  frequency: irregular
+  stale_after_days: 1095
+  national_method: published_band
+  local_method: none
+  source: CQC latest ratings
+  description: Latest trust-level CQC rating (1 Inadequate to 4 Outstanding). Requires improvement shows as watch, Inadequate as adverse. Older than 3 years is flagged out of date.
+- id: cqc_responsive
+  name: "CQC rating: Responsive"
+  set: cqc_ratings
+  catalogue_id: J01
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: score
+  polarity: higher_is_better
+  frequency: irregular
+  stale_after_days: 1095
+  national_method: published_band
+  local_method: none
+  source: CQC latest ratings
+  description: Latest trust-level CQC rating (1 Inadequate to 4 Outstanding). Requires improvement shows as watch, Inadequate as adverse. Older than 3 years is flagged out of date.
+- id: cqc_well_led
+  name: "CQC rating: Well-led"
+  set: cqc_ratings
+  catalogue_id: J01
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: score
+  polarity: higher_is_better
+  frequency: irregular
+  stale_after_days: 1095
+  national_method: published_band
+  local_method: none
+  source: CQC latest ratings
+  description: Latest trust-level CQC rating (1 Inadequate to 4 Outstanding). Requires improvement shows as watch, Inadequate as adverse. Older than 3 years is flagged out of date.

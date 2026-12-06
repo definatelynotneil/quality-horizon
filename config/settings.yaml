@@ -49,6 +49,10 @@ published_bands:
   "Higher than expected": adverse     # SHMI banding
   "As expected": within
   "Lower than expected": favourable
+  "Inadequate": adverse                # CQC ratings
+  "Requires improvement": watch
+  "Good": within
+  "Outstanding": favourable
 
 # Catalogue measures in these phases count as "missing" when an organisation has no data.
 # Measures in any other phase (e.g. "Later (closed)") are shown as "closed": data exists
