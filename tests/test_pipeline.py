@@ -22,13 +22,12 @@ def test_grid_counts_match_signals():
     assert g["adverse"].sum() == (graded["status"] == "adverse").sum()
 
 
-def test_overview_v2_merges_unknown():
+def test_overview_v2_columns():
     from qhorizon import small_multiples
     r = pipeline.run(config.load(as_of="2026-12-04"))
-    s = r.signals
-    g = summary.grid(s, "org", ["Safety", "Effectiveness", "Experience"], ["Structure", "Process", "Outcome"])
-    v2 = small_multiples.v2_counts(g)
-    assert v2["unknown"].sum() == g["unassessed"].sum() + g["missing"].sum()
-    out = small_multiples.matrix_html(v2, "org", sorted(g["org"].unique()), ["Safety", "Effectiveness", "Experience"],
-                                      ["Structure", "Process", "Outcome"], r.ctx.settings["colours"])
+    g = summary.grid(r.signals, "org", ["Safety", "Effectiveness", "Experience"], ["Structure", "Process", "Outcome"])
+    tint = {k: "#FFFFFF" for k in ["adverse", "watch", "ok", "unassessed", "missing", "closed", "empty"]}
+    out = small_multiples.matrix_html(g, "org", sorted(g["org"].unique()), ["Safety", "Effectiveness", "Experience"],
+                                      ["Structure", "Process", "Outcome"], r.ctx.settings["colours"], tint)
+    assert out.count('class="col"') == len(g["org"].unique()) * 9 * len(small_multiples.STATUSES)
     assert "▲" not in out and "✓" not in out and "○" not in out
