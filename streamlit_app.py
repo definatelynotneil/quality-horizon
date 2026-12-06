@@ -165,19 +165,19 @@ with tab_overview:
 
 # --------------------------------------------------------------------------- overview v2
 with tab_overview2:
-    st.markdown(f"<style>{small_multiples.CSS}</style>", unsafe_allow_html=True)
+    st.markdown(f"<style>{small_multiples.css(C)}</style>", unsafe_allow_html=True)
     st.subheader("Quality matrix at a glance")
-    st.caption("Each cell is one row × domain × Donabedian type. Bars count indicator results by status on one "
-               "scale shared by every cell, so bar lengths compare across the whole grid. Hover a cell for its counts.")
+    st.caption("Each cell is one row × domain × Donabedian type. Columns count indicator results by status on one "
+               "scale shared by every cell, so heights compare across the whole grid. The cell background uses the "
+               "same tint as Overview, set by the worst status in the cell. Hover a cell for its counts.")
     st.markdown(small_multiples.legend_html(C, show_closed), unsafe_allow_html=True)
     g2 = summary.grid(view, row_col, S["domains"], S["types"])
-    v2 = small_multiples.v2_counts(g2, show_closed)
-    st.markdown(small_multiples.matrix_html(v2, row_col, sorted(view[row_col].dropna().unique()), S["domains"],
-                                            S["types"], C, show_closed), unsafe_allow_html=True)
-    st.caption("Unknown: we cannot yet say how the organisation is doing on the measure. It combines measures with "
-               "no public data loaded and measures with data where no statistical test could be applied (for example "
-               "too few time points or no comparator). Switch off \"Count missing measures\" in the sidebar to see "
-               "only results with data loaded, which also rescales the bars.")
+    st.markdown(small_multiples.matrix_html(g2, row_col, sorted(view[row_col].dropna().unique()), S["domains"],
+                                            S["types"], C, TINT, show_closed), unsafe_allow_html=True)
+    st.caption("Unassessed: data is loaded but no statistical test could be applied (for example too few time points "
+               "or no comparator). Missing: a public catalogue measure expected for this kind of organisation with no "
+               "data loaded. A dashed plum border marks a cell with nothing assessed. Switch off \"Count missing "
+               "measures\" in the sidebar to see only results with data loaded, which also rescales the columns.")
 
 # --------------------------------------------------------------------------- families
 with tab_families:
