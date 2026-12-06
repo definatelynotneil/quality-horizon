@@ -17,7 +17,7 @@ INDICATOR_FIELDS = {
     "domain": None,              # Safety | Effectiveness | Experience | Context
     "type": None,                # Structure | Process | Outcome | Context
     "service": "Trust-wide",
-    "unit": "proportion",        # proportion | score | ratio | count | number
+    "unit": "proportion",        # proportion | rate (per 100,000) | score | ratio | count | number
     "polarity": "neutral",       # higher_is_better | lower_is_better | neutral
     "frequency": "monthly",
     "stale_after_days": 120,
@@ -25,11 +25,12 @@ INDICATOR_FIELDS = {
     "local_method": "none",      # laney_p | xmr | none
     "catalogue_id": "",          # measure in config/catalogue.csv this indicator evidences
     "gap_tolerance": None,
-    "target": None,              # optional standard, used for the MDC assurance judgement
+    "target": None,
+    "national_window": 1,        # periods pooled for the national comparison (e.g. 12 for rare events)              # optional standard, used for the MDC assurance judgement
     "source": "",
     "description": "",
 }
-NATIONAL_METHODS = {"funnel_proportion", "published_band", "registry_limits", "comparator_gap", "none"}
+NATIONAL_METHODS = {"funnel_proportion", "funnel_rate", "published_band", "registry_limits", "comparator_gap", "none"}
 LOCAL_METHODS = {"laney_p", "xmr", "none"}
 POLARITIES = {"higher_is_better", "lower_is_better", "neutral"}
 

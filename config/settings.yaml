@@ -9,6 +9,7 @@ as_of: today
 adapters:
   - prototype_snapshot   # hand-collected records from the December 2026 HTML prototype
   - ecds_12hr            # NHS England ECDS 12-hour waits, all England providers
+  - tidy                 # every data/tidy/*.csv.gz made by scripts/extract_all.py
 
 domains: [Safety, Effectiveness, Experience]
 types: [Structure, Process, Outcome]
@@ -45,6 +46,9 @@ published_bands:
   "Better than expected": favourable
   "Much better than expected": favourable
   "Inside control limits": within
+  "Higher than expected": adverse     # SHMI banding
+  "As expected": within
+  "Lower than expected": favourable
 
 # Catalogue measures in these phases count as "missing" when an organisation has no data.
 # Measures in any other phase (e.g. "Later (closed)") are shown as "closed": data exists

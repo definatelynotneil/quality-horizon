@@ -24,15 +24,35 @@ def combine(national: str, local: str) -> str:
     return "unassessed"
 
 
-def _national(ind, latest, peers, settings) -> dict:
+def peer_pool(ind, latest, peers, series=None):
+    """Peers for the national comparison: same indicator and peer group, pooled over the
+    last ``national_window`` periods. Returns (pool, target numerator, target denominator)."""
+    p = peers[peers["indicator_id"] == ind["id"]]
+    group = latest.get("peer_group", "") if hasattr(latest, "get") else ""
+    if group and "peer_group" in p and (p["peer_group"] == group).any():
+        p = p[p["peer_group"] == group]
+    window = int(ind.get("national_window") or 1)
+    periods = sorted(p.loc[p["period_end"] <= latest["period_end"], "period_end"].unique())[-window:]
+    p = p[p["period_end"].isin(periods)]
+    if window > 1:
+        p = p.groupby("org_code", as_index=False).agg(
+            numerator=("numerator", "sum"), denominator=("denominator", "sum"), org_name=("org_name", "first"),
+            n_periods=("period_end", "nunique"))
+        p = p[p["n_periods"] == len(periods)]
+        if series is not None:
+            s = series[series["period_end"].isin(periods)]
+            return p, s["numerator"].sum(), s["denominator"].sum()
+    return p, latest["numerator"], latest["denominator"]
+
+
+def _national(ind, latest, peers, settings, series=None) -> dict:
     sig = settings["signals"]
     method = ind["national_method"]
-    if method == "funnel_proportion":
-        pool = peers[(peers["indicator_id"] == ind["id"]) & (peers["period_end"] == latest["period_end"])]
-        return methods.funnel_proportion(
-            pool, latest["numerator"], latest["denominator"], ind["polarity"],
-            outer_z=sig["funnel_outer_z"], inner_z=sig["funnel_inner_z"],
-            overdispersion=sig["overdispersion"], winsorise=sig["winsorise"])
+    if method in ("funnel_proportion", "funnel_rate"):
+        pool, k, n = peer_pool(ind, latest, peers, series)
+        fn = methods.funnel_proportion if method == "funnel_proportion" else methods.funnel_rate
+        return fn(pool, k, n, ind["polarity"], outer_z=sig["funnel_outer_z"], inner_z=sig["funnel_inner_z"],
+                  overdispersion=sig["overdispersion"], winsorise=sig["winsorise"])
     if method == "published_band":
         return methods.published_band(latest["published_band"], settings.get("published_bands", {}))
     if method == "registry_limits":
@@ -69,7 +89,7 @@ def score(ctx, observations: pd.DataFrame, peers: pd.DataFrame) -> pd.DataFrame:
         series = grp.sort_values("period_end")
         latest = series.iloc[-1]
         context = ind["domain"] == "Context"
-        nat = {"state": "unassessed"} if context else _national(ind, latest, peers, ctx.settings)
+        nat = {"state": "unassessed"} if context else _national(ind, latest, peers, ctx.settings, series)
         loc = {"state": "unassessed"} if context else _local(ind, series, ctx.settings)
         age = (ctx.as_of - latest["period_end"]).days
         fam = cat.loc[ind["catalogue_id"], "family"] if ind["catalogue_id"] in cat.index else ""

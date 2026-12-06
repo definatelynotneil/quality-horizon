@@ -1743,3 +1743,384 @@
   local_method: none
   source: CQC community mental health survey
   description: ''
+
+# --- Public sources extracted into data/tidy (scripts/extract_all.py) ---
+- id: ae_4hr
+  name: A&E 4-hour performance (all types)
+  set: ae_monthly
+  catalogue_id: A01
+  domain: Safety
+  type: Process
+  service: Emergency care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England A&E attendances and emergency admissions
+  description: 'Share of A&E attendances (all types, including booked) admitted, transferred or discharged within
+    4 hours. Peers: providers with a Type 1 department.'
+- id: ae_12hr_dta
+  name: 12-hour trolley waits from decision to admit
+  set: ae_monthly
+  catalogue_id: A03
+  domain: Safety
+  type: Process
+  service: Emergency care
+  unit: proportion
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England A&E attendances and emergency admissions
+  description: Patients waiting over 12 hours from decision to admit to admission, as a share of emergency admissions
+    via A&E.
+- id: rtt_18wk
+  name: RTT incomplete pathways within 18 weeks
+  set: rtt
+  catalogue_id: B01
+  domain: Safety
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England RTT waiting times
+  description: ''
+- id: rtt_52wk
+  name: RTT incomplete pathways over 52 weeks
+  set: rtt
+  catalogue_id: B02
+  domain: Safety
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England RTT waiting times
+  description: ''
+- id: cwt_fds
+  name: Cancer 28-day Faster Diagnosis Standard
+  set: cancer
+  catalogue_id: B03
+  domain: Safety
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England cancer waiting times
+  description: All cancers. Latest months are provisional.
+- id: cwt_62d
+  name: Cancer 62-day referral to treatment
+  set: cancer
+  catalogue_id: B04
+  domain: Safety
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England cancer waiting times
+  description: All cancers.
+- id: cwt_31d
+  name: Cancer 31-day decision to treat to treatment
+  set: cancer
+  catalogue_id: B05
+  domain: Safety
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England cancer waiting times
+  description: All cancers.
+- id: dm01_6wk
+  name: Diagnostic waits over 6 weeks (DM01)
+  set: dm01
+  catalogue_id: B06
+  domain: Safety
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_proportion
+  local_method: laney_p
+  source: NHS England diagnostic waiting times (DM01)
+  description: ''
+- id: qmco_28day
+  name: Cancelled operations not rebooked within 28 days
+  set: qmco
+  catalogue_id: B10
+  domain: Safety
+  type: Process
+  service: Planned care
+  unit: proportion
+  polarity: lower_is_better
+  frequency: quarterly
+  stale_after_days: 200
+  national_method: funnel_proportion
+  local_method: none
+  source: NHS England cancelled elective operations
+  description: Breaches of the 28-day standard as a share of last-minute cancellations for non-clinical reasons.
+- id: kh03_ga_occupancy
+  name: General and acute overnight bed occupancy
+  set: kh03
+  catalogue_id: A07
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: proportion
+  polarity: lower_is_better
+  frequency: quarterly
+  stale_after_days: 200
+  national_method: comparator_gap
+  local_method: none
+  gap_tolerance: 0.03
+  source: NHS England bed availability and occupancy (KH03)
+  description: Average occupied general and acute beds as a share of available beds, by quarter.
+- id: shmi
+  name: Summary Hospital-level Mortality Indicator (SHMI)
+  set: shmi
+  catalogue_id: C01
+  domain: Effectiveness
+  type: Outcome
+  service: Trust-wide
+  unit: ratio
+  polarity: lower_is_better
+  frequency: monthly (rolling 12 months)
+  stale_after_days: 180
+  national_method: published_band
+  local_method: none
+  source: NHS England Digital SHMI
+  description: Observed over expected deaths in hospital or within 30 days of discharge, rolling 12 months. Banding
+    is NHS England Digital's own (overdispersed control limits). Rolling periods overlap, so no SPC is applied.
+- id: hcai_mrsa
+  name: MRSA bacteraemia (trust-apportioned)
+  set: hcai
+  catalogue_id: E01
+  domain: Safety
+  type: Outcome
+  service: Trust-wide
+  unit: rate
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_rate
+  local_method: none
+  national_window: 12
+  source: UKHSA mandatory HCAI surveillance
+  description: Cases per 100,000 occupied bed-days. Bed-days estimated from KH03 quarterly occupied overnight beds.
+    The national funnel uses the latest 12 months pooled. Too rare for a monthly control chart.
+- id: hcai_cdi
+  name: C. difficile infection (trust-apportioned)
+  set: hcai
+  catalogue_id: E02
+  domain: Safety
+  type: Outcome
+  service: Trust-wide
+  unit: rate
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_rate
+  local_method: xmr
+  national_window: 12
+  source: UKHSA mandatory HCAI surveillance
+  description: Cases per 100,000 occupied bed-days. Bed-days estimated from KH03 quarterly occupied overnight beds.
+    The national funnel uses the latest 12 months pooled.
+- id: hcai_ecoli
+  name: E. coli bacteraemia (hospital-onset)
+  set: hcai
+  catalogue_id: E03
+  domain: Safety
+  type: Outcome
+  service: Trust-wide
+  unit: rate
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_rate
+  local_method: xmr
+  national_window: 12
+  source: UKHSA mandatory HCAI surveillance
+  description: Cases per 100,000 occupied bed-days. Bed-days estimated from KH03 quarterly occupied overnight beds.
+    The national funnel uses the latest 12 months pooled.
+- id: hcai_mssa
+  name: MSSA bacteraemia (hospital-onset)
+  set: hcai
+  catalogue_id: E04
+  domain: Safety
+  type: Outcome
+  service: Trust-wide
+  unit: rate
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_rate
+  local_method: xmr
+  national_window: 12
+  source: UKHSA mandatory HCAI surveillance
+  description: Cases per 100,000 occupied bed-days. Bed-days estimated from KH03 quarterly occupied overnight beds.
+    The national funnel uses the latest 12 months pooled.
+- id: hcai_kleb
+  name: Klebsiella spp. bacteraemia (hospital-onset)
+  set: hcai
+  catalogue_id: E04
+  domain: Safety
+  type: Outcome
+  service: Trust-wide
+  unit: rate
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_rate
+  local_method: xmr
+  national_window: 12
+  source: UKHSA mandatory HCAI surveillance
+  description: Cases per 100,000 occupied bed-days. Bed-days estimated from KH03 quarterly occupied overnight beds.
+    The national funnel uses the latest 12 months pooled.
+- id: hcai_paer
+  name: P. aeruginosa bacteraemia (hospital-onset)
+  set: hcai
+  catalogue_id: E04
+  domain: Safety
+  type: Outcome
+  service: Trust-wide
+  unit: rate
+  polarity: lower_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: funnel_rate
+  local_method: xmr
+  national_window: 12
+  source: UKHSA mandatory HCAI surveillance
+  description: Cases per 100,000 occupied bed-days. Bed-days estimated from KH03 quarterly occupied overnight beds.
+    The national funnel uses the latest 12 months pooled.
+- id: fft_ae
+  name: 'Friends and Family Test: A&E positive'
+  set: fft
+  catalogue_id: I01
+  domain: Experience
+  type: Outcome
+  service: Emergency care
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: none
+  local_method: xmr
+  source: NHS England Friends and Family Test
+  description: Very good or good, as a share of responses. NHS England advises against comparing FFT between providers,
+    so only local change is assessed.
+- id: fft_ip
+  name: 'Friends and Family Test: inpatient positive'
+  set: fft
+  catalogue_id: I01
+  domain: Experience
+  type: Outcome
+  service: Trust-wide
+  unit: proportion
+  polarity: higher_is_better
+  frequency: monthly
+  stale_after_days: 120
+  national_method: none
+  local_method: xmr
+  source: NHS England Friends and Family Test
+  description: Very good or good, as a share of responses. NHS England advises against comparing FFT between providers,
+    so only local change is assessed.
+- id: nss_raising_concerns
+  name: Staff feel secure raising concerns about unsafe practice (q20a)
+  set: staff_survey
+  catalogue_id: H01
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: proportion
+  polarity: higher_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: funnel_proportion
+  local_method: none
+  source: NHS Staff Survey
+  description: Compared within the trust's own benchmark group only.
+- id: nss_engagement
+  name: Staff engagement theme score
+  set: staff_survey
+  catalogue_id: H02
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: score
+  polarity: higher_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: comparator_gap
+  local_method: none
+  gap_tolerance: 0.03
+  source: NHS Staff Survey
+  description: Score out of 10, compared with the median of the trust's benchmark group.
+- id: nss_recommend_care
+  name: Staff would be happy with standard of care for friend or relative (q25d)
+  set: staff_survey
+  catalogue_id: H03
+  domain: Experience
+  type: Outcome
+  service: Trust-wide
+  unit: proportion
+  polarity: higher_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: funnel_proportion
+  local_method: none
+  source: NHS Staff Survey
+  description: Compared within the trust's own benchmark group only.
+- id: nss_bullying_managers
+  name: Staff experiencing bullying or harassment from managers (q14b)
+  set: staff_survey
+  catalogue_id: H04
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: proportion
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: funnel_proportion
+  local_method: none
+  source: NHS Staff Survey
+  description: ''
+- id: nss_bullying_colleagues
+  name: Staff experiencing bullying or harassment from colleagues (q14c)
+  set: staff_survey
+  catalogue_id: H04
+  domain: Safety
+  type: Structure
+  service: Trust-wide
+  unit: proportion
+  polarity: lower_is_better
+  frequency: annual
+  stale_after_days: 550
+  national_method: funnel_proportion
+  local_method: none
+  source: NHS Staff Survey
+  description: ''

@@ -85,3 +85,16 @@ def test_assurance():
 
 def test_comparator_gap_never_adverse():
     assert methods.comparator_gap(0.5, 0.9, "higher_is_better")["state"] == "watch"
+
+
+def test_funnel_rate_flags_high_rate():
+    import pandas as pd
+    from qhorizon.signals import methods
+    rng = np.random.default_rng(1)
+    e = rng.uniform(5e4, 3e5, 120)
+    k = rng.poisson(e * 2e-4)
+    peers = pd.DataFrame({"numerator": k, "denominator": e})
+    hi = methods.funnel_rate(peers, 120, 2e5, "lower_is_better")
+    mid = methods.funnel_rate(peers, 40, 2e5, "lower_is_better")
+    assert hi["state"] == "adverse" and mid["state"] == "within"
+    assert abs(hi["p0"] - 20) < 2  # per 100,000

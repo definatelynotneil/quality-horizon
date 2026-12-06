@@ -25,6 +25,7 @@ OBSERVATION_COLUMNS = {
     "source": "string",
     "source_url": "string",
     "note": "string",
+    "peer_group": "string",      # peers to compare with nationally (e.g. a staff survey benchmark group)
 }
 
 # Signal statuses, worst first. The grid colours a cell by its worst status.

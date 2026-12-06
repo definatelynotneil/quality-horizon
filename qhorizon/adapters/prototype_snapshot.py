@@ -25,7 +25,12 @@ SOURCE_PREFIX = {
     "National Joint Registry": "njr",
 }
 # Records whose indicator now comes from a dedicated adapter.
-SUPERSEDED = {"nhse_a_e_12_hour_performance"}  # -> ecds_12hr
+SUPERSEDED = {  # -> ecds_12hr and the tidy public extracts
+    "nhse_a_e_12_hour_performance", "nhse_a_e_4_hour_performance",
+    "nhse_elective_proportion_waiting_within_18_weeks", "nhse_elective_proportion_waiting_over_52_weeks",
+    "nhse_cancer_faster_diagnosis", "nhse_cancer_31_day_treatment_standard", "nhse_cancer_62_day_combined",
+    "nhse_diagnostics_proportion_waiting_over_6_weeks",
+}
 
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], start=1)}

@@ -73,10 +73,57 @@ def funnel_proportion(peers: pd.DataFrame, target_k: float, target_n: float, pol
     }
 
 
+def funnel_rate(peers: pd.DataFrame, target_k: float, target_e: float, polarity: str,
+                outer_z: float = 3.09, inner_z: float = 1.96, overdispersion: str = "additive",
+                winsorise: float = 0.10, per: float = 100000) -> dict:
+    """Funnel for event rates (Poisson counts over an exposure such as bed-days)."""
+    peers = peers[(peers["denominator"] > 0)].dropna(subset=["numerator", "denominator"])
+    k, e = peers["numerator"].to_numpy(float), peers["denominator"].to_numpy(float)
+    m = len(e)
+    if m < 10 or not target_e or pd.isna(target_e):
+        return {"state": "unassessed", "reason": "fewer than 10 peers or no exposure"}
+    r0 = k.sum() / e.sum()
+    s2 = r0 / e
+    z = (k / e - r0) / np.sqrt(s2)
+    if winsorise:
+        lo, hi = np.quantile(z, [winsorise, 1 - winsorise])
+        z = np.clip(z, lo, hi)
+    phi = float((z ** 2).sum() / m)
+    tau2 = 0.0
+    if overdispersion == "additive" and m * phi > m - 1:
+        w = 1 / s2
+        tau2 = max(0.0, (m * phi - (m - 1)) / (w.sum() - (w ** 2).sum() / w.sum()))
+    mult = phi if overdispersion == "multiplicative" and phi > 1 else 1.0
+
+    def limits(ee, zz):
+        se = math.sqrt(mult * r0 / ee + tau2)
+        return max(0.0, r0 - zz * se) * per, (r0 + zz * se) * per
+
+    y = target_k / target_e * per
+    outer, inner = limits(target_e, outer_z), limits(target_e, inner_z)
+    d = _direction(polarity)
+    worse_outer = y > outer[1] if d > 0 else y < outer[0]
+    worse_inner = y > inner[1] if d > 0 else y < inner[0]
+    better_outer = y < outer[0] if d > 0 else y > outer[1]
+    state = "adverse" if worse_outer else "watch" if worse_inner else "favourable" if better_outer else "within"
+    return {"state": state, "value": y, "p0": r0 * per, "phi": phi, "tau2": tau2, "mult": mult, "outer": outer,
+            "inner": inner, "peers": m, "overdispersion": overdispersion, "outer_z": outer_z, "inner_z": inner_z,
+            "kind": "rate", "per": per}
+
+
 def funnel_curves(detail: dict, n_max: float, points: int = 120) -> pd.DataFrame:
     """Control-limit curves for charting a funnel result."""
     p0, tau2, mult = detail["p0"], detail["tau2"], detail["mult"]
     ns = np.linspace(max(50.0, n_max * 0.01), n_max, points)
+    if detail.get("kind") == "rate":
+        per = detail["per"]
+        r0 = p0 / per
+        se = np.sqrt(mult * r0 / ns + tau2)
+        return pd.DataFrame({
+            "n": ns,
+            "outer_lo": np.clip(r0 - detail["outer_z"] * se, 0, None) * per, "outer_hi": (r0 + detail["outer_z"] * se) * per,
+            "inner_lo": np.clip(r0 - detail["inner_z"] * se, 0, None) * per, "inner_hi": (r0 + detail["inner_z"] * se) * per,
+        })
     se = np.sqrt(mult * p0 * (1 - p0) / ns + tau2)
     return pd.DataFrame({
         "n": ns,
@@ -216,8 +263,9 @@ def laney_p(k, n, polarity: str, baseline_points: int = 24, min_points: int = 12
     b = baseline_points if len(n) > baseline_points else len(n)
     pbar = k[:b].sum() / n[:b].sum()
     p = k / n
-    z = (p[:b] - pbar) / np.sqrt(pbar * (1 - pbar) / n[:b])
-    sigma_z = float(np.mean(np.abs(np.diff(z))) / 1.128)
+    with np.errstate(divide="ignore", invalid="ignore"):  # months with no activity give NaN, skipped
+        z = (p[:b] - pbar) / np.sqrt(pbar * (1 - pbar) / n[:b])
+    sigma_z = float(np.nanmean(np.abs(np.diff(z))) / 1.128)
     se = sigma_z * np.sqrt(pbar * (1 - pbar) / n)
     lower, upper = np.clip(pbar - 3 * se, 0, 1), np.clip(pbar + 3 * se, 0, 1)
     out = _summarise(p, pbar, se, polarity, shift_run, trend_run)

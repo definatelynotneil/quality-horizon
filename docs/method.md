@@ -46,3 +46,12 @@ No method adjusts for case mix. ECDS counts are rounded to the nearest 5 by NHS 
 3. Add its indicators to `config/indicators.yaml`, each linked to a measure in `config/catalogue.csv`.
 
 Nothing in the app needs to change.
+
+## Rates of rare events (funnel_rate)
+
+Infection counts (UKHSA) are compared as rates per 100,000 occupied bed-days, with
+bed-days from KH03. Counts are pooled over the last `national_window` months (12 for
+infections) before the funnel is drawn, so one bad month in a small trust does not
+flag on its own. Limits follow the Poisson model with the same overdispersion handling
+as proportions. Peers are restricted to the target's `peer_group` where the source
+defines one (e.g. Staff Survey benchmark groups, A&E type 1 vs other).
