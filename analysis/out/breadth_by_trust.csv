@@ -1,0 +1,243 @@
+org_code,local,view,available,signals,k,effective_n,mean_distance,null_effective_n,pct_narrower
+R0A,,temporal,16,,0,,,,
+R0A,,cross_sectional,16,,0,,,,
+R0B,,temporal,16,"fft_ip, hcai_kleb, rtt_18wk",3,2.9681756007142304,0.9997667320485206,2.9588562512750283,0.15
+R0B,,cross_sectional,16,"fft_ip, hcai_kleb, rtt_18wk",3,2.959758744663102,0.9523972569948563,2.7571927606487834,0.793
+R0D,,temporal,16,"cwt_31d, fft_ip, hcai_kleb",3,2.9999999999999987,0.9999999999999997,2.9588562512750283,0.741
+R0D,,cross_sectional,16,"cwt_31d, fft_ip, hcai_kleb",3,2.9999999999999987,1.0000000000000002,2.7571927606487834,0.959
+R1F,,temporal,16,,0,,,,
+R1F,,cross_sectional,16,,0,,,,
+R1H,,temporal,16,ae_12hr_dta,1,1.0,,,
+R1H,,cross_sectional,16,ae_12hr_dta,1,1.0,,,
+R1K,,temporal,16,,0,,,,
+R1K,,cross_sectional,16,,0,,,,
+RA2,,temporal,16,"cwt_31d, cwt_fds",2,1.9739261073013465,0.8850689190289566,1.9888424757214458,0.058
+RA2,,cross_sectional,16,"cwt_31d, cwt_fds",2,1.8399606496279635,0.7050766744279993,1.919425959516827,0.178
+RA7,,temporal,16,fft_ip,1,1.0,,,
+RA7,,cross_sectional,16,fft_ip,1,1.0,,,
+RA9,,temporal,12,"ae_12hr_dta, cwt_31d, cwt_fds",3,2.9738123047754614,0.9616896396763188,2.964874206279712,0.108
+RA9,,cross_sectional,12,"ae_12hr_dta, cwt_31d, cwt_fds",3,2.8099083881050153,0.8615592084131681,2.69225336551459,0.558
+RAE,,temporal,14,ae_12hr_dta,1,1.0,,,
+RAE,,cross_sectional,14,ae_12hr_dta,1,1.0,,,
+RAJ,,temporal,16,"ae_12hr_dta, ae_4hr, rtt_52wk",3,2.979251403457376,0.9659305469514464,2.9588562512750283,0.24
+RAJ,,cross_sectional,16,"ae_12hr_dta, ae_4hr, rtt_52wk",3,2.6671228520572376,0.7682511847364751,2.7571927606487834,0.248
+RAL,,temporal,16,"fft_ae, hcai_cdi, hcai_mrsa",3,2.9998764469411356,1.0010466484855642,2.9588562512750283,0.671
+RAL,,cross_sectional,16,"fft_ae, hcai_cdi, hcai_mrsa",3,2.962482687720785,1.0125304306914782,2.7571927606487834,0.803
+RAS,,temporal,16,fft_ip,1,1.0,,,
+RAS,,cross_sectional,16,fft_ip,1,1.0,,,
+RAX,,temporal,16,"ae_4hr, cwt_fds",2,1.9996774492348093,0.9872995513252569,1.9888424757214458,0.282
+RAX,,cross_sectional,16,"ae_4hr, cwt_fds",2,1.9331347028642585,0.8140186778351814,1.919425959516827,0.284
+RBD,,temporal,15,"ae_4hr, hcai_kleb",2,1.9999999999999996,1.0,1.9887627841185853,0.352
+RBD,,cross_sectional,15,"ae_4hr, hcai_kleb",2,1.9594025948219178,1.1439419224248464,1.9099291989226725,0.369
+RBK,,temporal,16,fft_ip,1,1.0,,,
+RBK,,cross_sectional,16,fft_ip,1,1.0,,,
+RBL,,temporal,16,ae_4hr,1,1.0,,,
+RBL,,cross_sectional,16,ae_4hr,1,1.0,,,
+RBN,,temporal,16,"cwt_62d, cwt_fds, fft_ae, fft_ip, rtt_52wk",5,4.58758162346329,0.9235325587725092,4.861845175671988,0.109
+RBN,,cross_sectional,16,"cwt_62d, cwt_fds, fft_ae, fft_ip, rtt_52wk",5,3.9635696066520554,0.8377884560416782,4.263024490431247,0.227
+RBS,,temporal,16,,0,,,,
+RBS,,cross_sectional,16,,0,,,,
+RBT,,temporal,16,"dm01_6wk, hcai_paer",2,2.0,1.0,1.9888424757214458,0.358
+RBT,,cross_sectional,16,"dm01_6wk, hcai_paer",2,1.956869893860208,0.8515400576450903,1.919425959516827,0.323
+RC9,,temporal,16,"ae_12hr_dta, cwt_31d, rtt_52wk",3,2.988071258502873,0.9742055534890944,2.9588562512750283,0.345
+RC9,,cross_sectional,16,"ae_12hr_dta, cwt_31d, rtt_52wk",3,2.884194549692991,0.88836488228353,2.7571927606487834,0.551
+RCB,,temporal,16,ae_4hr,1,1.0,,,
+RCB,,cross_sectional,16,ae_4hr,1,1.0,,,
+RCD,,temporal,16,"ae_4hr, rtt_18wk",2,1.9999999999999996,1.0000000000000002,1.9888424757214458,0.358
+RCD,,cross_sectional,16,"ae_4hr, rtt_18wk",2,1.9101360780331702,0.7830995112430951,1.919425959516827,0.232
+RCF,,temporal,16,ae_4hr,1,1.0,,,
+RCF,,cross_sectional,16,ae_4hr,1,1.0,,,
+RCU,,temporal,16,cwt_fds,1,1.0,,,
+RCU,,cross_sectional,16,cwt_fds,1,1.0,,,
+RCX,,temporal,16,cwt_31d,1,1.0,,,
+RCX,,cross_sectional,16,cwt_31d,1,1.0,,,
+RD1,,temporal,16,"cwt_31d, cwt_62d",2,1.7162140997464952,0.5933603956240323,1.9888424757214458,0.013
+RD1,,cross_sectional,16,"cwt_31d, cwt_62d",2,1.4759065199212924,0.4040978493342535,1.919425959516827,0.03
+RD8,,temporal,16,"ae_4hr, cwt_62d, fft_ae",3,2.914132782942431,0.906868533367737,2.9588562512750283,0.076
+RD8,,cross_sectional,16,"ae_4hr, cwt_62d, fft_ae",3,2.9566794106632566,0.9505837899477158,2.7571927606487834,0.783
+RDE,,temporal,15,cwt_62d,1,1.0,,,
+RDE,,cross_sectional,15,cwt_62d,1,1.0,,,
+RDU,,temporal,16,"ae_12hr_dta, hcai_kleb",2,1.9999999999999996,1.0000000000000004,1.9888424757214458,0.358
+RDU,,cross_sectional,16,"ae_12hr_dta, hcai_kleb",2,1.9996001787267845,1.0141403892754397,1.919425959516827,0.598
+REF,,temporal,16,cwt_31d,1,1.0,,,
+REF,,cross_sectional,16,cwt_31d,1,1.0,,,
+REM,,temporal,16,"ae_12hr_dta, hcai_kleb",2,1.9999999999999996,1.0000000000000004,1.9888424757214458,0.358
+REM,,cross_sectional,16,"ae_12hr_dta, hcai_kleb",2,1.9996001787267845,1.0141403892754397,1.919425959516827,0.598
+RF4,,temporal,15,"ae_12hr_dta, rtt_52wk",2,2.0,0.9999999999999997,1.9875771839535905,0.331
+RF4,,cross_sectional,15,"ae_12hr_dta, rtt_52wk",2,1.9707074320648852,0.8780820516523635,1.9134553264911347,0.382
+RFF,,temporal,16,"ae_12hr_dta, fft_ip",2,1.985844277366276,0.915570653570047,1.9888424757214458,0.099
+RFF,,cross_sectional,16,"ae_12hr_dta, fft_ip",2,1.9828922651949166,0.9071147626108896,1.919425959516827,0.44
+RFR,,temporal,16,,0,,,,
+RFR,,cross_sectional,16,,0,,,,
+RFS,,temporal,16,,0,,,,
+RFS,,cross_sectional,16,,0,,,,
+RGN,,temporal,16,,0,,,,
+RGN,,cross_sectional,16,,0,,,,
+RGP,,temporal,16,,0,,,,
+RGP,,cross_sectional,16,,0,,,,
+RGR,,temporal,16,,0,,,,
+RGR,,cross_sectional,16,,0,,,,
+RGT,,temporal,16,ae_4hr,1,1.0,,,
+RGT,,cross_sectional,16,ae_4hr,1,1.0,,,
+RH5,,temporal,14,rtt_52wk,1,1.0,,,
+RH5,,cross_sectional,14,rtt_52wk,1,1.0,,,
+RH8,,temporal,16,"ae_12hr_dta, ae_4hr, cwt_31d",3,2.9792514034573756,0.9659305469514464,2.9588562512750283,0.24
+RH8,,cross_sectional,16,"ae_12hr_dta, ae_4hr, cwt_31d",3,2.7032878976095844,0.8148807445812332,2.7571927606487834,0.292
+RHM,,temporal,16,cwt_fds,1,1.0,,,
+RHM,,cross_sectional,16,cwt_fds,1,1.0,,,
+RHQ,,temporal,14,,0,,,,
+RHQ,,cross_sectional,14,,0,,,,
+RHU,,temporal,16,ae_12hr_dta,1,1.0,,,
+RHU,,cross_sectional,16,ae_12hr_dta,1,1.0,,,
+RHW,,temporal,16,ae_12hr_dta,1,1.0,,,
+RHW,,cross_sectional,16,ae_12hr_dta,1,1.0,,,
+RJ1,,temporal,16,,0,,,,
+RJ1,,cross_sectional,16,,0,,,,
+RJ2,,temporal,16,"dm01_6wk, fft_ae",2,2.0,1.0,1.9888424757214458,0.358
+RJ2,,cross_sectional,16,"dm01_6wk, fft_ae",2,1.9952453841101359,0.9511842955024624,1.919425959516827,0.557
+RJ6,,temporal,16,"ae_12hr_dta, hcai_cdi",2,1.9999999999999996,1.0000000000000007,1.9888424757214458,0.358
+RJ6,,cross_sectional,16,"ae_12hr_dta, hcai_cdi",2,1.935744784546061,0.8178076476670635,1.919425959516827,0.3
+RJ7,,temporal,16,dm01_6wk,1,1.0,,,
+RJ7,,cross_sectional,16,dm01_6wk,1,1.0,,,
+RJC,South Warwickshire,temporal,16,"dm01_6wk, rtt_52wk",2,1.9685801779510799,0.8736645281860614,1.9888424757214458,0.033
+RJC,South Warwickshire,cross_sectional,16,"dm01_6wk, rtt_52wk",2,1.9221305430507232,0.7987239350814072,1.919425959516827,0.28
+RJE,,temporal,16,rtt_52wk,1,1.0,,,
+RJE,,cross_sectional,16,rtt_52wk,1,1.0,,,
+RJL,,temporal,16,"ae_4hr, hcai_cdi, hcai_mrsa, rtt_52wk",4,3.999904742056369,1.0011502428016816,3.9292008901701014,0.917
+RJL,,cross_sectional,16,"ae_4hr, hcai_cdi, hcai_mrsa, rtt_52wk",4,3.6539419015424977,0.8913729602923038,3.544453305850213,0.547
+RJN,,temporal,15,,0,,,,
+RJN,,cross_sectional,15,,0,,,,
+RJR,,temporal,16,"hcai_ecoli, hcai_kleb, hcai_mssa",3,2.9906183890666402,0.9771344009291724,2.9588562512750283,0.389
+RJR,,cross_sectional,16,"hcai_ecoli, hcai_kleb, hcai_mssa",3,1.8820292756723447,0.45828549392033685,2.7571927606487834,0.003
+RJZ,,temporal,16,rtt_52wk,1,1.0,,,
+RJZ,,cross_sectional,16,rtt_52wk,1,1.0,,,
+RK5,,temporal,16,"fft_ip, rtt_52wk",2,1.9999999999999996,0.9999999999999998,1.9888424757214458,0.358
+RK5,,cross_sectional,16,"fft_ip, rtt_52wk",2,1.9934046941751893,0.9424798869424148,1.919425959516827,0.543
+RK9,,temporal,12,"cwt_31d, dm01_6wk",2,1.9999183553311035,0.9936106337576449,1.9911769150755725,0.302
+RK9,,cross_sectional,12,"cwt_31d, dm01_6wk",2,1.984753681361031,0.9123545877880994,1.9032595348600867,0.463
+RKB,UHCW,temporal,16,,0,,,,
+RKB,UHCW,cross_sectional,16,,0,,,,
+RKE,,temporal,16,,0,,,,
+RKE,,cross_sectional,16,,0,,,,
+RL4,,temporal,16,dm01_6wk,1,1.0,,,
+RL4,,cross_sectional,16,dm01_6wk,1,1.0,,,
+RLQ,Wye Valley,temporal,14,,0,,,,
+RLQ,Wye Valley,cross_sectional,14,,0,,,,
+RLT,George Eliot,temporal,16,,0,,,,
+RLT,George Eliot,cross_sectional,16,,0,,,,
+RM1,,temporal,14,,0,,,,
+RM1,,cross_sectional,14,,0,,,,
+RM3,,temporal,16,dm01_6wk,1,1.0,,,
+RM3,,cross_sectional,16,dm01_6wk,1,1.0,,,
+RMC,,temporal,16,"cwt_62d, dm01_6wk",2,1.9897486102359647,0.9282218487982256,1.9888424757214458,0.13
+RMC,,cross_sectional,16,"cwt_62d, dm01_6wk",2,1.8296669924429652,0.6948851251676245,1.919425959516827,0.163
+RMP,,temporal,16,,0,,,,
+RMP,,cross_sectional,16,,0,,,,
+RN3,,temporal,16,"ae_12hr_dta, ae_4hr, cwt_62d, hcai_mrsa",4,3.96364676652314,0.9681546374070104,3.9292008901701014,0.295
+RN3,,cross_sectional,16,"ae_12hr_dta, ae_4hr, cwt_62d, hcai_mrsa",4,3.7306479856923107,0.9169771525266367,3.544453305850213,0.644
+RN5,,temporal,16,hcai_paer,1,1.0,,,
+RN5,,cross_sectional,16,hcai_paer,1,1.0,,,
+RN7,,temporal,16,,0,,,,
+RN7,,cross_sectional,16,,0,,,,
+RNA,,temporal,16,,0,,,,
+RNA,,cross_sectional,16,,0,,,,
+RNN,,temporal,16,,0,,,,
+RNN,,cross_sectional,16,,0,,,,
+RNQ,,temporal,16,"ae_12hr_dta, cwt_fds, fft_ae, hcai_mssa",4,3.9716675849027747,0.9800923911388071,3.9292008901701014,0.368
+RNQ,,cross_sectional,16,"ae_12hr_dta, cwt_fds, fft_ae, hcai_mssa",4,3.865719984541243,0.9474774708876527,3.544453305850213,0.832
+RNS,,temporal,14,cwt_fds,1,1.0,,,
+RNS,,cross_sectional,14,cwt_fds,1,1.0,,,
+RNZ,,temporal,16,"ae_12hr_dta, cwt_31d",2,1.9999999999999996,0.9999999999999999,1.9888424757214458,0.358
+RNZ,,cross_sectional,16,"ae_12hr_dta, cwt_31d",2,1.9999999999999996,1.0000000000000002,1.919425959516827,0.624
+RP5,,temporal,16,,0,,,,
+RP5,,cross_sectional,16,,0,,,,
+RPA,,temporal,16,"ae_4hr, dm01_6wk",2,2.0,1.0,1.9888424757214458,0.358
+RPA,,cross_sectional,16,"ae_4hr, dm01_6wk",2,1.9999332461418593,0.9942226266238968,1.919425959516827,0.608
+RQ3,,temporal,16,,0,,,,
+RQ3,,cross_sectional,16,,0,,,,
+RQM,,temporal,16,,0,,,,
+RQM,,cross_sectional,16,,0,,,,
+RQW,,temporal,16,"ae_12hr_dta, cwt_fds",2,2.0,0.9999999999999999,1.9888424757214458,0.358
+RQW,,cross_sectional,16,"ae_12hr_dta, cwt_fds",2,1.971422396873381,0.8796009508115048,1.919425959516827,0.386
+RQX,,temporal,16,hcai_mrsa,1,1.0,,,
+RQX,,cross_sectional,16,hcai_mrsa,1,1.0,,,
+RR7,,temporal,16,"cwt_31d, cwt_62d, cwt_fds",3,2.426230803244257,0.6862368590894681,2.9588562512750283,0.009
+RR7,,cross_sectional,16,"cwt_31d, cwt_62d, cwt_fds",3,1.9521928210187673,0.5022207536000262,2.7571927606487834,0.007
+RR8,,temporal,16,"hcai_cdi, rtt_52wk",2,1.9999999999999996,0.9999999999999999,1.9888424757214458,0.358
+RR8,,cross_sectional,16,"hcai_cdi, rtt_52wk",2,1.9999999999999996,1.0000000000000002,1.919425959516827,0.624
+RRF,,temporal,16,cwt_31d,1,1.0,,,
+RRF,,cross_sectional,16,cwt_31d,1,1.0,,,
+RRK,,temporal,16,ae_12hr_dta,1,1.0,,,
+RRK,,cross_sectional,16,ae_12hr_dta,1,1.0,,,
+RRV,,temporal,16,ae_4hr,1,1.0,,,
+RRV,,cross_sectional,16,ae_4hr,1,1.0,,,
+RTD,,temporal,16,"cwt_31d, dm01_6wk",2,1.9999183553311035,0.9936106337576449,1.9888424757214458,0.335
+RTD,,cross_sectional,16,"cwt_31d, dm01_6wk",2,1.984753681361031,0.9123545877880994,1.919425959516827,0.449
+RTE,,temporal,16,rtt_52wk,1,1.0,,,
+RTE,,cross_sectional,16,rtt_52wk,1,1.0,,,
+RTF,,temporal,16,cwt_31d,1,1.0,,,
+RTF,,cross_sectional,16,cwt_31d,1,1.0,,,
+RTG,,temporal,16,"ae_4hr, hcai_mrsa, rtt_52wk",3,3.0,1.0,2.9588562512750283,0.741
+RTG,,cross_sectional,16,"ae_4hr, hcai_mrsa, rtt_52wk",3,2.8967204066210095,0.9056439590439836,2.7571927606487834,0.57
+RTH,,temporal,16,"ae_12hr_dta, cwt_31d, hcai_kleb",3,2.999999999999999,1.0000000000000002,2.9588562512750283,0.741
+RTH,,cross_sectional,16,"ae_12hr_dta, cwt_31d, hcai_kleb",3,2.999600152082167,1.0047134630918135,2.7571927606487834,0.953
+RTK,,temporal,16,"ae_12hr_dta, dm01_6wk, hcai_mrsa, rtt_52wk",4,3.9683314226851363,0.9789440880310102,3.9292008901701014,0.328
+RTK,,cross_sectional,16,"ae_12hr_dta, dm01_6wk, hcai_mrsa, rtt_52wk",4,3.8848256054253545,0.9330211059399313,3.544453305850213,0.862
+RTP,,temporal,14,"ae_4hr, dm01_6wk, rtt_52wk",3,2.9684147776065837,0.9578881760620205,2.9554487524615247,0.131
+RTP,,cross_sectional,14,"ae_4hr, dm01_6wk, rtt_52wk",3,2.8293507553446227,0.856502172981898,2.706244621739153,0.601
+RTR,,temporal,16,cwt_31d,1,1.0,,,
+RTR,,cross_sectional,16,cwt_31d,1,1.0,,,
+RTX,,temporal,16,"ae_12hr_dta, ae_4hr, dm01_6wk, fft_ip",4,3.9606830331396,0.9609376447916591,3.9292008901701014,0.278
+RTX,,cross_sectional,16,"ae_12hr_dta, ae_4hr, dm01_6wk, fft_ip",4,3.7533206442653437,0.9220662772609525,3.544453305850213,0.679
+RVJ,,temporal,11,,0,,,,
+RVJ,,cross_sectional,11,,0,,,,
+RVR,,temporal,16,"ae_4hr, cwt_31d",2,1.9999999999999996,1.0,1.9888424757214458,0.358
+RVR,,cross_sectional,16,"ae_4hr, cwt_31d",2,1.918984986515184,0.7945306884270277,1.919425959516827,0.273
+RVV,,temporal,16,"ae_4hr, cwt_fds, dm01_6wk, fft_ae",4,3.924622521456735,0.9587695007347726,3.9292008901701014,0.183
+RVV,,cross_sectional,16,"ae_4hr, cwt_fds, dm01_6wk, fft_ae",4,3.771129918393119,0.9025235183564804,3.544453305850213,0.697
+RVW,,temporal,16,"ae_12hr_dta, ae_4hr, cwt_31d, cwt_62d, cwt_fds, hcai_mssa, rtt_18wk",7,6.308556815392058,0.9379263416817291,6.712585265953238,0.123
+RVW,,cross_sectional,16,"ae_12hr_dta, ae_4hr, cwt_31d, cwt_62d, cwt_fds, hcai_mssa, rtt_18wk",7,4.919494809162237,0.8130763989158677,5.509064903161343,0.137
+RWA,,temporal,15,rtt_52wk,1,1.0,,,
+RWA,,cross_sectional,15,rtt_52wk,1,1.0,,,
+RWD,,temporal,14,dm01_6wk,1,1.0,,,
+RWD,,cross_sectional,14,dm01_6wk,1,1.0,,,
+RWE,,temporal,16,,0,,,,
+RWE,,cross_sectional,16,,0,,,,
+RWF,,temporal,16,"ae_12hr_dta, ae_4hr, dm01_6wk",3,2.979251403457376,0.9659305469514464,2.9588562512750283,0.24
+RWF,,cross_sectional,16,"ae_12hr_dta, ae_4hr, dm01_6wk",3,2.7729537630785916,0.8750943003182751,2.7571927606487834,0.4
+RWG,,temporal,16,,0,,,,
+RWG,,cross_sectional,16,,0,,,,
+RWH,,temporal,16,"cwt_fds, rtt_52wk",2,1.9961226800506875,0.9559270414248022,1.9888424757214458,0.194
+RWH,,cross_sectional,16,"cwt_fds, rtt_52wk",2,1.748870418294817,0.6210602879951643,1.919425959516827,0.097
+RWJ,,temporal,16,,0,,,,
+RWJ,,cross_sectional,16,,0,,,,
+RWP,Worcestershire Acute,temporal,16,"ae_12hr_dta, cwt_31d, dm01_6wk",3,2.999918354220113,0.9978702112525482,2.9588562512750283,0.71
+RWP,Worcestershire Acute,cross_sectional,16,"ae_12hr_dta, cwt_31d, dm01_6wk",3,2.9839964902123395,0.9644344389341187,2.7571927606487834,0.888
+RWW,,temporal,16,,0,,,,
+RWW,,cross_sectional,16,,0,,,,
+RWY,,temporal,16,"ae_12hr_dta, hcai_paer",2,2.0,1.0,1.9888424757214458,0.358
+RWY,,cross_sectional,16,"ae_12hr_dta, hcai_paer",2,1.9948739725101448,1.0506912188074597,1.919425959516827,0.55
+RX1,,temporal,16,"ae_12hr_dta, dm01_6wk, fft_ae, fft_ip",4,3.877711650266676,0.9319959845827235,3.9292008901701014,0.127
+RX1,,cross_sectional,16,"ae_12hr_dta, dm01_6wk, fft_ae, fft_ip",4,3.800161631134711,0.9010309221938453,3.544453305850213,0.749
+RXC,,temporal,16,"ae_12hr_dta, fft_ae, fft_ip, hcai_paer",4,3.877711650266676,0.9319959845827235,3.9292008901701014,0.127
+RXC,,cross_sectional,16,"ae_12hr_dta, fft_ae, fft_ip, hcai_paer",4,3.7635257277005936,0.944751851367141,3.544453305850213,0.693
+RXF,,temporal,16,"hcai_kleb, rtt_52wk",2,1.9911062702200777,1.0668335830634528,1.9888424757214458,0.149
+RXF,,cross_sectional,16,"hcai_kleb, rtt_52wk",2,1.9999999999999996,1.0000000000000002,1.919425959516827,0.624
+RXK,,temporal,16,hcai_mrsa,1,1.0,,,
+RXK,,cross_sectional,16,hcai_mrsa,1,1.0,,,
+RXL,,temporal,16,"ae_4hr, hcai_ecoli",2,1.999915503383879,0.9934999928419126,1.9888424757214458,0.33
+RXL,,cross_sectional,16,"ae_4hr, hcai_ecoli",2,2.0,1.0,1.919425959516827,0.624
+RXN,,temporal,16,,0,,,,
+RXN,,cross_sectional,16,,0,,,,
+RXP,,temporal,16,"ae_12hr_dta, cwt_31d, cwt_62d, cwt_fds, rtt_18wk, rtt_52wk",6,4.837845800284509,0.8766144936489797,5.7841484143451485,0.001
+RXP,,cross_sectional,16,"ae_12hr_dta, cwt_31d, cwt_62d, cwt_fds, rtt_18wk, rtt_52wk",6,3.6398282217669475,0.6994780517950557,4.888521270376763,0.006
+RXQ,,temporal,16,,0,,,,
+RXQ,,cross_sectional,16,,0,,,,
+RXR,,temporal,16,,0,,,,
+RXR,,cross_sectional,16,,0,,,,
+RXW,,temporal,16,"dm01_6wk, hcai_paer",2,2.0,1.0,1.9888424757214458,0.358
+RXW,,cross_sectional,16,"dm01_6wk, hcai_paer",2,1.956869893860208,0.8515400576450903,1.919425959516827,0.323
+RYJ,,temporal,16,"ae_12hr_dta, fft_ae",2,1.971866854889093,0.8805543468328431,1.9888424757214458,0.05
+RYJ,,cross_sectional,16,"ae_12hr_dta, fft_ae",2,1.9133934226590295,0.7872481723805269,1.919425959516827,0.256
+RYR,,temporal,16,"ae_4hr, cwt_31d, rtt_52wk",3,2.988071258502873,0.9742055534890945,2.9588562512750283,0.345
+RYR,,cross_sectional,16,"ae_4hr, cwt_31d, rtt_52wk",3,2.748080316522468,0.7860344136218814,2.7571927606487834,0.343
