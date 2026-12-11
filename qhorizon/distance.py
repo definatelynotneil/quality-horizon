@@ -188,6 +188,16 @@ def mean_distance(c: np.ndarray, absolute: bool = False) -> float:
     return float((1 - r).mean())
 
 
+def uniqueness(c: np.ndarray) -> np.ndarray:
+    """For each signal in a set, the share of its variation NOT explained by the
+    other signals in the set: 1 - R^2 = 1 / (C^-1)_ii. 1 means it carries its own
+    information; near 0 means the others already tell the same story."""
+    c = np.asarray(c, float)
+    if len(c) < 2:
+        return np.ones(len(c))
+    return 1.0 / np.diag(np.linalg.inv(c))
+
+
 def breadth(signals: list[str], available: list[str], corr: pd.DataFrame,
             draws: int = 2000, seed: int = 0) -> dict:
     """Breadth of one trust's signals against random sets from its own indicators.
@@ -207,6 +217,7 @@ def breadth(signals: list[str], available: list[str], corr: pd.DataFrame,
     sub = corr.loc[signals, signals].to_numpy()
     out["effective_n"] = effective_number(sub)
     out["mean_distance"] = mean_distance(sub)
+    out["uniqueness"] = dict(zip(signals, np.round(uniqueness(sub), 3)))
     if len(available) > k:
         rng = np.random.default_rng(seed)
         full = corr.loc[available, available].to_numpy()
