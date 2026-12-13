@@ -34,8 +34,10 @@ def panel(tidy: pd.DataFrame, polarity: dict[str, str], units: dict[str, str],
           orgs: set[str] | None = None, fixed_rate_denominator: bool = True) -> pd.DataFrame:
     """Tidy observations -> oriented panel with sampling variance.
 
-    ``units`` maps indicator id to "proportion" (value = numerator/denominator)
-    or "rate" (value = numerator/denominator * scale, Poisson count).
+    ``units`` maps indicator id to "proportion" (value = numerator/denominator),
+    "rate" (value = numerator/denominator * scale, Poisson count; an observed /
+    expected ratio such as SHMI is a rate with scale 1) or "score" (no sampling
+    model, e.g. a survey scale score or bed occupancy).
 
     ``fixed_rate_denominator``: rates are recomputed with each trust's average
     denominator. Rates that share a denominator (e.g. all HCAI organisms per
@@ -47,7 +49,8 @@ def panel(tidy: pd.DataFrame, polarity: dict[str, str], units: dict[str, str],
         d = d[d["org_code"].isin(orgs)]
     d["month"] = pd.to_datetime(d["period_end"]).dt.to_period("M")
     d = d.dropna(subset=["value"])
-    d = d[d["denominator"] > 0]
+    is_score = d["indicator_id"].map(units).eq("score")
+    d = d[is_score | (d["denominator"] > 0)]
     if fixed_rate_denominator:
         is_rate = d["indicator_id"].map(units).eq("rate") & (d["numerator"] > 0)
         scale = (d["value"] / d["numerator"] * d["denominator"]).where(is_rate)
@@ -57,14 +60,16 @@ def panel(tidy: pd.DataFrame, polarity: dict[str, str], units: dict[str, str],
         d.loc[rate_rows, "denominator"] = mean_den[rate_rows]
         d.loc[rate_rows, "value"] = (d["numerator"] / d["denominator"] * scale)[rate_rows]
     var = pd.Series(np.nan, index=d.index)
-    prop = d["indicator_id"].map(units).eq("proportion")
+    kind = d["indicator_id"].map(units)
+    prop = kind.eq("proportion")
     p = d["value"].clip(0, 1)
     var[prop] = (p * (1 - p) / d["denominator"])[prop]
-    rate = ~prop
+    rate = kind.eq("rate")
     # rate = k / E * scale  ->  var = k * (scale / E)^2 = rate * scale / E
     sc = (d["value"] * d["denominator"] / d["numerator"].replace(0, np.nan))
     sc = sc.groupby(d["indicator_id"]).transform("median")
     var[rate] = (d["numerator"] * (sc / d["denominator"]) ** 2)[rate]
+    var[kind.eq("score")] = 0.0  # no sampling model: treated as measured without noise
     d["sampling_var"] = var
     d["y"] = d["value"] * d["indicator_id"].map(lambda i: WORSE[polarity[i]])
     d = d.groupby(["indicator_id", "org_code", "month"], as_index=False).agg(
@@ -91,11 +96,23 @@ def residuals(p: pd.DataFrame, iterations: int = 20) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
-def trust_effects(p: pd.DataFrame, months: pd.PeriodIndex | None = None) -> pd.DataFrame:
+def trust_effects(p: pd.DataFrame, months: pd.PeriodIndex | None = None, window_months: int | None = None,
+                  latest_only: set[str] = frozenset()) -> pd.DataFrame:
     """Cross-sectional view: each trust's average position after removing month
-    means, over ``months`` (default all). Columns indicator_id, org_code, effect, noise."""
+    means. Columns indicator_id, org_code, effect, noise.
+
+    ``months`` restricts to fixed months; ``window_months`` instead takes each
+    indicator's own latest N months (so annual and quarterly indicators get
+    their latest values); ``latest_only`` indicators use their latest period
+    only (e.g. SHMI, which is already a rolling 12 months)."""
     if months is not None:
         p = p[p["month"].isin(months)]
+    if window_months is not None:
+        last = p.groupby("indicator_id")["month"].transform("max")
+        age = (last - p["month"]).apply(lambda x: x.n)
+        keep = age < window_months
+        keep[p["indicator_id"].isin(latest_only)] = (age == 0)[p["indicator_id"].isin(latest_only)]
+        p = p[keep]
     p = p.copy()
     p["dev"] = p["y"] - p.groupby(["indicator_id", "month"])["y"].transform("mean")
     g = p.groupby(["indicator_id", "org_code"])
@@ -164,6 +181,49 @@ def shrink(corr: pd.DataFrame, overlap: pd.DataFrame, n_effective_factor: float 
 def noisy(rel: pd.Series, min_reliability: float = 0.3) -> list[str]:
     """Indicators too dominated by sampling noise to place on the map."""
     return sorted(rel[rel < min_reliability].index)
+
+
+def cooccurrence(flags: pd.DataFrame, min_overlap: int = 30) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Similarity of binary signal flags (rows = units or unit-months, columns =
+    indicators, values 0/1/NaN). Returns (phi, jaccard, overlap). Phi is the
+    Pearson correlation of the flags, so it slots into the same breadth tools."""
+    f = flags.astype(float)
+    phi, overlap = pairwise(f, min_overlap=min_overlap)
+    a = f.fillna(0).to_numpy()
+    both = a.T @ a
+    either = (a.sum(0)[:, None] + a.sum(0)[None, :] - both)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        jac = np.where(either > 0, both / either, np.nan)
+    jac = pd.DataFrame(jac, index=f.columns, columns=f.columns)
+    return phi, jac, overlap
+
+
+def level_states(p: pd.DataFrame, tidy_window: pd.DataFrame, units: dict[str, str], polarity: dict[str, str],
+                 outer_z: float = 3.09, inner_z: float = 1.96) -> pd.DataFrame:
+    """National position of each trust on each indicator over a window: funnel
+    (overdispersed) for proportions and rates, robust z-score for scores.
+    ``tidy_window`` holds org_code, indicator_id, numerator, denominator, value
+    already restricted to each indicator's window. Returns org_code,
+    indicator_id, state (adverse / watch / within / favourable / unassessed)."""
+    from qhorizon.signals import methods as M
+    rows = []
+    for ind, g in tidy_window.groupby("indicator_id"):
+        if units[ind] == "score":
+            v = g.groupby("org_code")["value"].mean()
+            med = v.median()
+            mad = (v - med).abs().median() * 1.4826
+            z = (v - med) / mad * WORSE[polarity[ind]]
+            for org, zz in z.items():
+                st = "adverse" if zz > outer_z else "watch" if zz > inner_z else "favourable" if zz < -outer_z else "within"
+                rows.append((org, ind, st))
+            continue
+        pooled = g.groupby("org_code", as_index=False)[["numerator", "denominator"]].sum()
+        fn = M.funnel_proportion if units[ind] == "proportion" else M.funnel_rate
+        for _, r in pooled.iterrows():
+            kw = {"per": 1.0} if units[ind] == "rate" else {}
+            res = fn(pooled, r["numerator"], r["denominator"], polarity[ind], outer_z=outer_z, inner_z=inner_z, **kw)
+            rows.append((r["org_code"], ind, res["state"]))
+    return pd.DataFrame(rows, columns=["org_code", "indicator_id", "state"])
 
 
 # --------------------------------------------------------------------------- 4. breadth

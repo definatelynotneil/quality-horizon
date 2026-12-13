@@ -1,6 +1,8 @@
-# Data-derived indicator distance: first experiment (11 Dec 2026)
+# Data-derived indicator distance (experiments, Dec 2026)
 
-Script: `analysis/indicator_distance.py` (uses `qhorizon/distance.py`). Outputs in `analysis/out/`.
+Script: `analysis/indicator_distance.py` (uses `qhorizon/distance.py`). Outputs in `analysis/out/`. Round 2 (13 Dec) is at the end and supersedes round 1's figures and CSVs.
+
+## Round 1 (11 Dec)
 
 ## Question
 When a trust has several adverse signals, how much unique information do they carry?
@@ -49,3 +51,47 @@ Tightly grouped signals suggest a narrow problem; spread-out ones suggest someth
 - Temporal correlation after removing month effects ignores shocks shared nationally. That suits
   "what is unique to this trust" but misses joint effects of things like winter.
 - Shrinkage strength and the 1/3 effective-sample factor are judgement calls, not tuned values.
+
+## Round 2 (13 Dec): level signals, wider indicators, co-occurrence
+
+**Changes**
+- 8 slower indicators added, in the cross-sectional view only: SHMI, QMCO 28-day, KH03 G&A occupancy, and
+  five NHS Staff Survey items (2025). That makes 24 indicators. SHMI uses its latest rolling 12 months;
+  the others use each indicator's latest 12 months.
+- **Level signals**: national position over the same window (funnel with overdispersion; a robust z-score
+  for engagement and occupancy, which have no sampling model). Rules: `level_adverse` and
+  `level_watch_plus` (watch or adverse). SPC signals are matched to the temporal map and level signals to
+  the cross-sectional map.
+- **Co-occurrence maps**: phi between binary flags. `cooc_spc` uses SPC concern points across trust-months;
+  `cooc_level` uses watch-or-adverse flags across trusts.
+- **Per-signal uniqueness**: 1 − R² of each signal given the others in the set, shown in brackets.
+
+**Findings**
+| Map | Effective number | Agrees with temporal | Agrees with cross-sectional |
+|---|---|---|---|
+| Temporal (16) | 14.4 | – | 0.53 |
+| Cross-sectional (24) | 10.9 | 0.53 | – |
+| SPC co-occurrence (16) | 15.5 | 0.74 | 0.42 |
+| Level co-occurrence (24) | 15.9 | 0.46 | 0.63 |
+
+- The cross-sectional tree gives five readable groups: **staff culture** (all five survey items, with 12h
+  DTA and FFT A&E attached); **elective access** (RTT, cancer, DM01, QMCO); **Gram-negative and staph
+  bacteraemia**; **A&E 4h with CDI and SHMI**; **occupancy with FFT inpatient**.
+- The HCAI block is probably not a denominator artefact: CDI shares the same bed-days but does not join it.
+  Case mix (specialist and tertiary work) is a more likely shared cause. This is a guess.
+- **Co-occurrence agrees with the continuous maps but is much weaker** (close to independent). Turning values
+  into flags throws information away, and flags are rare (35 trusts have any adverse level flag). It works
+  as a cross-check, and it measures what we actually act on, but with 121 trusts it is too noisy to be the
+  main map. Some of its cross-domain pairs (A&E 4h with CDI, FFT inpatient with staff recommend-care) are
+  interesting but not established.
+- Breadth now points at factors. Example: RAJ has 11 watch-or-adverse level signals but only 4.8 effective
+  (7.4 expected by chance). The five staff-survey items score 0.16 to 0.28 uniqueness (one story), cancer
+  and RTT about 0.3 to 0.5 (a second), and FFT inpatient 0.90 (on its own).
+- Local: Worcestershire Acute level watch-or-adverse on 12h DTA (1.00), cancer 31d and 62d (0.65 each), so
+  2.4 effective: two stories. George Eliot: QMCO adverse only. Others have no level flags.
+
+**Caveats added**
+- Robust z-scores for engagement and occupancy are a stand-in for a proper sampling model.
+- The staff survey is one annual snapshot, so its block can only appear in the cross-sectional view.
+- Phi for rare flags is unstable. Odds ratios or tetrachoric correlation would be alternatives if
+  co-occurrence becomes a main view.
