@@ -198,7 +198,7 @@ def cooccurrence(flags: pd.DataFrame, min_overlap: int = 30) -> tuple[pd.DataFra
     return phi, jac, overlap
 
 
-def level_states(p: pd.DataFrame, tidy_window: pd.DataFrame, units: dict[str, str], polarity: dict[str, str],
+def level_states(_unused, tidy_window: pd.DataFrame, units: dict[str, str], polarity: dict[str, str],
                  outer_z: float = 3.09, inner_z: float = 1.96) -> pd.DataFrame:
     """National position of each trust on each indicator over a window: funnel
     (overdispersed) for proportions and rates, robust z-score for scores.
@@ -284,5 +284,10 @@ def breadth(signals: list[str], available: list[str], corr: pd.DataFrame,
         null = np.array([effective_number(full[np.ix_(idx, idx)]) for idx in
                          (rng.choice(len(available), k, replace=False) for _ in range(draws))])
         out["null_effective_n"] = float(null.mean())
-        out["pct_narrower"] = float((null < out["effective_n"] - 1e-9).mean())
+        # mid-rank with a tolerance, so sets that tie with most random sets (e.g. two
+        # unrelated signals, which always give about 2.0) land in the middle, not an extreme
+        tol = 0.02 * k
+        below = (null < out["effective_n"] - tol).mean()
+        tie = (np.abs(null - out["effective_n"]) <= tol).mean()
+        out["pct_narrower"] = float(below + tie / 2)
     return out

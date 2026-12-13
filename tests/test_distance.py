@@ -16,7 +16,7 @@ def test_breadth_null_uses_available_only():
     narrow = D.breadth(["a", "b"], ids, c, draws=200)
     wide = D.breadth(["c", "d"], ids, c, draws=200)
     assert narrow["effective_n"] < wide["effective_n"]
-    assert narrow["pct_narrower"] == 0.0
+    assert narrow["pct_narrower"] < 0.1  # ties with itself count half
 
 
 def test_shared_denominator_does_not_create_correlation():
@@ -35,3 +35,16 @@ def test_shared_denominator_does_not_create_correlation():
     r = D.residuals(D.panel(t, pol, units))
     w = r.pivot_table(index=["org_code", "month"], columns="indicator_id", values="resid")
     assert abs(w.corr().loc["x", "y"]) < 0.15
+
+
+def test_assess_groups_and_unplaced():
+    from qhorizon import breadth as B
+    ids = list("abcd")
+    c = pd.DataFrame(np.eye(4), index=ids, columns=ids)
+    c.loc["a", "b"] = c.loc["b", "a"] = 0.9
+    groups = B.story_groups(c, 0.5)
+    res = B.assess(["a", "b", "c", "zz"], ids, c, groups, {}, {"a": "Waits", "b": "Waits", "zz": "Survey"}, draws=50)
+    assert res["placed"] == 3 and res["unplaced"] == 1
+    assert len(res["stories"]) == 3  # a+b together, c alone, zz by catalogue
+    assert res["stories"][0]["theme"] == "Waits" and len(res["stories"][0]["signals"]) == 2
+    assert res["stories"][-1]["basis"] == "catalogue"
