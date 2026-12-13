@@ -1,0 +1,364 @@
+org_code,local,rule,map,available,k,effective_n,mean_distance,null_effective_n,pct_narrower,signals
+R0A,,spc_concern,temporal,16,0,,,,,
+R0B,,spc_concern,temporal,16,3,2.968,1.0,2.959,0.15,fft_ip (0.99); hcai_kleb (0.99); rtt_18wk (0.98)
+R0D,,spc_concern,temporal,16,3,3.0,1.0,2.959,0.741,cwt_31d (1.00); fft_ip (1.00); hcai_kleb (1.00)
+R1F,,spc_concern,temporal,16,0,,,,,
+R1H,,spc_concern,temporal,16,1,1.0,,,,ae_12hr_dta (1.00)
+R1K,,spc_concern,temporal,16,0,,,,,
+RA2,,spc_concern,temporal,16,2,1.974,0.885,1.989,0.058,cwt_31d (0.99); cwt_fds (0.99)
+RA7,,spc_concern,temporal,16,1,1.0,,,,fft_ip (1.00)
+RA9,,spc_concern,temporal,12,3,2.974,0.962,2.965,0.108,ae_12hr_dta (1.00); cwt_31d (0.99); cwt_fds (0.99)
+RAE,,spc_concern,temporal,14,1,1.0,,,,ae_12hr_dta (1.00)
+RAJ,,spc_concern,temporal,16,3,2.979,0.966,2.959,0.24,ae_12hr_dta (0.99); ae_4hr (0.99); rtt_52wk (1.00)
+RAL,,spc_concern,temporal,16,3,3.0,1.001,2.959,0.671,fft_ae (1.00); hcai_cdi (1.00); hcai_mrsa (1.00)
+RAS,,spc_concern,temporal,16,1,1.0,,,,fft_ip (1.00)
+RAX,,spc_concern,temporal,16,2,2.0,0.987,1.989,0.282,ae_4hr (1.00); cwt_fds (1.00)
+RBD,,spc_concern,temporal,15,2,2.0,1.0,1.989,0.352,ae_4hr (1.00); hcai_kleb (1.00)
+RBK,,spc_concern,temporal,16,1,1.0,,,,fft_ip (1.00)
+RBL,,spc_concern,temporal,16,1,1.0,,,,ae_4hr (1.00)
+RBN,,spc_concern,temporal,16,5,4.588,0.924,4.862,0.109,cwt_62d (0.82); cwt_fds (0.82); fft_ae (0.96); fft_ip (0.96); rtt_52wk (0.99)
+RBS,,spc_concern,temporal,16,0,,,,,
+RBT,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,dm01_6wk (1.00); hcai_paer (1.00)
+RC9,,spc_concern,temporal,16,3,2.988,0.974,2.959,0.345,ae_12hr_dta (1.00); cwt_31d (0.99); rtt_52wk (0.99)
+RCB,,spc_concern,temporal,16,1,1.0,,,,ae_4hr (1.00)
+RCD,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_4hr (1.00); rtt_18wk (1.00)
+RCF,,spc_concern,temporal,16,1,1.0,,,,ae_4hr (1.00)
+RCU,,spc_concern,temporal,16,1,1.0,,,,cwt_fds (1.00)
+RCX,,spc_concern,temporal,16,1,1.0,,,,cwt_31d (1.00)
+RD1,,spc_concern,temporal,16,2,1.716,0.593,1.989,0.013,cwt_31d (0.83); cwt_62d (0.83)
+RD8,,spc_concern,temporal,16,3,2.914,0.907,2.959,0.076,ae_4hr (0.96); cwt_62d (0.99); fft_ae (0.96)
+RDE,,spc_concern,temporal,15,1,1.0,,,,cwt_62d (1.00)
+RDU,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_12hr_dta (1.00); hcai_kleb (1.00)
+REF,,spc_concern,temporal,16,1,1.0,,,,cwt_31d (1.00)
+REM,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_12hr_dta (1.00); hcai_kleb (1.00)
+RF4,,spc_concern,temporal,15,2,2.0,1.0,1.988,0.331,ae_12hr_dta (1.00); rtt_52wk (1.00)
+RFF,,spc_concern,temporal,16,2,1.986,0.916,1.989,0.099,ae_12hr_dta (0.99); fft_ip (0.99)
+RFR,,spc_concern,temporal,16,0,,,,,
+RFS,,spc_concern,temporal,16,0,,,,,
+RGN,,spc_concern,temporal,16,0,,,,,
+RGP,,spc_concern,temporal,16,0,,,,,
+RGR,,spc_concern,temporal,16,0,,,,,
+RGT,,spc_concern,temporal,16,1,1.0,,,,ae_4hr (1.00)
+RH5,,spc_concern,temporal,14,1,1.0,,,,rtt_52wk (1.00)
+RH8,,spc_concern,temporal,16,3,2.979,0.966,2.959,0.24,ae_12hr_dta (0.99); ae_4hr (0.99); cwt_31d (1.00)
+RHM,,spc_concern,temporal,16,1,1.0,,,,cwt_fds (1.00)
+RHQ,,spc_concern,temporal,14,0,,,,,
+RHU,,spc_concern,temporal,16,1,1.0,,,,ae_12hr_dta (1.00)
+RHW,,spc_concern,temporal,16,1,1.0,,,,ae_12hr_dta (1.00)
+RJ1,,spc_concern,temporal,16,0,,,,,
+RJ2,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,dm01_6wk (1.00); fft_ae (1.00)
+RJ6,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_12hr_dta (1.00); hcai_cdi (1.00)
+RJ7,,spc_concern,temporal,16,1,1.0,,,,dm01_6wk (1.00)
+RJC,South Warwickshire,spc_concern,temporal,16,2,1.969,0.874,1.989,0.033,dm01_6wk (0.98); rtt_52wk (0.98)
+RJE,,spc_concern,temporal,16,1,1.0,,,,rtt_52wk (1.00)
+RJL,,spc_concern,temporal,16,4,4.0,1.001,3.929,0.917,ae_4hr (1.00); hcai_cdi (1.00); hcai_mrsa (1.00); rtt_52wk (1.00)
+RJN,,spc_concern,temporal,15,0,,,,,
+RJR,,spc_concern,temporal,16,3,2.991,0.977,2.959,0.389,hcai_ecoli (0.99); hcai_kleb (0.99); hcai_mssa (1.00)
+RJZ,,spc_concern,temporal,16,1,1.0,,,,rtt_52wk (1.00)
+RK5,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,fft_ip (1.00); rtt_52wk (1.00)
+RK9,,spc_concern,temporal,12,2,2.0,0.994,1.991,0.302,cwt_31d (1.00); dm01_6wk (1.00)
+RKB,UHCW,spc_concern,temporal,16,0,,,,,
+RKE,,spc_concern,temporal,16,0,,,,,
+RL4,,spc_concern,temporal,16,1,1.0,,,,dm01_6wk (1.00)
+RLQ,Wye Valley,spc_concern,temporal,14,0,,,,,
+RLT,George Eliot,spc_concern,temporal,16,0,,,,,
+RM1,,spc_concern,temporal,14,0,,,,,
+RM3,,spc_concern,temporal,16,1,1.0,,,,dm01_6wk (1.00)
+RMC,,spc_concern,temporal,16,2,1.99,0.928,1.989,0.13,cwt_62d (0.99); dm01_6wk (0.99)
+RMP,,spc_concern,temporal,16,0,,,,,
+RN3,,spc_concern,temporal,16,4,3.964,0.968,3.929,0.295,ae_12hr_dta (0.99); ae_4hr (0.98); cwt_62d (0.99); hcai_mrsa (1.00)
+RN5,,spc_concern,temporal,16,1,1.0,,,,hcai_paer (1.00)
+RN7,,spc_concern,temporal,16,0,,,,,
+RNA,,spc_concern,temporal,16,0,,,,,
+RNN,,spc_concern,temporal,16,0,,,,,
+RNQ,,spc_concern,temporal,16,4,3.972,0.98,3.929,0.368,ae_12hr_dta (0.99); cwt_fds (1.00); fft_ae (0.99); hcai_mssa (1.00)
+RNS,,spc_concern,temporal,14,1,1.0,,,,cwt_fds (1.00)
+RNZ,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_12hr_dta (1.00); cwt_31d (1.00)
+RP5,,spc_concern,temporal,16,0,,,,,
+RPA,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_4hr (1.00); dm01_6wk (1.00)
+RQ3,,spc_concern,temporal,16,0,,,,,
+RQM,,spc_concern,temporal,16,0,,,,,
+RQW,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_12hr_dta (1.00); cwt_fds (1.00)
+RQX,,spc_concern,temporal,16,1,1.0,,,,hcai_mrsa (1.00)
+RR7,,spc_concern,temporal,16,3,2.426,0.686,2.959,0.009,cwt_31d (0.83); cwt_62d (0.69); cwt_fds (0.82)
+RR8,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,hcai_cdi (1.00); rtt_52wk (1.00)
+RRF,,spc_concern,temporal,16,1,1.0,,,,cwt_31d (1.00)
+RRK,,spc_concern,temporal,16,1,1.0,,,,ae_12hr_dta (1.00)
+RRV,,spc_concern,temporal,16,1,1.0,,,,ae_4hr (1.00)
+RTD,,spc_concern,temporal,16,2,2.0,0.994,1.989,0.335,cwt_31d (1.00); dm01_6wk (1.00)
+RTE,,spc_concern,temporal,16,1,1.0,,,,rtt_52wk (1.00)
+RTF,,spc_concern,temporal,16,1,1.0,,,,cwt_31d (1.00)
+RTG,,spc_concern,temporal,16,3,3.0,1.0,2.959,0.741,ae_4hr (1.00); hcai_mrsa (1.00); rtt_52wk (1.00)
+RTH,,spc_concern,temporal,16,3,3.0,1.0,2.959,0.741,ae_12hr_dta (1.00); cwt_31d (1.00); hcai_kleb (1.00)
+RTK,,spc_concern,temporal,16,4,3.968,0.979,3.929,0.328,ae_12hr_dta (1.00); dm01_6wk (0.98); hcai_mrsa (1.00); rtt_52wk (0.98)
+RTP,,spc_concern,temporal,14,3,2.968,0.958,2.955,0.131,ae_4hr (1.00); dm01_6wk (0.98); rtt_52wk (0.98)
+RTR,,spc_concern,temporal,16,1,1.0,,,,cwt_31d (1.00)
+RTX,,spc_concern,temporal,16,4,3.961,0.961,3.929,0.278,ae_12hr_dta (0.98); ae_4hr (0.99); dm01_6wk (1.00); fft_ip (0.99)
+RVJ,,spc_concern,temporal,11,0,,,,,
+RVR,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_4hr (1.00); cwt_31d (1.00)
+RVV,,spc_concern,temporal,16,4,3.925,0.959,3.929,0.183,ae_4hr (0.96); cwt_fds (1.00); dm01_6wk (1.00); fft_ae (0.96)
+RVW,,spc_concern,temporal,16,7,6.309,0.938,6.713,0.123,ae_12hr_dta (0.99); ae_4hr (0.98); cwt_31d (0.83); cwt_62d (0.69); cwt_fds (0.82); hcai_mssa (1.00); rtt_18wk (0.99)
+RWA,,spc_concern,temporal,15,1,1.0,,,,rtt_52wk (1.00)
+RWD,,spc_concern,temporal,14,1,1.0,,,,dm01_6wk (1.00)
+RWE,,spc_concern,temporal,16,0,,,,,
+RWF,,spc_concern,temporal,16,3,2.979,0.966,2.959,0.24,ae_12hr_dta (0.99); ae_4hr (0.99); dm01_6wk (1.00)
+RWG,,spc_concern,temporal,16,0,,,,,
+RWH,,spc_concern,temporal,16,2,1.996,0.956,1.989,0.194,cwt_fds (1.00); rtt_52wk (1.00)
+RWJ,,spc_concern,temporal,16,0,,,,,
+RWP,Worcestershire Acute,spc_concern,temporal,16,3,3.0,0.998,2.959,0.71,ae_12hr_dta (1.00); cwt_31d (1.00); dm01_6wk (1.00)
+RWW,,spc_concern,temporal,16,0,,,,,
+RWY,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,ae_12hr_dta (1.00); hcai_paer (1.00)
+RX1,,spc_concern,temporal,16,4,3.878,0.932,3.929,0.127,ae_12hr_dta (0.98); dm01_6wk (1.00); fft_ae (0.95); fft_ip (0.95)
+RXC,,spc_concern,temporal,16,4,3.878,0.932,3.929,0.127,ae_12hr_dta (0.98); fft_ae (0.95); fft_ip (0.95); hcai_paer (1.00)
+RXF,,spc_concern,temporal,16,2,1.991,1.067,1.989,0.149,hcai_kleb (1.00); rtt_52wk (1.00)
+RXK,,spc_concern,temporal,16,1,1.0,,,,hcai_mrsa (1.00)
+RXL,,spc_concern,temporal,16,2,2.0,0.993,1.989,0.33,ae_4hr (1.00); hcai_ecoli (1.00)
+RXN,,spc_concern,temporal,16,0,,,,,
+RXP,,spc_concern,temporal,16,6,4.838,0.877,5.784,0.001,ae_12hr_dta (1.00); cwt_31d (0.83); cwt_62d (0.69); cwt_fds (0.82); rtt_18wk (0.65); rtt_52wk (0.65)
+RXQ,,spc_concern,temporal,16,0,,,,,
+RXR,,spc_concern,temporal,16,0,,,,,
+RXW,,spc_concern,temporal,16,2,2.0,1.0,1.989,0.358,dm01_6wk (1.00); hcai_paer (1.00)
+RYJ,,spc_concern,temporal,16,2,1.972,0.881,1.989,0.05,ae_12hr_dta (0.99); fft_ae (0.99)
+RYR,,spc_concern,temporal,16,3,2.988,0.974,2.959,0.345,ae_4hr (1.00); cwt_31d (0.99); rtt_52wk (0.99)
+R0A,,level_adverse,cross_sectional,24,0,,,,,
+R0B,,level_adverse,cross_sectional,24,0,,,,,
+R0D,,level_adverse,cross_sectional,24,0,,,,,
+R1F,,level_adverse,cross_sectional,19,1,1.0,,,,hcai_cdi (1.00)
+R1H,,level_adverse,cross_sectional,24,2,1.96,0.857,1.908,0.37,fft_ae (0.98); hcai_mrsa (0.98)
+R1K,,level_adverse,cross_sectional,24,0,,,,,
+RA2,,level_adverse,cross_sectional,24,0,,,,,
+RA7,,level_adverse,cross_sectional,24,0,,,,,
+RA9,,level_adverse,cross_sectional,23,0,,,,,
+RAE,,level_adverse,cross_sectional,24,0,,,,,
+RAJ,,level_adverse,cross_sectional,24,6,3.561,0.698,4.858,0.016,cwt_62d (0.61); cwt_fds (0.53); nss_bullying_managers (0.49); nss_raising_concerns (0.44); rtt_18wk (0.48); rtt_52wk (0.50)
+RAL,,level_adverse,cross_sectional,24,0,,,,,
+RAS,,level_adverse,cross_sectional,24,0,,,,,
+RAX,,level_adverse,cross_sectional,24,0,,,,,
+RBD,,level_adverse,cross_sectional,24,0,,,,,
+RBK,,level_adverse,cross_sectional,24,0,,,,,
+RBL,,level_adverse,cross_sectional,24,0,,,,,
+RBN,,level_adverse,cross_sectional,24,0,,,,,
+RBS,,level_adverse,cross_sectional,23,1,1.0,,,,qmco_28day (1.00)
+RBT,,level_adverse,cross_sectional,24,0,,,,,
+RC9,,level_adverse,cross_sectional,24,0,,,,,
+RCB,,level_adverse,cross_sectional,24,0,,,,,
+RCD,,level_adverse,cross_sectional,24,0,,,,,
+RCF,,level_adverse,cross_sectional,24,0,,,,,
+RCU,,level_adverse,cross_sectional,23,1,1.0,,,,fft_ip (1.00)
+RCX,,level_adverse,cross_sectional,24,2,1.315,0.278,1.908,0.019,nss_raising_concerns (0.48); nss_recommend_care (0.48)
+RD1,,level_adverse,cross_sectional,24,0,,,,,
+RD8,,level_adverse,cross_sectional,24,0,,,,,
+RDE,,level_adverse,cross_sectional,24,0,,,,,
+RDU,,level_adverse,cross_sectional,24,0,,,,,
+REF,,level_adverse,cross_sectional,24,0,,,,,
+REM,,level_adverse,cross_sectional,24,0,,,,,
+RF4,,level_adverse,cross_sectional,24,0,,,,,
+RFF,,level_adverse,cross_sectional,24,0,,,,,
+RFR,,level_adverse,cross_sectional,24,0,,,,,
+RFS,,level_adverse,cross_sectional,24,0,,,,,
+RGN,,level_adverse,cross_sectional,24,2,2.0,1.0,1.908,0.656,nss_bullying_managers (1.00); qmco_28day (1.00)
+RGP,,level_adverse,cross_sectional,24,1,1.0,,,,rtt_52wk (1.00)
+RGR,,level_adverse,cross_sectional,24,0,,,,,
+RGT,,level_adverse,cross_sectional,24,2,1.222,0.202,1.908,0.006,hcai_kleb (0.36); hcai_paer (0.36)
+RH5,,level_adverse,cross_sectional,24,1,1.0,,,,qmco_28day (1.00)
+RH8,,level_adverse,cross_sectional,24,0,,,,,
+RHM,,level_adverse,cross_sectional,24,0,,,,,
+RHQ,,level_adverse,cross_sectional,22,1,1.0,,,,cwt_62d (1.00)
+RHU,,level_adverse,cross_sectional,24,0,,,,,
+RHW,,level_adverse,cross_sectional,24,0,,,,,
+RJ1,,level_adverse,cross_sectional,24,1,1.0,,,,hcai_kleb (1.00)
+RJ2,,level_adverse,cross_sectional,24,0,,,,,
+RJ6,,level_adverse,cross_sectional,24,1,1.0,,,,ae_12hr_dta (1.00)
+RJ7,,level_adverse,cross_sectional,24,0,,,,,
+RJC,South Warwickshire,level_adverse,cross_sectional,24,0,,,,,
+RJE,,level_adverse,cross_sectional,24,0,,,,,
+RJL,,level_adverse,cross_sectional,24,0,,,,,
+RJN,,level_adverse,cross_sectional,24,2,1.789,0.656,1.908,0.156,ae_12hr_dta (0.88); ae_4hr (0.88)
+RJR,,level_adverse,cross_sectional,24,4,2.703,0.68,3.512,0.047,hcai_cdi (0.93); hcai_ecoli (0.56); hcai_kleb (0.48); hcai_mssa (0.66)
+RJZ,,level_adverse,cross_sectional,24,2,1.222,0.202,1.908,0.006,hcai_kleb (0.36); hcai_paer (0.36)
+RK5,,level_adverse,cross_sectional,24,0,,,,,
+RK9,,level_adverse,cross_sectional,24,0,,,,,
+RKB,UHCW,level_adverse,cross_sectional,24,0,,,,,
+RKE,,level_adverse,cross_sectional,24,0,,,,,
+RL4,,level_adverse,cross_sectional,24,1,1.0,,,,fft_ip (1.00)
+RLQ,Wye Valley,level_adverse,cross_sectional,24,0,,,,,
+RLT,George Eliot,level_adverse,cross_sectional,24,1,1.0,,,,qmco_28day (1.00)
+RM1,,level_adverse,cross_sectional,24,0,,,,,
+RM3,,level_adverse,cross_sectional,24,0,,,,,
+RMC,,level_adverse,cross_sectional,24,0,,,,,
+RMP,,level_adverse,cross_sectional,24,0,,,,,
+RN3,,level_adverse,cross_sectional,24,0,,,,,
+RN5,,level_adverse,cross_sectional,24,0,,,,,
+RN7,,level_adverse,cross_sectional,24,0,,,,,
+RNA,,level_adverse,cross_sectional,24,1,1.0,,,,fft_ip (1.00)
+RNN,,level_adverse,cross_sectional,24,0,,,,,
+RNQ,,level_adverse,cross_sectional,24,0,,,,,
+RNS,,level_adverse,cross_sectional,24,0,,,,,
+RNZ,,level_adverse,cross_sectional,24,0,,,,,
+RP5,,level_adverse,cross_sectional,24,0,,,,,
+RPA,,level_adverse,cross_sectional,24,3,2.029,0.759,2.757,0.015,nss_bullying_colleagues (0.29); nss_bullying_managers (0.28); shmi (0.95)
+RQ3,,level_adverse,cross_sectional,23,0,,,,,
+RQM,,level_adverse,cross_sectional,24,0,,,,,
+RQW,,level_adverse,cross_sectional,24,1,1.0,,,,fft_ip (1.00)
+RQX,,level_adverse,cross_sectional,24,1,1.0,,,,fft_ip (1.00)
+RR7,,level_adverse,cross_sectional,24,1,1.0,,,,cwt_fds (1.00)
+RR8,,level_adverse,cross_sectional,24,0,,,,,
+RRF,,level_adverse,cross_sectional,24,0,,,,,
+RRK,,level_adverse,cross_sectional,24,0,,,,,
+RRV,,level_adverse,cross_sectional,24,3,1.508,0.3,2.757,0.001,hcai_ecoli (0.53); hcai_kleb (0.33); hcai_paer (0.34)
+RTD,,level_adverse,cross_sectional,24,3,1.867,0.457,2.757,0.008,hcai_ecoli (0.56); hcai_kleb (0.49); hcai_mssa (0.70)
+RTE,,level_adverse,cross_sectional,24,0,,,,,
+RTF,,level_adverse,cross_sectional,24,0,,,,,
+RTG,,level_adverse,cross_sectional,24,0,,,,,
+RTH,,level_adverse,cross_sectional,24,1,1.0,,,,cwt_31d (1.00)
+RTK,,level_adverse,cross_sectional,24,1,1.0,,,,fft_ip (1.00)
+RTP,,level_adverse,cross_sectional,24,1,1.0,,,,ae_4hr (1.00)
+RTR,,level_adverse,cross_sectional,24,0,,,,,
+RTX,,level_adverse,cross_sectional,24,0,,,,,
+RVJ,,level_adverse,cross_sectional,23,0,,,,,
+RVR,,level_adverse,cross_sectional,24,0,,,,,
+RVV,,level_adverse,cross_sectional,24,1,1.0,,,,nss_bullying_managers (1.00)
+RVW,,level_adverse,cross_sectional,24,1,1.0,,,,hcai_mssa (1.00)
+RWA,,level_adverse,cross_sectional,24,1,1.0,,,,cwt_31d (1.00)
+RWD,,level_adverse,cross_sectional,24,0,,,,,
+RWE,,level_adverse,cross_sectional,24,0,,,,,
+RWF,,level_adverse,cross_sectional,24,0,,,,,
+RWG,,level_adverse,cross_sectional,24,0,,,,,
+RWH,,level_adverse,cross_sectional,24,0,,,,,
+RWJ,,level_adverse,cross_sectional,24,0,,,,,
+RWP,Worcestershire Acute,level_adverse,cross_sectional,24,0,,,,,
+RWW,,level_adverse,cross_sectional,24,1,1.0,,,,ae_12hr_dta (1.00)
+RWY,,level_adverse,cross_sectional,24,0,,,,,
+RX1,,level_adverse,cross_sectional,24,0,,,,,
+RXC,,level_adverse,cross_sectional,24,0,,,,,
+RXF,,level_adverse,cross_sectional,24,0,,,,,
+RXK,,level_adverse,cross_sectional,24,0,,,,,
+RXL,,level_adverse,cross_sectional,24,1,1.0,,,,shmi (1.00)
+RXN,,level_adverse,cross_sectional,24,0,,,,,
+RXP,,level_adverse,cross_sectional,24,0,,,,,
+RXQ,,level_adverse,cross_sectional,24,0,,,,,
+RXR,,level_adverse,cross_sectional,24,0,,,,,
+RXW,,level_adverse,cross_sectional,24,2,1.789,0.657,1.908,0.166,ae_4hr (0.88); hcai_cdi (0.88)
+RYJ,,level_adverse,cross_sectional,24,0,,,,,
+RYR,,level_adverse,cross_sectional,24,2,1.913,0.787,1.908,0.28,cwt_31d (0.95); rtt_52wk (0.95)
+R0A,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_mrsa (1.00)
+R0B,,level_watch_plus,cross_sectional,24,2,1.398,0.344,1.908,0.031,hcai_ecoli (0.57); hcai_kleb (0.57)
+R0D,,level_watch_plus,cross_sectional,24,1,1.0,,,,fft_ae (1.00)
+R1F,,level_watch_plus,cross_sectional,19,1,1.0,,,,hcai_cdi (1.00)
+R1H,,level_watch_plus,cross_sectional,24,6,3.624,0.738,4.858,0.019,fft_ae (0.85); hcai_kleb (0.32); hcai_mrsa (0.80); hcai_paer (0.27); nss_bullying_colleagues (0.26); nss_bullying_managers (0.26)
+R1K,,level_watch_plus,cross_sectional,24,0,,,,,
+RA2,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_paer (1.00)
+RA7,,level_watch_plus,cross_sectional,24,5,3.112,0.699,4.217,0.021,hcai_cdi (0.94); hcai_kleb (0.29); hcai_mrsa (0.75); hcai_mssa (0.61); hcai_paer (0.32)
+RA9,,level_watch_plus,cross_sectional,23,2,1.997,0.961,1.898,0.586,cwt_fds (1.00); hcai_mssa (1.00)
+RAE,,level_watch_plus,cross_sectional,24,1,1.0,,,,fft_ae (1.00)
+RAJ,,level_watch_plus,cross_sectional,24,11,4.77,0.727,7.369,0.0,cwt_31d (0.52); cwt_62d (0.28); cwt_fds (0.49); fft_ip (0.90); nss_bullying_colleagues (0.18); nss_bullying_managers (0.16); nss_engagement (0.20); nss_raising_concerns (0.21); nss_recommend_care (0.28); rtt_18wk (0.46); rtt_52wk (0.50)
+RAL,,level_watch_plus,cross_sectional,24,2,1.222,0.202,1.908,0.006,hcai_kleb (0.36); hcai_paer (0.36)
+RAS,,level_watch_plus,cross_sectional,24,0,,,,,
+RAX,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_mrsa (1.00)
+RBD,,level_watch_plus,cross_sectional,24,0,,,,,
+RBK,,level_watch_plus,cross_sectional,24,0,,,,,
+RBL,,level_watch_plus,cross_sectional,24,3,2.546,0.712,2.757,0.171,ae_12hr_dta (0.88); ae_4hr (0.80); hcai_cdi (0.88)
+RBN,,level_watch_plus,cross_sectional,24,0,,,,,
+RBS,,level_watch_plus,cross_sectional,23,2,2.0,1.0,1.909,0.687,hcai_mssa (1.00); qmco_28day (1.00)
+RBT,,level_watch_plus,cross_sectional,24,0,,,,,
+RC9,,level_watch_plus,cross_sectional,24,0,,,,,
+RCB,,level_watch_plus,cross_sectional,24,0,,,,,
+RCD,,level_watch_plus,cross_sectional,24,1,1.0,,,,fft_ae (1.00)
+RCF,,level_watch_plus,cross_sectional,24,2,1.789,0.657,1.908,0.166,ae_4hr (0.88); hcai_cdi (0.88)
+RCU,,level_watch_plus,cross_sectional,23,1,1.0,,,,fft_ip (1.00)
+RCX,,level_watch_plus,cross_sectional,24,6,3.078,0.678,4.858,0.003,cwt_62d (0.91); fft_ip (0.93); nss_bullying_managers (0.47); nss_engagement (0.21); nss_raising_concerns (0.21); nss_recommend_care (0.30)
+RD1,,level_watch_plus,cross_sectional,24,2,1.789,0.657,1.908,0.166,ae_4hr (0.88); hcai_cdi (0.88)
+RD8,,level_watch_plus,cross_sectional,24,1,1.0,,,,rtt_52wk (1.00)
+RDE,,level_watch_plus,cross_sectional,24,0,,,,,
+RDU,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_ecoli (1.00)
+REF,,level_watch_plus,cross_sectional,24,1,1.0,,,,nss_bullying_colleagues (1.00)
+REM,,level_watch_plus,cross_sectional,24,0,,,,,
+RF4,,level_watch_plus,cross_sectional,24,4,2.829,0.766,3.512,0.064,fft_ae (0.89); hcai_kleb (0.95); nss_bullying_colleagues (0.27); nss_bullying_managers (0.26)
+RFF,,level_watch_plus,cross_sectional,24,0,,,,,
+RFR,,level_watch_plus,cross_sectional,24,0,,,,,
+RFS,,level_watch_plus,cross_sectional,24,2,2.0,1.0,1.908,0.656,fft_ae (1.00); qmco_28day (1.00)
+RGN,,level_watch_plus,cross_sectional,24,4,2.241,0.614,3.512,0.006,nss_bullying_colleagues (0.29); nss_bullying_managers (0.24); nss_raising_concerns (0.51); qmco_28day (0.96)
+RGP,,level_watch_plus,cross_sectional,24,4,3.832,0.92,3.512,0.791,hcai_ecoli (0.97); nss_bullying_colleagues (0.99); rtt_52wk (0.91); shmi (0.95)
+RGR,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_cdi (1.00)
+RGT,,level_watch_plus,cross_sectional,24,3,2.105,0.729,2.757,0.044,cwt_31d (1.00); hcai_kleb (0.36); hcai_paer (0.36)
+RH5,,level_watch_plus,cross_sectional,24,1,1.0,,,,qmco_28day (1.00)
+RH8,,level_watch_plus,cross_sectional,24,0,,,,,
+RHM,,level_watch_plus,cross_sectional,24,0,,,,,
+RHQ,,level_watch_plus,cross_sectional,22,2,1.83,0.695,1.911,0.151,cwt_62d (0.91); dm01_6wk (0.91)
+RHU,,level_watch_plus,cross_sectional,24,3,2.896,0.887,2.757,0.569,ae_12hr_dta (0.99); dm01_6wk (0.96); rtt_52wk (0.95)
+RHW,,level_watch_plus,cross_sectional,24,0,,,,,
+RJ1,,level_watch_plus,cross_sectional,24,2,1.222,0.202,1.908,0.006,hcai_kleb (0.36); hcai_paer (0.36)
+RJ2,,level_watch_plus,cross_sectional,24,0,,,,,
+RJ6,,level_watch_plus,cross_sectional,24,2,1.914,0.788,1.908,0.289,ae_12hr_dta (0.95); fft_ae (0.95)
+RJ7,,level_watch_plus,cross_sectional,24,1,1.0,,,,nss_bullying_managers (1.00)
+RJC,South Warwickshire,level_watch_plus,cross_sectional,24,0,,,,,
+RJE,,level_watch_plus,cross_sectional,24,1,1.0,,,,nss_bullying_colleagues (1.00)
+RJL,,level_watch_plus,cross_sectional,24,1,1.0,,,,cwt_fds (1.00)
+RJN,,level_watch_plus,cross_sectional,24,3,2.764,0.843,2.757,0.367,ae_12hr_dta (0.88); ae_4hr (0.88); shmi (0.99)
+RJR,,level_watch_plus,cross_sectional,24,6,4.242,0.826,4.858,0.147,ae_12hr_dta (0.88); ae_4hr (0.79); hcai_cdi (0.83); hcai_ecoli (0.55); hcai_kleb (0.47); hcai_mssa (0.66)
+RJZ,,level_watch_plus,cross_sectional,24,2,1.222,0.202,1.908,0.006,hcai_kleb (0.36); hcai_paer (0.36)
+RK5,,level_watch_plus,cross_sectional,24,0,,,,,
+RK9,,level_watch_plus,cross_sectional,24,0,,,,,
+RKB,UHCW,level_watch_plus,cross_sectional,24,0,,,,,
+RKE,,level_watch_plus,cross_sectional,24,0,,,,,
+RL4,,level_watch_plus,cross_sectional,24,2,2.0,1.0,1.908,0.656,fft_ip (1.00); nss_bullying_colleagues (1.00)
+RLQ,Wye Valley,level_watch_plus,cross_sectional,24,0,,,,,
+RLT,George Eliot,level_watch_plus,cross_sectional,24,1,1.0,,,,qmco_28day (1.00)
+RM1,,level_watch_plus,cross_sectional,24,2,1.912,0.785,1.908,0.27,nss_engagement (0.95); rtt_52wk (0.95)
+RM3,,level_watch_plus,cross_sectional,24,0,,,,,
+RMC,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_cdi (1.00)
+RMP,,level_watch_plus,cross_sectional,24,2,2.0,1.0,1.908,0.656,ae_12hr_dta (1.00); hcai_mrsa (1.00)
+RN3,,level_watch_plus,cross_sectional,24,2,2.0,1.0,1.908,0.656,fft_ip (1.00); hcai_mrsa (1.00)
+RN5,,level_watch_plus,cross_sectional,24,0,,,,,
+RN7,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_mrsa (1.00)
+RNA,,level_watch_plus,cross_sectional,24,2,1.907,0.78,1.908,0.262,fft_ae (0.95); fft_ip (0.95)
+RNN,,level_watch_plus,cross_sectional,24,3,2.927,0.924,2.757,0.657,ae_4hr (0.96); cwt_fds (0.96); hcai_mssa (1.00)
+RNQ,,level_watch_plus,cross_sectional,24,2,1.664,0.551,1.908,0.067,ae_12hr_dta (0.80); nss_raising_concerns (0.80)
+RNS,,level_watch_plus,cross_sectional,24,3,2.996,0.98,2.757,0.905,ae_12hr_dta (1.00); dm01_6wk (1.00); shmi (1.00)
+RNZ,,level_watch_plus,cross_sectional,24,0,,,,,
+RP5,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_mssa (1.00)
+RPA,,level_watch_plus,cross_sectional,24,5,2.712,0.668,4.217,0.002,ae_12hr_dta (0.74); nss_bullying_colleagues (0.28); nss_bullying_managers (0.22); nss_raising_concerns (0.49); shmi (0.94)
+RQ3,,level_watch_plus,cross_sectional,23,0,,,,,
+RQM,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_paer (1.00)
+RQW,,level_watch_plus,cross_sectional,24,2,1.969,0.875,1.908,0.401,fft_ip (0.98); nss_recommend_care (0.98)
+RQX,,level_watch_plus,cross_sectional,24,2,1.993,0.94,1.908,0.534,fft_ip (1.00); nss_bullying_managers (1.00)
+RR7,,level_watch_plus,cross_sectional,24,1,1.0,,,,cwt_fds (1.00)
+RR8,,level_watch_plus,cross_sectional,24,0,,,,,
+RRF,,level_watch_plus,cross_sectional,24,0,,,,,
+RRK,,level_watch_plus,cross_sectional,24,3,2.988,0.974,2.757,0.883,fft_ip (1.00); nss_bullying_colleagues (0.99); qmco_28day (0.99)
+RRV,,level_watch_plus,cross_sectional,24,4,2.296,0.65,3.512,0.009,hcai_ecoli (0.53); hcai_kleb (0.33); hcai_paer (0.34); qmco_28day (1.00)
+RTD,,level_watch_plus,cross_sectional,24,4,2.738,0.708,3.512,0.05,cwt_31d (0.99); hcai_ecoli (0.56); hcai_kleb (0.49); hcai_mssa (0.69)
+RTE,,level_watch_plus,cross_sectional,24,0,,,,,
+RTF,,level_watch_plus,cross_sectional,24,0,,,,,
+RTG,,level_watch_plus,cross_sectional,24,0,,,,,
+RTH,,level_watch_plus,cross_sectional,24,1,1.0,,,,cwt_31d (1.00)
+RTK,,level_watch_plus,cross_sectional,24,2,2.0,1.0,1.908,0.656,fft_ip (1.00); hcai_mrsa (1.00)
+RTP,,level_watch_plus,cross_sectional,24,2,2.0,1.0,1.908,0.656,ae_4hr (1.00); hcai_ecoli (1.00)
+RTR,,level_watch_plus,cross_sectional,24,2,1.978,0.896,1.908,0.461,cwt_31d (0.99); hcai_mssa (0.99)
+RTX,,level_watch_plus,cross_sectional,24,0,,,,,
+RVJ,,level_watch_plus,cross_sectional,23,0,,,,,
+RVR,,level_watch_plus,cross_sectional,24,2,1.998,0.965,1.908,0.576,ae_12hr_dta (1.00); shmi (1.00)
+RVV,,level_watch_plus,cross_sectional,24,8,4.303,0.767,5.979,0.01,cwt_fds (0.74); fft_ip (0.94); hcai_paer (0.68); nss_bullying_colleagues (0.25); nss_bullying_managers (0.23); nss_raising_concerns (0.29); nss_recommend_care (0.38); rtt_18wk (0.80)
+RVW,,level_watch_plus,cross_sectional,24,2,1.682,0.565,1.908,0.075,hcai_ecoli (0.81); hcai_mssa (0.81)
+RWA,,level_watch_plus,cross_sectional,24,5,3.339,0.682,4.217,0.044,ae_4hr (0.91); cwt_31d (0.62); cwt_62d (0.44); cwt_fds (0.58); rtt_52wk (0.82)
+RWD,,level_watch_plus,cross_sectional,24,3,2.889,0.89,2.757,0.559,dm01_6wk (0.96); fft_ip (0.98); nss_recommend_care (0.94)
+RWE,,level_watch_plus,cross_sectional,24,2,1.993,0.939,1.908,0.529,cwt_62d (1.00); qmco_28day (1.00)
+RWF,,level_watch_plus,cross_sectional,24,0,,,,,
+RWG,,level_watch_plus,cross_sectional,24,0,,,,,
+RWH,,level_watch_plus,cross_sectional,24,1,1.0,,,,dm01_6wk (1.00)
+RWJ,,level_watch_plus,cross_sectional,24,0,,,,,
+RWP,Worcestershire Acute,level_watch_plus,cross_sectional,24,3,2.426,0.801,2.757,0.131,ae_12hr_dta (1.00); cwt_31d (0.65); cwt_62d (0.65)
+RWW,,level_watch_plus,cross_sectional,24,1,1.0,,,,ae_12hr_dta (1.00)
+RWY,,level_watch_plus,cross_sectional,24,0,,,,,
+RX1,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_kleb (1.00)
+RXC,,level_watch_plus,cross_sectional,24,0,,,,,
+RXF,,level_watch_plus,cross_sectional,24,0,,,,,
+RXK,,level_watch_plus,cross_sectional,24,2,1.907,0.78,1.908,0.262,fft_ae (0.95); fft_ip (0.95)
+RXL,,level_watch_plus,cross_sectional,24,1,1.0,,,,shmi (1.00)
+RXN,,level_watch_plus,cross_sectional,24,0,,,,,
+RXP,,level_watch_plus,cross_sectional,24,2,1.976,0.89,1.908,0.446,cwt_fds (0.99); shmi (0.99)
+RXQ,,level_watch_plus,cross_sectional,24,2,1.907,0.78,1.908,0.262,fft_ae (0.95); fft_ip (0.95)
+RXR,,level_watch_plus,cross_sectional,24,1,1.0,,,,shmi (1.00)
+RXW,,level_watch_plus,cross_sectional,24,3,2.546,0.712,2.757,0.171,ae_12hr_dta (0.88); ae_4hr (0.80); hcai_cdi (0.88)
+RYJ,,level_watch_plus,cross_sectional,24,1,1.0,,,,hcai_paer (1.00)
+RYR,,level_watch_plus,cross_sectional,24,3,2.159,0.608,2.757,0.058,cwt_31d (0.92); rtt_18wk (0.52); rtt_52wk (0.54)

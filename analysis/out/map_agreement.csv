@@ -1,0 +1,5 @@
+,temporal,cross_sectional,cooc_spc,cooc_level
+temporal,1.0,0.532,0.743,0.456
+cross_sectional,0.532,1.0,0.418,0.629
+cooc_spc,0.743,0.418,1.0,0.36
+cooc_level,0.456,0.629,0.36,1.0

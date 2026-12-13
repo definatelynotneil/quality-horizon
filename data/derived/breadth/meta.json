@@ -1,0 +1,81 @@
+{
+  "built": "2026-12-13",
+  "peer_trusts": 121,
+  "data_to": {
+    "ae_12hr_dta": "2026-10",
+    "ae_4hr": "2026-10",
+    "cwt_31d": "2026-09",
+    "cwt_62d": "2026-09",
+    "cwt_fds": "2026-09",
+    "dm01_6wk": "2026-09",
+    "fft_ae": "2026-09",
+    "fft_ip": "2026-09",
+    "hcai_cdi": "2026-10",
+    "hcai_ecoli": "2026-10",
+    "hcai_kleb": "2026-10",
+    "hcai_mrsa": "2026-10",
+    "hcai_mssa": "2026-10",
+    "hcai_paer": "2026-10",
+    "kh03_ga_occupancy": "2026-09",
+    "nss_bullying_colleagues": "2025-12",
+    "nss_bullying_managers": "2025-12",
+    "nss_engagement": "2025-12",
+    "nss_raising_concerns": "2025-12",
+    "nss_recommend_care": "2025-12",
+    "qmco_28day": "2026-09",
+    "rtt_18wk": "2026-09",
+    "rtt_52wk": "2026-09",
+    "shmi": "2026-06"
+  },
+  "noisy": {
+    "temporal": [
+      "hcai_cdi",
+      "hcai_ecoli",
+      "hcai_kleb",
+      "hcai_mrsa",
+      "hcai_mssa",
+      "hcai_paer"
+    ],
+    "cross_sectional": [
+      "hcai_mrsa"
+    ]
+  },
+  "effective_number": {
+    "temporal": 14.365401681879506,
+    "cross_sectional": 10.93947349899521
+  },
+  "cqc_check": {
+    "change:cqc_well_led": {
+      "domain": "cqc_well_led",
+      "trusts": 98,
+      "median_rating_year": 2020,
+      "k": -0.019180430070998983,
+      "effective_n": -0.03533618330430988,
+      "stories": -0.029323915649628274
+    },
+    "change:cqc_safe": {
+      "domain": "cqc_safe",
+      "trusts": 98,
+      "median_rating_year": 2020,
+      "k": -0.007491687979872664,
+      "effective_n": -0.029452305809261843,
+      "stories": -0.04721671289349004
+    },
+    "level:cqc_well_led": {
+      "domain": "cqc_well_led",
+      "trusts": 98,
+      "median_rating_year": 2020,
+      "k": -0.15829702697009151,
+      "effective_n": -0.141678264469391,
+      "stories": -0.12367388823580308
+    },
+    "level:cqc_safe": {
+      "domain": "cqc_safe",
+      "trusts": 98,
+      "median_rating_year": 2020,
+      "k": -0.21194017324365552,
+      "effective_n": -0.20016633155575664,
+      "stories": -0.17683886182173422
+    }
+  }
+}

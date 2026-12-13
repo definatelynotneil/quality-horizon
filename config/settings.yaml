@@ -61,3 +61,20 @@ missing_phases: ["Prototype (public)"]
 
 # Families (catalogue clusters) left out of the "flagging vs unknown" headline.
 headline_exclude_families: [J, Q]   # J regulatory and governance, Q population and case mix
+
+# Signal breadth tab: data-derived maps of how indicators relate (see analysis/README.md).
+# Maps are learnt from national data by: python scripts/build_breadth_maps.py
+breadth:
+  maps_dir: data/derived/breadth
+  # monthly indicators: both maps
+  temporal_indicators: [ae_4hr, ae_12hr_dta, cwt_fds, cwt_31d, cwt_62d, dm01_6wk, rtt_18wk, rtt_52wk,
+                        hcai_cdi, hcai_ecoli, hcai_kleb, hcai_mrsa, hcai_mssa, hcai_paer, fft_ae, fft_ip]
+  # quarterly, annual or rolling-12-month indicators: across-trust map only
+  cross_sectional_extra: [shmi, qmco_28day, kh03_ga_occupancy, nss_raising_concerns, nss_engagement,
+                          nss_recommend_care, nss_bullying_managers, nss_bullying_colleagues]
+  latest_only: [shmi]               # already a rolling 12 months
+  unit_overrides: {shmi: rate, kh03_ga_occupancy: score, nss_engagement: score}
+  min_reliability: 0.3              # below this an indicator is mostly sampling noise
+  level_states: [adverse, watch]    # national states that count as a level signal
+  story_cut: 0.75                   # signals closer than this (1 - r) on the tree are one story
+  null_draws: 1000
