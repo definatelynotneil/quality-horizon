@@ -6,3 +6,4 @@ __pycache__/
 
 # Foundry samples: never commit patient-level or restricted data
 data/foundry/
+foundry-bundle.zip

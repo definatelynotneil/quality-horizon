@@ -42,6 +42,20 @@ streamlit_app.py       the dashboard
 Every result ends up with one status: **adverse**, **watch**, **OK**, **unassessed**
 or **missing**, plus an **out of date** flag. See `docs/method.md` for the rules.
 
+## Foundry test deployment
+
+A slim variant runs inside a Palantir Foundry Code Workspace:
+
+- `foundry_app.py` is the Streamlit entry file to publish. It layers
+  `config/settings.foundry.yaml` over `config/settings.yaml` (via `QH_SETTINGS`), so only
+  the `foundry` adapter runs and the Signal breadth tab is off.
+- `qhorizon/adapters/foundry.py` takes the `pyarrow.Table` Foundry returns and renames its
+  columns using `config/foundry.yaml`. In a notebook, `foundry.check(query)` shows what maps.
+- `requirements-foundry.txt` lists the conda packages it needs (no scipy or openpyxl).
+- `python scripts/make_foundry_bundle.py` writes `foundry-bundle.zip` with just these files,
+  for uploading through JupyterLab.
+- Never commit Foundry data: `data/foundry/` is git-ignored.
+
 ## Adding a dataset
 
 1. Add a module in `qhorizon/adapters/` with a loader decorated `@register("name")`
