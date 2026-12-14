@@ -1,6 +1,7 @@
 """Load and validate everything under config/."""
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -90,6 +91,11 @@ def load_indicators(path: Path) -> pd.DataFrame:
 def load(root: Path | None = None, as_of: str | None = None) -> Context:
     root = Path(root or ROOT)
     settings = yaml.safe_load((root / "config" / "settings.yaml").read_text())
+    # QH_SETTINGS names a second file whose top-level keys replace those in settings.yaml
+    # (e.g. settings.foundry.yaml for the Foundry deployment).
+    overlay = os.environ.get("QH_SETTINGS", "").strip()
+    if overlay and overlay != "settings.yaml":
+        settings.update(yaml.safe_load((root / "config" / overlay).read_text()) or {})
     orgs = pd.read_csv(root / "config" / "organisations.csv", dtype=str).fillna("")
     indicators = load_indicators(root / "config" / "indicators.yaml")
     catalogue = pd.read_csv(root / "config" / "catalogue.csv", dtype=str).fillna("")

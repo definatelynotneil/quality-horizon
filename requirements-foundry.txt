@@ -1,0 +1,9 @@
+# Packages for the Foundry test deployment (install with conda: Foundry's Streamlit
+# publishing needs conda packages, not pip ones). All are on conda-forge / defaults.
+# Not needed here: scipy (Signal breadth tab only) and openpyxl (ECDS Excel files only).
+streamlit
+pandas
+numpy
+plotly
+pyyaml
+pyarrow

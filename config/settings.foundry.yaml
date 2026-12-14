@@ -1,0 +1,11 @@
+# Overrides for the Foundry test deployment. Every key here replaces the same
+# top-level key in settings.yaml; everything else comes from settings.yaml.
+# foundry_app.py selects this file by setting QH_SETTINGS=settings.foundry.yaml.
+
+title: Quality horizon (Foundry test)
+
+adapters:
+  - foundry              # see config/foundry.yaml for the column mapping
+
+# The Signal breadth tab needs scipy and maps built from national data; off for this test.
+breadth: null

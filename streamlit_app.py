@@ -9,7 +9,7 @@ import html
 import pandas as pd
 import streamlit as st
 
-from qhorizon import breadth, breadth_view, charts, config, pipeline, small_multiples, summary
+from qhorizon import charts, config, pipeline, small_multiples, summary
 from qhorizon.signals.engine import COMBINE_NOTE
 
 st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide")
@@ -76,8 +76,22 @@ st.caption(S["area_name"])
 for w in warnings:
     st.warning(w)
 
-tab_overview, tab_overview2, tab_families, tab_breadth, tab_detail, tab_coverage, tab_method = st.tabs(
-    ["Overview", "Overview v2", "Families", "Signal breadth", "Indicator detail", "Coverage", "Method"])
+# The Signal breadth tab needs scipy and prebuilt maps; it is left out when settings have
+# no "breadth" section (e.g. the slim Foundry deployment) or scipy is not installed.
+try:
+    if not S.get("breadth"):
+        raise ImportError
+    from qhorizon import breadth, breadth_view
+    HAS_BREADTH = True
+except ImportError:
+    HAS_BREADTH = False
+
+TAB_NAMES = ["Overview", "Overview v2", "Families", "Signal breadth", "Indicator detail", "Coverage", "Method"]
+if not HAS_BREADTH:
+    TAB_NAMES.remove("Signal breadth")
+_tabs = dict(zip(TAB_NAMES, st.tabs(TAB_NAMES)))
+tab_overview, tab_overview2, tab_families, tab_detail, tab_coverage, tab_method = (
+    _tabs[n] for n in ["Overview", "Overview v2", "Families", "Indicator detail", "Coverage", "Method"])
 
 
 def fmt_value(v, unit):
@@ -197,95 +211,98 @@ with tab_families:
 
 
 # --------------------------------------------------------------------------- signal breadth
-@st.cache_data(show_spinner=False)
-def load_breadth(folder: str):
-    return breadth.load(ctx.root / folder)
+if HAS_BREADTH:
+    tab_breadth = _tabs["Signal breadth"]
+
+    @st.cache_data(show_spinner=False)
+    def load_breadth(folder: str):
+        return breadth.load(ctx.root / folder)
 
 
-@st.cache_data(show_spinner="Comparing signals with random sets…")
-def breadth_results(mode: str, cut: float):
-    return breadth_view.run(signals, built, ctx.catalogue, ctx.indicators, mode, BC, cut,
-                            S.get("headline_exclude_families", []))
+    @st.cache_data(show_spinner="Comparing signals with random sets…")
+    def breadth_results(mode: str, cut: float):
+        return breadth_view.run(signals, built, ctx.catalogue, ctx.indicators, mode, BC, cut,
+                                S.get("headline_exclude_families", []))
 
 
-with tab_breadth:
-    BC = S["breadth"]
-    built = load_breadth(BC["maps_dir"])
-    st.subheader("Is this one problem or several?")
-    st.caption("Signals that usually move together tell one story; signals that don't are separate pieces of "
-               "information. This view uses relationships learnt from national data for acute trusts, so it "
-               "complements the hand-built families rather than replacing them.")
-    if built is None:
-        st.info("The breadth maps have not been built yet. Run `python scripts/build_breadth_maps.py`.")
-    else:
-        top = st.columns([2, 2])
-        mode = top[0].radio("Signals", list(breadth.MODES), horizontal=True,
-                            format_func=lambda m: breadth.MODES[m]["label"],
-                            help="Change: SPC special cause, concern, at the latest point; read against how indicators "
-                                 "move together month to month within a trust. Level: national position "
-                                 f"{' or '.join(BC['level_states'])}; read against which indicators tend to be poor "
-                                 "in the same trusts.")
-        cut = top[1].slider("Story grouping (1 − r cut on the tree)", 0.3, 1.0, float(BC["story_cut"]), 0.05,
-                            help="Signals joined on the tree below this height count as one story. Lower = stricter.")
-        res_all, groups = breadth_results(mode, cut)
-        res_all = {o: r for o, r in res_all.items() if o in orgs}
-        st.markdown("**Across the selected organisations**")
-        st.dataframe(breadth_view.summary_table(res_all), hide_index=True, width="stretch")
-        st.caption("Independent signals: the effective number of separate pieces of information among the signals on "
-                   "the map (1 = all tell the same story; equal to the count = all unrelated). Expected by chance: "
-                   "the average for random sets of the same size drawn from the indicators this organisation has. "
-                   "Signals not on the map (e.g. CQC survey questions, NJR) are grouped by catalogue cluster and "
-                   "left out of the effective number.")
-
-        with_signals = [o for o, r in res_all.items() if r["k"]]
-        if with_signals:
-            org = st.selectbox("Organisation", with_signals)
-            r = res_all[org]
-            m = st.columns(4)
-            m[0].metric("Signals", r["k"], help=f"{r['placed']} on the map, {r['unplaced']} not")
-            m[1].metric("Independent signals", "–" if pd.isna(r["effective_n"]) else f"{r['effective_n']:.1f}",
-                        help="Among the signals on the map.")
-            m[2].metric("Expected by chance", "–" if pd.isna(r.get("null_effective_n")) else
-                        f"{r['null_effective_n']:.1f}")
-            m[3].metric("Stories", len(r["stories"]), help=breadth_view.verdict(r))
-            left, right = st.columns([1, 1])
-            with left:
-                st.markdown("**Stories**")
-                st.markdown(breadth_view.stories_html(r, C), unsafe_allow_html=True)
-                st.caption("% unique: the share of this signal not already explained by the organisation's other "
-                           "signals on the map (1 − R²). Low values mean the others already tell that story.")
-            with right:
-                mp = built["maps"][breadth.MODES[mode]["map"]]
-                names = ctx.indicators.set_index("id")["name"].to_dict()
-                st.plotly_chart(breadth_view.tree_figure(
-                    mp, names, r["signal_ids"], r["available"], cut, C,
-                    "Map: " + ("moving together over time" if mode == "change" else "poor in the same trusts")),
-                    width="stretch")
-                st.caption("Orange: signalling here. Dark: assessed, no signal. Grey: not available for this "
-                           "organisation. Dotted line: story grouping cut.")
+    with tab_breadth:
+        BC = S["breadth"]
+        built = load_breadth(BC["maps_dir"])
+        st.subheader("Is this one problem or several?")
+        st.caption("Signals that usually move together tell one story; signals that don't are separate pieces of "
+                   "information. This view uses relationships learnt from national data for acute trusts, so it "
+                   "complements the hand-built families rather than replacing them.")
+        if built is None:
+            st.info("The breadth maps have not been built yet. Run `python scripts/build_breadth_maps.py`.")
         else:
-            st.info("No signals of this kind for the selected organisations.")
+            top = st.columns([2, 2])
+            mode = top[0].radio("Signals", list(breadth.MODES), horizontal=True,
+                                format_func=lambda m: breadth.MODES[m]["label"],
+                                help="Change: SPC special cause, concern, at the latest point; read against how indicators "
+                                     "move together month to month within a trust. Level: national position "
+                                     f"{' or '.join(BC['level_states'])}; read against which indicators tend to be poor "
+                                     "in the same trusts.")
+            cut = top[1].slider("Story grouping (1 − r cut on the tree)", 0.3, 1.0, float(BC["story_cut"]), 0.05,
+                                help="Signals joined on the tree below this height count as one story. Lower = stricter.")
+            res_all, groups = breadth_results(mode, cut)
+            res_all = {o: r for o, r in res_all.items() if o in orgs}
+            st.markdown("**Across the selected organisations**")
+            st.dataframe(breadth_view.summary_table(res_all), hide_index=True, width="stretch")
+            st.caption("Independent signals: the effective number of separate pieces of information among the signals on "
+                       "the map (1 = all tell the same story; equal to the count = all unrelated). Expected by chance: "
+                       "the average for random sets of the same size drawn from the indicators this organisation has. "
+                       "Signals not on the map (e.g. CQC survey questions, NJR) are grouped by catalogue cluster and "
+                       "left out of the effective number.")
 
-        with st.expander("How this works, and how far to trust it"):
-            meta = built["meta"]
-            st.markdown(open(ctx.root / "docs" / "breadth.md").read())
-            st.markdown(f"Maps built {meta['built']} from {meta['peer_trusts']} acute trusts. Effective number of "
-                        f"indicators on each map: {meta['effective_number']['temporal']:.1f} of "
-                        f"{len(built['maps']['temporal'])} (over time), "
-                        f"{meta['effective_number']['cross_sectional']:.1f} of "
-                        f"{len(built['maps']['cross_sectional'])} (across trusts).")
-            noisy = meta["noisy"]["temporal"]
-            if noisy:
-                st.markdown("Too noisy month to month to place on the over-time map (their near-zero links mean "
-                            "*can't tell*, not *independent*): " + ", ".join(noisy) + ".")
-            cq = meta.get("cqc_check", {})
-            if cq:
-                rows = [{"Signals": k.split(":")[0], "CQC rating": k.split(":")[1].replace("cqc_", "").replace("_", "-"),
-                         "Trusts": v["trusts"], "Signal count": v["k"], "Independent signals": v["effective_n"],
-                         "Stories": v["stories"]} for k, v in cq.items()]
-                st.markdown("**Outside check against CQC ratings** (Spearman correlation with rating, 1 inadequate to "
-                            "4 outstanding; negative = more signals, worse rating):")
-                st.dataframe(pd.DataFrame(rows).round(2), hide_index=True)
+            with_signals = [o for o, r in res_all.items() if r["k"]]
+            if with_signals:
+                org = st.selectbox("Organisation", with_signals)
+                r = res_all[org]
+                m = st.columns(4)
+                m[0].metric("Signals", r["k"], help=f"{r['placed']} on the map, {r['unplaced']} not")
+                m[1].metric("Independent signals", "–" if pd.isna(r["effective_n"]) else f"{r['effective_n']:.1f}",
+                            help="Among the signals on the map.")
+                m[2].metric("Expected by chance", "–" if pd.isna(r.get("null_effective_n")) else
+                            f"{r['null_effective_n']:.1f}")
+                m[3].metric("Stories", len(r["stories"]), help=breadth_view.verdict(r))
+                left, right = st.columns([1, 1])
+                with left:
+                    st.markdown("**Stories**")
+                    st.markdown(breadth_view.stories_html(r, C), unsafe_allow_html=True)
+                    st.caption("% unique: the share of this signal not already explained by the organisation's other "
+                               "signals on the map (1 − R²). Low values mean the others already tell that story.")
+                with right:
+                    mp = built["maps"][breadth.MODES[mode]["map"]]
+                    names = ctx.indicators.set_index("id")["name"].to_dict()
+                    st.plotly_chart(breadth_view.tree_figure(
+                        mp, names, r["signal_ids"], r["available"], cut, C,
+                        "Map: " + ("moving together over time" if mode == "change" else "poor in the same trusts")),
+                        width="stretch")
+                    st.caption("Orange: signalling here. Dark: assessed, no signal. Grey: not available for this "
+                               "organisation. Dotted line: story grouping cut.")
+            else:
+                st.info("No signals of this kind for the selected organisations.")
+
+            with st.expander("How this works, and how far to trust it"):
+                meta = built["meta"]
+                st.markdown(open(ctx.root / "docs" / "breadth.md").read())
+                st.markdown(f"Maps built {meta['built']} from {meta['peer_trusts']} acute trusts. Effective number of "
+                            f"indicators on each map: {meta['effective_number']['temporal']:.1f} of "
+                            f"{len(built['maps']['temporal'])} (over time), "
+                            f"{meta['effective_number']['cross_sectional']:.1f} of "
+                            f"{len(built['maps']['cross_sectional'])} (across trusts).")
+                noisy = meta["noisy"]["temporal"]
+                if noisy:
+                    st.markdown("Too noisy month to month to place on the over-time map (their near-zero links mean "
+                                "*can't tell*, not *independent*): " + ", ".join(noisy) + ".")
+                cq = meta.get("cqc_check", {})
+                if cq:
+                    rows = [{"Signals": k.split(":")[0], "CQC rating": k.split(":")[1].replace("cqc_", "").replace("_", "-"),
+                             "Trusts": v["trusts"], "Signal count": v["k"], "Independent signals": v["effective_n"],
+                             "Stories": v["stories"]} for k, v in cq.items()]
+                    st.markdown("**Outside check against CQC ratings** (Spearman correlation with rating, 1 inadequate to "
+                                "4 outstanding; negative = more signals, worse rating):")
+                    st.dataframe(pd.DataFrame(rows).round(2), hide_index=True)
 
 # --------------------------------------------------------------------------- detail
 with tab_detail:
