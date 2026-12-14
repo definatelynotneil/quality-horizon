@@ -1,8 +1,9 @@
 # How a Foundry table maps onto the app. Used by qhorizon/adapters/foundry.py when
 # "foundry" is listed under adapters in the settings file.
 #
-# The column names below are BLANK on purpose: the Foundry data model has not been
-# checked yet. Fill them in from the table's schema. In a notebook:
+# Columns below are set for Neil's metrics table (organisation_code, metric_name, value,
+# numerator_value, denominator_value, reporting_date, quartiles and deciles), schema
+# shared 14 Dec 2026. Not yet checked against real values. In a notebook:
 #     from qhorizon.adapters import foundry
 #     foundry.check(query)      # query = the pyarrow.Table from %%sql -o query
 # then re-run check() until every line says OK.
@@ -22,21 +23,34 @@ layout: long
 # app column: column name in the Foundry table. Leave "" if the table has no such column.
 # Required: org_code, period_end, and (for layout: long) indicator_id and value or numerator+denominator.
 columns:
-  org_code: ""          # organisation; ODS codes are best, names in organisations.csv also work
-  org_name: ""
+  org_code: organisation_code       # organisation; ODS codes are best, names in organisations.csv also work
+  org_name: organisation_name
   site: ""
-  indicator_id: ""      # the data model's indicator/metric code
+  indicator_id: metric_name   # the data model's indicator/metric code
   period_start: ""
-  period_end: ""        # a date; for monthly data the month end (month start also works)
+  period_end: reporting_date     # a date; for monthly data the month end (month start also works)
   period_label: ""
-  value: ""
-  numerator: ""
-  denominator: ""
-  comparator_value: ""  # e.g. an England figure, if the data model carries one
+  value: value
+  numerator: numerator_value
+  denominator: denominator_value
+  comparator_value: median  # e.g. an England figure, if the data model carries one
   comparator_label: ""
   published_band: ""
   provisional: ""
   peer_group: ""
+
+# Keep only some rows, e.g. one filter_name per metric: {filter_name: "All"}.
+# Fill in once foundry.check(query) has listed the values of filter_name, compartment etc.
+filters: {}
+
+# If one metric_name is split by another column (e.g. filter_name), list both here so each
+# combination becomes its own indicator code ("metric | filter"). Leave empty to use metric_name.
+indicator_columns: []
+
+# Where the same organisation, metric and date appears more than once, keep the row with the
+# latest value of this column (e.g. last_updated). Only once filters or indicator_columns
+# make rows unique by metric; otherwise different filter_name rows would be thrown away.
+keep_latest_by: ""
 
 # Data-model indicator code -> indicator id in config/indicators.yaml.
 # Codes not listed are used as they are; codes not in indicators.yaml are dropped.
@@ -56,5 +70,5 @@ value_scale: 1
 # Without a comparator column, compare each organisation with all organisations in the
 # table (pooled counts, or the median when there are no counts).
 compute_comparator: true
-comparator_label: All organisations in the data
+comparator_label: Peer median
 source_label: Foundry

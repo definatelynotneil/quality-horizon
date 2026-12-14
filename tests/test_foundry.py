@@ -76,3 +76,41 @@ def test_html_report_is_self_contained(ctx, monkeypatch, tmp_path):
     assert text.startswith("<!DOCTYPE html>") and "Quality horizon (Foundry test)" in text
     assert "<script src=" not in text                      # nothing fetched from the internet
     assert 'data-status="' in text and "A&amp;E 12-hour" in text
+
+
+def _metrics_table():
+    """Same shape as the metrics table in Neil's Foundry (schema shared 14 Dec 2026), made-up values."""
+    rows = []
+    for org in ["RWP", "RLQ", "RKB", "RX1"]:
+        for month in ["2026-08-01", "2026-09-01", "2026-10-01"]:
+            for filt, den in [("All", 1000.0), ("Over 65", 400.0)]:
+                rows.append({"organisation_code": org, "organisation_name": org, "metric_name": "Readmissions 30d",
+                             "filter_name": filt, "value": 0.1, "numerator_value": den * 0.1,
+                             "denominator_value": den, "median": 0.11,
+                             "reporting_date": pd.Timestamp(month, tz="UTC"),
+                             "last_updated": pd.Timestamp("2026-11-01", tz="UTC")})
+    return pa.Table.from_pandas(pd.DataFrame(rows))
+
+
+def _metrics_mapping(**over):
+    m = {"columns": {"org_code": "organisation_code", "org_name": "organisation_name", "indicator_id": "metric_name",
+                     "period_end": "reporting_date", "value": "value", "numerator": "numerator_value",
+                     "denominator": "denominator_value", "comparator_value": "median"},
+         "indicator_codes": {"Readmissions 30d": "ae_12hr_wait"}}   # any known id, for the test
+    m.update(over)
+    return m
+
+
+def test_metrics_table_filters_timezones_and_median(ctx):
+    out = foundry.to_observations(_metrics_table(), _metrics_mapping(filters={"filter_name": "All"}), ctx)
+    obs = out["observations"]
+    assert len(obs) == 3 * 3 and obs["period_end"].dt.tz is None
+    assert (obs["comparator_value"] == 0.11).all() and (obs["comparator_label"] != "").all()
+    assert len(out["peers"]) == 4 * 3
+
+
+def test_indicator_columns_split_metric_by_filter(ctx):
+    m = _metrics_mapping(indicator_columns=["metric_name", "filter_name"],
+                         indicator_codes={"Readmissions 30d | Over 65": "ae_12hr_wait"})
+    obs = foundry.to_observations(_metrics_table(), m, ctx)["observations"]
+    assert len(obs) == 9 and (obs["value"] == 0.1).all()

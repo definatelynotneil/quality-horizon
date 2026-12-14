@@ -69,6 +69,41 @@ def read_source(mapping: dict, root: Path):
     raise ValueError(f"source.kind must be table, dataset or file, not {kind!r}")
 
 
+def _prepare(df: pd.DataFrame, mapping: dict) -> tuple[pd.DataFrame, dict]:
+    """Row filters, a combined indicator key and de-duplication, before renaming.
+
+    ``filters``: {column: value or [values]} keeps only matching rows.
+    ``indicator_columns``: [col, ...] joined with " | " to make the indicator code, for data
+    models where one metric is split by another column (e.g. metric_name + filter_name).
+    ``keep_latest_by``: when a row repeats for the same organisation, indicator and period,
+    keep the one with the highest value in this column (e.g. last_updated).
+    """
+    mapping = dict(mapping)
+    for col, allowed in (mapping.get("filters") or {}).items():
+        if col not in df.columns:
+            raise KeyError(f"filters names a column that is not in the table: {col}")
+        allowed = allowed if isinstance(allowed, list) else [allowed]
+        df = df[df[col].astype(str).isin([str(a) for a in allowed])]
+    combo = mapping.get("indicator_columns") or []
+    if combo:
+        df = df.assign(_indicator=df[combo].astype(str).agg(" | ".join, axis=1))
+        mapping["columns"] = {**(mapping.get("columns") or {}), "indicator_id": "_indicator"}
+    latest = mapping.get("keep_latest_by")
+    if latest:
+        cols = mapping.get("columns") or {}
+        keys = [cols[k] for k in ("org_code", "site", "indicator_id", "period_end") if cols.get(k)]
+        df = df.sort_values(latest).drop_duplicates(keys, keep="last")
+    return df, mapping
+
+
+def _dates(s: pd.Series) -> pd.Series:
+    """Dates as plain (time-zone-free) timestamps; Foundry often sends UTC timestamps."""
+    s = pd.to_datetime(s)
+    if getattr(s.dt, "tz", None) is not None:
+        s = s.dt.tz_convert(None)
+    return s.astype("datetime64[ns]")
+
+
 def _rename(df: pd.DataFrame, mapping: dict) -> pd.DataFrame:
     """Rename source columns to app columns; unmapped app columns are left for conform() to add."""
     cols = {k: v for k, v in (mapping.get("columns") or {}).items() if v}
@@ -93,7 +128,7 @@ def _unpivot(df: pd.DataFrame, mapping: dict) -> pd.DataFrame:
 
 def to_observations(table, mapping: dict, ctx) -> dict:
     """Map a Foundry table onto ``{"observations", "peers"}`` as other adapters return."""
-    df = to_pandas(table)
+    df, mapping = _prepare(to_pandas(table), mapping)
     df = _unpivot(df, mapping) if mapping.get("layout") == "wide" else _rename(df, mapping)
     if "indicator_id" not in df or "org_code" not in df or "period_end" not in df:
         raise KeyError("config/foundry.yaml must map org_code, indicator_id and period_end (or set layout: wide)")
@@ -106,7 +141,7 @@ def to_observations(table, mapping: dict, ctx) -> dict:
 
     for c in ("period_start", "period_end"):
         if c in df:
-            df[c] = pd.to_datetime(df[c])
+            df[c] = _dates(df[c])
     if "period_start" not in df:
         df["period_start"] = df["period_end"]
     if "period_label" not in df:
@@ -116,6 +151,8 @@ def to_observations(table, mapping: dict, ctx) -> dict:
     scale = float(mapping.get("value_scale", 1) or 1)
     df["value"] = df["value"] * scale
     df["value"] = df["value"].fillna(df["numerator"] / df["denominator"])
+    if "comparator_value" in df and "comparator_label" not in df:
+        df["comparator_label"] = mapping.get("comparator_label", "Comparator")
     if "peer_group" not in df:
         df["peer_group"] = ""
     df["peer_group"] = df["peer_group"].fillna("").astype(str)
@@ -159,9 +196,14 @@ def check(table, root: Path | None = None) -> pd.DataFrame:
     schema = getattr(table, "schema", None)
     print("Columns in the table:")
     print(schema if schema is not None else to_pandas(table).dtypes.to_string())
-    print(f"\nRows: {getattr(table, 'num_rows', None) or len(to_pandas(table))}")
-
     raw = to_pandas(table)
+    print(f"\nRows: {len(raw)}")
+    print("\nText columns with few distinct values (candidates for indicator codes and filters):")
+    for c in raw.columns:
+        if not (pd.api.types.is_numeric_dtype(raw[c]) or pd.api.types.is_datetime64_any_dtype(raw[c])):
+            vals = raw[c].dropna().astype(str).unique()
+            if 0 < len(vals) <= 60:
+                print(f"  {c} ({len(vals)}): {sorted(vals)[:25]}{' ...' if len(vals) > 25 else ''}")
     cols = mapping.get("columns") or {}
     print("\nconfig/foundry.yaml column mapping:")
     for app, src in cols.items():
@@ -173,7 +215,13 @@ def check(table, root: Path | None = None) -> pd.DataFrame:
         print(f"\nCannot map yet: {e}")
         return pd.DataFrame()
 
-    df = _unpivot(raw, mapping) if mapping.get("layout") == "wide" else _rename(raw, mapping)
+    prepped, m2 = _prepare(raw, mapping)
+    df = _unpivot(prepped, m2) if m2.get("layout") == "wide" else _rename(prepped, m2)
+    keys = [k for k in ("org_code", "site", "indicator_id", "period_end") if k in df]
+    dups = int(df.duplicated(keys).sum())
+    if dups:
+        print(f"\n{dups} rows repeat the same organisation, indicator and period. Add a filter "
+              f"(e.g. on filter_name) or keep_latest_by, or they will be counted twice.")
     codes = {str(k): str(v) for k, v in (mapping.get("indicator_codes") or {}).items()}
     ids = df["indicator_id"].astype(str).map(lambda s: codes.get(s, s))
     unknown = sorted(set(ids) - set(ctx.indicators["id"]))
@@ -186,3 +234,44 @@ def check(table, root: Path | None = None) -> pd.DataFrame:
           f"{obs['indicator_id'].nunique() if len(obs) else 0} indicators)")
     print(f"Peer rows for funnel plots: {len(out['peers'])}")
     return obs
+
+
+def draft_indicators(table, root: Path | None = None) -> str:
+    """Print draft config/indicators.yaml entries for codes the app does not know yet.
+
+    Polarity, domain, type and catalogue_id are left as TODO: they are clinical
+    judgements, not something to infer from the data.
+    """
+    from qhorizon import config
+
+    ctx = config.load(root)
+    mapping = load_mapping(ctx.root)
+    prepped, m2 = _prepare(to_pandas(table), mapping)
+    df = _unpivot(prepped, m2) if m2.get("layout") == "wide" else _rename(prepped, m2)
+    codes = {str(k): str(v) for k, v in (mapping.get("indicator_codes") or {}).items()}
+    out = []
+    for code, g in df.groupby(df["indicator_id"].astype(str)):
+        if codes.get(code, code) in set(ctx.indicators["id"]):
+            continue
+        has_counts = {"numerator", "denominator"} <= set(g) and g[["numerator", "denominator"]].notna().all(axis=1).any()
+        v = pd.to_numeric(g.get("value"), errors="coerce") if "value" in g else pd.Series(dtype=float)
+        unit = "proportion" if has_counts and v.dropna().between(0, 1).all() else "number"
+        slug = "fdp_" + "".join(ch if ch.isalnum() else "_" for ch in code.lower()).strip("_")[:60]
+        n_periods = g["period_end"].nunique() if "period_end" in g else 0
+        out.append(f"""- id: {slug}            # Foundry code: {code!r} -> add under indicator_codes
+  name: {code}
+  set: foundry
+  catalogue_id: ''         # TODO: matching measure in config/catalogue.csv
+  domain: TODO             # Safety | Effectiveness | Experience | Context
+  type: TODO               # Structure | Process | Outcome | Context
+  service: Trust-wide
+  unit: {unit}
+  polarity: TODO           # higher_is_better | lower_is_better | neutral
+  frequency: monthly
+  national_method: {"funnel_proportion" if unit == "proportion" else "comparator_gap"}
+  local_method: {"laney_p" if unit == "proportion" else "xmr"}   # {n_periods} periods in this table
+  source: Foundry
+""")
+    text = "\n".join(out) or "# Every indicator code is already in config/indicators.yaml"
+    print(text)
+    return text
