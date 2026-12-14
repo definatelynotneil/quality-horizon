@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 .DS_Store
+
+# Foundry samples: never commit patient-level or restricted data
+data/foundry/
