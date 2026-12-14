@@ -11,7 +11,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ["foundry_app.py", "streamlit_app.py", "requirements-foundry.txt", "README.md", "docs/method.md"]
+FILES = ["foundry_app.py", "streamlit_app.py", "requirements-foundry.txt", "README.md", "docs/method.md",
+         "scripts/export_report.py"]
 FOLDERS = ["qhorizon", "config"]
 
 

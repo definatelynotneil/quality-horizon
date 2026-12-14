@@ -54,6 +54,9 @@ A slim variant runs inside a Palantir Foundry Code Workspace:
 - `requirements-foundry.txt` lists the conda packages it needs (no scipy or openpyxl).
 - `python scripts/make_foundry_bundle.py` writes `foundry-bundle.zip` with just these files,
   for uploading through JupyterLab.
+- `python scripts/export_report.py report.html [--settings settings.foundry.yaml]` writes the
+  dashboard as one self-contained interactive HTML file (matrix, filters, click-to-open charts)
+  that opens offline in any browser, for handing to colleagues.
 - Never commit Foundry data: `data/foundry/` is git-ignored.
 
 ## Adding a dataset

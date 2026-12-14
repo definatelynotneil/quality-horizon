@@ -63,3 +63,16 @@ def test_pipeline_runs_with_foundry_settings(ctx, monkeypatch, tmp_path):
         source={"kind": "table"}, indicator_codes={"AE12": "ae_12hr_wait"}))
     r = pipeline.run(c)
     assert (r.signals["indicator_id"] == "ae_12hr_wait").any()
+
+
+def test_html_report_is_self_contained(ctx, monkeypatch, tmp_path):
+    from qhorizon import pipeline, report
+    monkeypatch.setenv("QH_SETTINGS", "settings.foundry.yaml")
+    foundry.set_table(_table())
+    monkeypatch.setattr(foundry, "load_mapping", lambda root: _mapping(
+        source={"kind": "table"}, indicator_codes={"AE12": "ae_12hr_wait"}))
+    out = report.write(pipeline.run(config.load()), tmp_path / "r.html")
+    text = out.read_text(encoding="utf-8")
+    assert text.startswith("<!DOCTYPE html>") and "Quality horizon (Foundry test)" in text
+    assert "<script src=" not in text                      # nothing fetched from the internet
+    assert 'data-status="' in text and "A&amp;E 12-hour" in text
