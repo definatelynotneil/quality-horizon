@@ -4,33 +4,39 @@ bands). So a month shows what the dashboard would have said at that time. Public
 not known, so a result counts from the end of its period rather than from the day it was published.
 That makes recent months slightly optimistic.
 
-**Updated or unchanged.** A result is *updated* in a month if its latest period moved on since the
-month before, or if it appeared for the first time. Otherwise it is *unchanged*: the same figure is
-carried forward. A signal that stays adverse while unchanged is the same old news. One that stays
+**Updated or carried over.** A result is *updated* in a month if its latest period moved on since the
+month before, or if it appeared for the first time. Otherwise it is *carried over* (hatched): the same figure
+is carried forward. A signal that stays adverse while unchanged is the same old news. One that stays
 adverse after an update has been confirmed by new data.
 
 **New, continuing, resolved.** These compare this month with last month for adverse and watch
 signals: *new* means it was not a signal last month, *continuing* means it was, and *resolved*
 means it was a signal last month and is not now.
 
+**What a service is.** A service is one organisation's unit for a service area, for example
+UHCW · Orthopaedics or Worcestershire Acute · Emergency care. "Service area" is the kind of
+service across organisations (Orthopaedics, Emergency care, Trust-wide, ...).
+
 **Filters and their defaults**
 
 | Filter | Default | Choices |
 |---|---|---|
-| Sidebar (ICB, organisations, service) | as set | same as every tab |
-| Service | All with data | any service |
+| Sidebar (ICB, organisations, service area) | as set | same as every tab |
+| One chart per | Service | Service or Organisation |
+| Organisation | All | pick one to see each of its services |
+| Service area | All | any area with data |
 | Domain | All | Safety, Effectiveness, Experience |
 | Signals | Adverse and Watch | either or both |
-| Split by update | On | off shows plain totals |
+| Hatch carry-overs | On | off shows plain totals |
+| Sort | Most adverse now | Most adverse + watch now; Biggest rise over the last 3 months; Name A–Z |
 | Months | 24 | 12 or 24 |
-| Sort services | Most adverse now | Most adverse + watch now; Biggest rise over the last 3 months; Service A–Z |
-| Charts per row | 2 | 1, 2 or 3 |
+| Per row | 3 | 1 to 4 |
 
-**What a click sets in Indicator charts.** Service = the chart's service. Domain = this tab's
-Domain filter. Status = the status of the column clicked (Adverse or Watch); a click on the link
-under a chart keeps the default statuses. Everything else returns to its default: Organisation
-All (within the sidebar), sort Adverse first then domain, first 25. Indicator charts shows the
-latest month, whichever month was clicked.
+**What a click sets in Indicator charts.** Organisation and Service area = the chart's service
+(or just the organisation, for organisation charts). Domain = this tab's Domain filter. Status =
+the status of the column clicked (Adverse or Watch); the link under a chart keeps the default
+statuses. Everything else returns to its default: sort Adverse first then domain, first 25.
+Indicator charts shows the latest month, whichever month was clicked.
 
 **Keeping it up to date.** The past months are saved in `data/derived/history/`. Run
 `python scripts/build_signal_history.py` after loading new data. If the saved copy does not match

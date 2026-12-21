@@ -60,5 +60,10 @@ def test_signal_history_matches_today_and_marks_updates():
     now = r.signals[r.signals["status"].isin(history.DATA_STATUSES)]
     assert (last["status"] == "adverse").sum() == (now["status"] == "adverse").sum()
     c = history.monthly_counts(h)
-    assert len(c) == c["service"].nunique() * 3
+    assert len(c) == c["unit"].nunique() * 3
     assert (c["updated"] <= c["results"]).all()
+
+
+def test_service_unit_click_sets_org_and_area():
+    assert D.cell_filters("unit", "UHCW · Orthopaedics", "Safety", None) == {
+        "org": ["UHCW"], "service": ["Orthopaedics"], "domain": ["Safety"]}

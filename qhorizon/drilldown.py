@@ -28,7 +28,7 @@ SORTS = {
     "status_domain": "Adverse first, then domain",
     "domain_status": "Domain, then adverse first",
     "org_status": "Organisation, then adverse first",
-    "service_status": "Service, then adverse first",
+    "service_status": "Service (organisation · area), then adverse first",
     "recent": "Most recent data first",
     "name": "Indicator name A–Z",
 }
@@ -106,7 +106,7 @@ def sort(s: pd.DataFrame, how: str, domains: list[str], types: list[str]) -> pd.
         "status_domain": ["_status", "_domain", "_type", "org", "_name"],
         "domain_status": ["_domain", "_status", "_type", "org", "_name"],
         "org_status": ["org", "_status", "_domain", "_type", "_name"],
-        "service_status": ["service", "_status", "_domain", "_type", "_name"],
+        "service_status": ["unit", "_status", "_domain", "_type", "_name"],
         "recent": ["_date", "_status", "_domain", "_name"],
         "name": ["_name", "org", "site"],
     }[how]
@@ -122,7 +122,7 @@ def group_label(row, how: str) -> str:
         "status_domain": f"{st} · {row['domain']}",
         "domain_status": f"{row['domain']} · {st}",
         "org_status": f"{row['org']} · {st}",
-        "service_status": f"{row['service']} · {st}",
+        "service_status": f"{row['unit']} · {st}",
     }.get(how, "")
 
 
@@ -134,9 +134,12 @@ def cell_filters(row_col: str, row_value, domain: str | None, type_: str | None,
         f["org"] = [row_value]
     elif row_col == "service":
         f["service"] = [row_value]
+    elif row_col == "unit":
+        org, _, area = str(row_value).partition(" · ")
+        f["org"], f["service"] = [org], [area]
     elif row_col == "icb" and organisations is not None:
         f["org"] = organisations.loc[organisations["icb_name"] == row_value, "short_name"].tolist()
-    if sidebar_service and sidebar_service != "All" and row_col != "service":
+    if sidebar_service and sidebar_service != "All" and row_col not in ("service", "unit"):
         f["service"] = [sidebar_service]
     if domain:
         f["domain"] = [domain]

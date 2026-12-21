@@ -21,9 +21,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from qhorizon.pipeline import add_unit
 from qhorizon.signals import engine
 
-KEEP = ["org_code", "org", "icb", "site", "indicator_id", "name", "domain", "type", "service", "status",
+KEEP = ["org_code", "org", "icb", "unit", "site", "indicator_id", "name", "domain", "type", "service", "status",
         "national_state", "local_state", "period_end", "stale"]
 DATA_STATUSES = ["adverse", "watch", "unassessed", "ok"]
 
@@ -49,7 +50,7 @@ def build(ctx, observations: pd.DataFrame, peers: pd.DataFrame, months: int = 24
     for i, m in enumerate(ends):
         o = observations[observations["period_end"] <= m]
         p = peers[peers["period_end"] <= m]
-        s = engine.score(dataclasses.replace(ctx, as_of=m), o, p)
+        s = add_unit(engine.score(dataclasses.replace(ctx, as_of=m), o, p))
         s = s[s["status"].isin(DATA_STATUSES)][KEEP].assign(month=m)
         frames.append(s)
         if progress:
@@ -85,13 +86,15 @@ def load(folder: Path, fp: dict, months: int) -> pd.DataFrame | None:
     h = pd.read_csv(folder / "signal_history.csv.gz", parse_dates=["month", "period_end"],
                     keep_default_na=False, na_values=[""])
     h["site"] = h["site"].fillna("")
+    if "unit" not in h:
+        h = add_unit(h)
     h["prev_status"] = h["prev_status"].fillna("")
     for c in ("updated", "stale"):
         h[c] = h[c].astype(str).str.lower().eq("true")
     return h
 
 
-def monthly_counts(h: pd.DataFrame, by: str = "service") -> pd.DataFrame:
+def monthly_counts(h: pd.DataFrame, by: str = "unit") -> pd.DataFrame:
     """Per ``by`` value and month: counts by status split into updated and unchanged."""
     g = h.assign(n=1, kind=h["status"] + "_" + h["updated"].map({True: "updated", False: "unchanged"}))
     out = g.pivot_table(index=[by, "month"], columns="kind", values="n", aggfunc="sum", fill_value=0)
@@ -120,10 +123,10 @@ def transitions(h: pd.DataFrame, month: pd.Timestamp) -> dict:
 
 
 SORTS = {"adverse_now": "Most adverse now", "signals_now": "Most adverse + watch now",
-         "rise": "Biggest rise over the last 3 months", "name": "Service A–Z"}
+         "rise": "Biggest rise over the last 3 months", "name": "Name A–Z"}
 
 
-def order(counts: pd.DataFrame, how: str, by: str = "service") -> list:
+def order(counts: pd.DataFrame, how: str, by: str = "unit") -> list:
     last = counts["month"].max()
     now = counts[counts["month"] == last].set_index(by)
     names = sorted(counts[by].unique())

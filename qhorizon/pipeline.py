@@ -11,6 +11,13 @@ from qhorizon.signals import engine
 
 
 NOT_PROVIDERS = {"TOTAL", "ENGLAND", "ENG"}
+UNIT_SEP = " · "
+
+
+def add_unit(df: pd.DataFrame) -> pd.DataFrame:
+    """A service is one organisation's unit for a service area, e.g. "UHCW · Orthopaedics".
+    The ``service`` column is the area; ``unit`` is the service as people mean it."""
+    return df.assign(unit=df["org"].astype(str) + UNIT_SEP + df["service"].fillna("").astype(str))
 
 
 @dataclass
@@ -42,5 +49,5 @@ def run(ctx: config.Context | None = None) -> Results:
     # National totals (e.g. the "TOTAL" row in the A&E monthly CSV) are not providers: keeping
     # them in the funnel pool double-counts England and inflates both the mean and overdispersion.
     peers_df = peers_df[~peers_df["org_code"].astype(str).str.strip().str.upper().isin(NOT_PROVIDERS)]
-    signals = engine.score(ctx, observations, peers_df)
+    signals = add_unit(engine.score(ctx, observations, peers_df))
     return Results(ctx, observations, peers_df, signals, warnings)

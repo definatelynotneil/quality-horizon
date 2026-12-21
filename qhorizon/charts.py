@@ -139,6 +139,24 @@ def _fade(hex_colour: str, alpha: float) -> str:
 TREND_TRACES = [("adverse", True), ("adverse", False), ("watch", True), ("watch", False)]
 
 
+def trend_legend_html(colours: dict, statuses: list[str], split: bool) -> str:
+    """One legend for every Signal trends chart: colour = status, hatching = carried forward."""
+    items = []
+    for st_ in statuses:
+        c = colours[st_ if st_ == "adverse" else "watch"]
+        name = {"adverse": "Adverse", "watch": "Watch"}[st_]
+        solid = f'<i style="background:{c};border:1px solid {c}"></i>'
+        items.append(f"<span>{solid}{name}{' · new data this month' if split else ''}</span>")
+        if split:
+            hatch = (f'<i style="border:1px solid {c};background:repeating-linear-gradient(135deg,{c} 0 2px,'
+                     f'{_fade(c, 0.18)} 2px 5px)"></i>')
+            items.append(f"<span>{hatch}{name} · carried over, no update</span>")
+    return ('<div style="display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.88rem;margin:.2rem 0 .6rem">'
+            + "".join(items).replace("<i ", '<i class="tl" ') + "</div>"
+            '<style>i.tl{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;'
+            "border-radius:2px}</style>")
+
+
 def signal_trend(counts: pd.DataFrame, colours: dict, statuses: list[str], split: bool, title: str,
                  height: int = 260) -> go.Figure:
     """Monthly stacked columns of signals for one service. Solid = result updated that month,
@@ -150,10 +168,12 @@ def signal_trend(counts: pd.DataFrame, colours: dict, statuses: list[str], split
         show = status in statuses and (split or upd)
         y = (counts[f"{status}_updated"] if upd else counts[f"{status}_unchanged"]) if split else counts[status]
         label = names[status] + ((" · updated" if upd else " · unchanged") if split else "")
+        hatched = split and not upd
         fig.add_trace(go.Bar(
             x=counts["month"], y=y if show else [0] * len(counts), name=label, visible=True if show else False,
-            marker=dict(color=base[status] if upd or not split else _fade(base[status], 0.35),
-                        line=dict(color=base[status], width=1)),
+            marker=dict(color=_fade(base[status], 0.18) if hatched else base[status],
+                        line=dict(color=base[status], width=1),
+                        pattern=dict(shape="/", fgcolor=base[status], size=5, solidity=0.35) if hatched else None),
             customdata=counts[["results", "updated"]],
             hovertemplate="%{x|%b %Y}: %{y} " + label.lower()
                           + "<br>%{customdata[1]} of %{customdata[0]} results updated this month<extra></extra>"))

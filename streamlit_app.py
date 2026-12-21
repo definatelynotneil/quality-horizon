@@ -65,8 +65,8 @@ with st.sidebar:
     orgs = st.multiselect("Organisations", org_pool["short_name"].tolist(), default=org_pool["short_name"].tolist(),
                           key="orgs", bind="query-params")
     services = ["All"] + sorted(signals.loc[~signals["status"].isin(["missing", "closed"]), "service"].dropna().unique())
-    service = st.selectbox("Service", services, key="service", bind="query-params",
-                           help="Missing measures come from the catalogue and are shown only when Service is All.")
+    service = st.selectbox("Service area", services, key="service", bind="query-params",
+                           help="A kind of service, across organisations (e.g. Orthopaedics). Missing measures come from the catalogue and are shown only when Service is All.")
     rows_by = st.radio("Rows", ["Organisation", "ICB", "Service"], horizontal=True, key="rows", bind="query-params")
     show_missing = st.toggle("Count missing measures", value=True, key="missing", bind="query-params")
     show_closed = st.toggle("Show closed-data measures", value=False, key="closed", bind="query-params",
@@ -80,7 +80,8 @@ if not show_missing:
     view = view[view["status"] != "missing"]
 if not show_closed:
     view = view[view["status"] != "closed"]
-row_col = {"Organisation": "org", "ICB": "icb", "Service": "service"}[rows_by]
+# "Service" rows are services as units within an organisation (e.g. UHCW · Orthopaedics).
+row_col = {"Organisation": "org", "ICB": "icb", "Service": "unit"}[rows_by]
 
 st.title(S["title"])
 st.caption(S["area_name"])
@@ -224,17 +225,17 @@ def signal_history(months: int):
     return h
 
 
-def _open_in_charts(chart_key: str, svc: str, domains: list[str]):
-    """Click on a Signal trends column: open Indicator charts for that service and status."""
+def _open_in_charts(chart_key: str, org: str | None, area: str | None, domains: list[str]):
+    """Click on a Signal trends column: open Indicator charts for that service (or organisation)
+    and the status clicked."""
     pts = st.session_state[chart_key].selection.get("points", [])
-    status = None
-    if pts:
-        status = charts.TREND_TRACES[pts[0].get("curve_number", 0)][0]
-    defaults = {"dd_org": [], "dd_type": [], "dd_raised": [], "dd_chart": [], "dd_stale": "include",
+    status = charts.TREND_TRACES[pts[0].get("curve_number", 0)][0] if pts else None
+    defaults = {"dd_type": [], "dd_raised": [], "dd_chart": [], "dd_stale": "include",
                 "dd_q": "", "dd_sort": drilldown.DEFAULT_SORT, "dd_n": 25}
     for k, v in defaults.items():
         st.session_state[k] = v
-    st.session_state["dd_service"] = [svc]
+    st.session_state["dd_org"] = [org] if org else []
+    st.session_state["dd_service"] = [area] if area else []
     st.session_state["dd_domain"] = list(domains)
     st.session_state["dd_status"] = [status] if status else list(drilldown.DEFAULT_STATUSES)
     st.session_state["tab"] = CHARTS_TAB
@@ -243,37 +244,46 @@ def _open_in_charts(chart_key: str, svc: str, domains: list[str]):
 with tab_trends:
     H = S.get("history", {})
     st.subheader("How have signals changed?")
-    st.caption("Each chart shows one service: the adverse and watch signals the dashboard would have shown at each "
-               "month end, using only data whose period had ended by then. Solid = the result had new data that "
-               "month; faded = unchanged since the month before (carried forward). **Click a column** to open that "
-               "service's indicators in Indicator charts.")
-    tc = st.columns([2, 2, 1.4, 1, 1.6])
-    months = tc[4].selectbox("Months", [12, 24], index=1 if int(H.get("months", 24)) >= 24 else 0, key="tr_months",
-                             bind="query-params")
+    st.caption("One chart per service (a unit within an organisation, e.g. UHCW · Orthopaedics), or per "
+               "organisation. Each column is what the dashboard would have shown at that month end, using only data "
+               "whose period had ended by then. **Click a column** to open that service's indicators in Indicator "
+               "charts.")
     hist = signal_history(int(H.get("months", 24)))
     hv = hist[hist["org"].isin(orgs)]
     if service != "All":
         hv = hv[hv["service"] == service]
-    hv = hv[hv["month"] >= sorted(hv["month"].unique())[-months]] if len(hv) else hv
-    svc_options = sorted(hv["service"].dropna().unique())
-    tr_svc = tc[0].multiselect("Service", svc_options, key="tr_service", bind="query-params", placeholder="All")
-    tr_dom = tc[1].multiselect("Domain", [d for d in S["domains"] if d in set(hv["domain"])], key="tr_domain",
+    tc = st.columns([1.3, 2, 2, 2])
+    level = tc[0].radio("One chart per", ["Service", "Organisation"], key="tr_level", bind="query-params",
+                        help="Service = organisation · service area, e.g. UHCW · Orthopaedics.")
+    tr_org = tc[1].multiselect("Organisation", sorted(hv["org"].unique()), key="tr_org", bind="query-params",
+                               placeholder="All", help="Pick one organisation to see each of its services.")
+    tr_area = tc[2].multiselect("Service area", sorted(hv["service"].dropna().unique()), key="tr_service",
+                                bind="query-params", placeholder="All")
+    tr_dom = tc[3].multiselect("Domain", [d for d in S["domains"] if d in set(hv["domain"])], key="tr_domain",
                                bind="query-params", placeholder="All")
-    tr_status = tc[2].multiselect("Signals", ["adverse", "watch"], default=["adverse", "watch"], key="tr_status",
-                                  bind="query-params", format_func=lambda k: drilldown.STATUS_LABEL[k])
-    split = tc[3].toggle("Split by update", value=True, key="tr_split", bind="query-params")
-    tc2 = st.columns([2, 1, 3])
-    tr_sort = tc2[0].selectbox("Sort services", list(history.SORTS), format_func=lambda k: history.SORTS[k],
+    tc2 = st.columns([1.6, 1.2, 2, 1, 1])
+    tr_status = tc2[0].multiselect("Signals", ["adverse", "watch"], default=["adverse", "watch"], key="tr_status",
+                                   bind="query-params", format_func=lambda k: drilldown.STATUS_LABEL[k])
+    split = tc2[1].toggle("Hatch carry-overs", value=True, key="tr_split", bind="query-params",
+                          help="Hatched = signal carried over from an earlier month with no new data.")
+    tr_sort = tc2[2].selectbox("Sort", list(history.SORTS), format_func=lambda k: history.SORTS[k],
                                key="tr_sort", bind="query-params")
-    per_row = tc2[1].selectbox("Charts per row", [1, 2, 3], index=1, key="tr_cols", bind="query-params")
-    if tr_svc:
-        hv = hv[hv["service"].isin(tr_svc)]
+    months = tc2[3].selectbox("Months", [12, 24], index=1 if int(H.get("months", 24)) >= 24 else 0,
+                              key="tr_months", bind="query-params")
+    per_row = tc2[4].selectbox("Per row", [1, 2, 3, 4], index=2, key="tr_cols", bind="query-params")
+    if len(hv):
+        hv = hv[hv["month"] >= sorted(hv["month"].unique())[-months]]
+    if tr_org:
+        hv = hv[hv["org"].isin(tr_org)]
+    if tr_area:
+        hv = hv[hv["service"].isin(tr_area)]
     if tr_dom:
         hv = hv[hv["domain"].isin(tr_dom)]
     if not len(hv):
         st.info("No results for these filters.")
     else:
-        counts = history.monthly_counts(hv)
+        by = "unit" if level == "Service" else "org"
+        counts = history.monthly_counts(hv, by=by)
         allc = history.monthly_counts(hv.assign(all="All"), by="all")
         last = hv["month"].max()
         t = history.transitions(hv, last)
@@ -288,23 +298,26 @@ with tab_trends:
                     help="Adverse or watch signals this month that were not signals last month (new), were "
                          "(continuing), or signals last month that are not now (resolved).")
         m[3].metric("Results with new data this month", f"{int(now['updated'])} of {int(now['results'])}")
+        st.markdown(charts.trend_legend_html(C, tr_status, split), unsafe_allow_html=True)
 
-        order = history.order(counts, tr_sort)
+        names = history.order(counts, tr_sort, by=by)
         cols = None
-        for i, svc in enumerate(order):
+        for i, name in enumerate(names):
             if i % per_row == 0:
                 cols = st.columns(per_row)
-            c = counts[counts["service"] == svc]
+            c = counts[counts[by] == name]
             cn = c.iloc[-1]
-            title = f"{svc} · {int(cn['adverse'])} adverse, {int(cn['watch'])} watch now"
-            key = f"tr_chart_{svc}"
+            org, _, area = name.partition(" · ") if by == "unit" else (name, "", "")
+            title = f"{name}<br><sup>{int(cn['adverse'])} adverse, {int(cn['watch'])} watch now · " \
+                    f"{int(cn['updated'])} of {int(cn['results'])} results updated in {last:%b %Y}</sup>"
+            key = f"tr_chart_{name}"
             with cols[i % per_row]:
-                st.plotly_chart(charts.signal_trend(c, C, tr_status, split, title), width="stretch", key=key,
-                                on_select=partial(_open_in_charts, key, svc, tr_dom),
+                st.plotly_chart(charts.signal_trend(c, C, tr_status, split, title, height=250), width="stretch",
+                                key=key, on_select=partial(_open_in_charts, key, org, area or None, tr_dom),
                                 selection_mode="points")
-                href = drilldown.link(KEEP, CHARTS_TAB, {"service": [svc]} | ({"domain": tr_dom} if tr_dom else {}))
-                st.markdown(f'<div style="font-size:.8rem;margin-top:-.6rem">{int(cn["updated"])} of '
-                            f'{int(cn["results"])} results had new data in {last:%b %Y} · '
+                f = {"org": [org]} | ({"service": [area]} if area else {}) | ({"domain": tr_dom} if tr_dom else {})
+                href = drilldown.link(KEEP, CHARTS_TAB, f)
+                st.markdown(f'<div style="font-size:.8rem;margin:-.8rem 0 .6rem">'
                             f'<a href="{html.escape(href)}" target="_self">Open in {CHARTS_TAB}</a></div>',
                             unsafe_allow_html=True)
         st.plotly_chart(charts.updates_chart(allc, C), width="stretch", key="tr_updates")
@@ -313,7 +326,6 @@ with tab_trends:
                    "surveys, ratings and registry figures stay grey for long stretches.")
     with st.expander("How this works, and what a click sets"):
         st.markdown(open(ctx.root / "docs" / "signal-trends.md").read())
-
 
 # --------------------------------------------------------------------------- indicator charts (click-through)
 with tab_charts:
@@ -324,14 +336,15 @@ with tab_charts:
     K = D.KEYS
     crumb_slot = st.empty()
 
-    def ms(col, label, options, key, default=None, fmt=str, help=None):
+    def ms(col, label, options, key, default=None, fmt=str, help=None):  # noqa: A002
         return col.multiselect(label, options, default=default or [], key=K[key], bind="query-params",
                                format_func=fmt, placeholder="All", help=help)
 
     r1 = st.columns(4)
     f = {
         "org": ms(r1[0], "Organisation", sorted(pool["org"].dropna().unique()), "org"),
-        "service": ms(r1[1], "Service", sorted(pool["service"].dropna().unique()), "service"),
+        "service": ms(r1[1], "Service area", sorted(pool["service"].dropna().unique()), "service",
+                      help="With Organisation, picks one service, e.g. UHCW + Orthopaedics."),
         "domain": ms(r1[2], "Domain", [d for d in S["domains"] if d in set(pool["domain"])], "domain"),
         "type": ms(r1[3], "Donabedian type", [t for t in S["types"] if t in set(pool["type"])], "type"),
     }
@@ -353,7 +366,8 @@ with tab_charts:
     limit = r3[2].selectbox("Show", D.LIMITS, index=1, format_func=lambda n: "All" if n == 0 else f"First {n}",
                             key=K["limit"], bind="query-params")
 
-    picked = [v for k in ("org", "service", "domain", "type") for v in f[k]]
+    picked = ([f"{f['org'][0]} · {f['service'][0]}"] if len(f["org"]) == 1 and len(f["service"]) == 1 else
+              [v for k in ("org", "service") for v in f[k]]) + [v for k in ("domain", "type") for v in f[k]]
     back, reset = D.link(KEEP, OVERVIEW_TAB, {}), D.link(KEEP, CHARTS_TAB, {})
     crumb = (f"Showing <b>{html.escape(' · '.join(picked))}</b>. " if picked else
              "Click a cell in the Overview to open its indicators here, or set the filters yourself. ")
