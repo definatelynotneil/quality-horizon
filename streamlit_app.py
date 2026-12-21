@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 import pandas as pd
 import streamlit as st
 
-from qhorizon import breadth, breadth_view, charts, config, dictionary, drilldown, history, pipeline, small_multiples, summary
+from qhorizon import breadth, breadth_view, charts, config, dictionary, drilldown, history, pipeline, single_view, small_multiples, summary
 from qhorizon.signals.engine import COMBINE_NOTE
 
 st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide")
@@ -552,20 +552,79 @@ with tab_breadth:
 
 # --------------------------------------------------------------------------- detail
 with tab_detail:
+    SV = single_view
     data_rows = signals[~signals["status"].isin(["missing", "closed"])].copy()
-    data_rows["label"] = data_rows["org"] + " · " + data_rows["name"] + data_rows["site"].map(lambda s: f" ({s})" if s else "")
-    rank = {k: i for i, k in enumerate(["adverse", "watch", "unassessed", "ok", "context"])}
-    data_rows = data_rows.assign(_o=data_rows["status"].map(rank)).sort_values(["_o", "org", "name"])
-    options = data_rows.index.tolist()
-    default = st.session_state.get("detail_key")
+    labels = SV.indicator_labels(data_rows)
+
+    # Where the view was opened from: a click elsewhere in the app, or a link ?indicator=<id>&org=<ODS>.
+    incoming = st.session_state.pop("detail_key", None)
     qp = st.query_params
-    if default is None and "indicator" in qp:  # shareable link: ?indicator=<id>&org=<ODS code>
+    if incoming is None and "indicator" in qp:
         hit = data_rows[(data_rows["indicator_id"] == qp["indicator"]) &
                         (data_rows["org_code"] == qp.get("org", data_rows["org_code"]))]
-        default = hit.index[0] if len(hit) else None
-    idx = options.index(default) if default in options else 0
-    key = st.selectbox("Indicator", options, index=idx, format_func=lambda i: data_rows.loc[i, "label"])
+        incoming = hit.index[0] if len(hit) else None
+        del qp["indicator"]
+        if "org" in qp:
+            del qp["org"]
+    if incoming in data_rows.index:
+        x0 = data_rows.loc[incoming]
+        st.session_state.update(sv_q="", sv_ind=x0["indicator_id"], sv_org=x0["org"], sv_site=x0["site"])
+
+    def _jump_place():
+        pick = st.session_state.get("sv_jump_place")
+        if pick is not None:
+            r = data_rows.loc[pick]
+            st.session_state.update(sv_org=r["org"], sv_site=r["site"], sv_jump_place=None)
+
+    def _jump_indicator():
+        pick = st.session_state.get("sv_jump_ind")
+        if pick is not None:
+            r = data_rows.loc[pick]
+            st.session_state.update(sv_q="", sv_ind=r["indicator_id"], sv_site=r["site"], sv_jump_ind=None)
+
+    f = st.columns([2, 3, 2, 2])
+    q = f[0].text_input("Search", key="sv_q", placeholder="indicator, organisation, site, service")
+    pool = SV.search(data_rows, q)
+    ind_opts = SV.indicator_options(pool) or SV.indicator_options(data_rows)
+    if st.session_state.get("sv_ind") not in ind_opts:
+        st.session_state["sv_ind"] = ind_opts[0]
+    ind = f[1].selectbox(f"Indicator ({len(ind_opts)})", ind_opts, key="sv_ind", format_func=lambda i: labels[i])
+    here = SV.places(data_rows, ind)
+    org_opts = list(dict.fromkeys(here["org"]))
+    if st.session_state.get("sv_org") not in org_opts:
+        st.session_state["sv_org"] = org_opts[0]
+    worst = here.groupby("org", sort=False)["status"].first()
+    org_pick = f[2].selectbox("Organisation", org_opts, key="sv_org",
+                              format_func=lambda o: f"{SV.ICON.get(worst[o], '')} {o}")
+    site_opts = here.loc[here["org"] == org_pick, "site"].tolist()
+    if st.session_state.get("sv_site") not in site_opts:
+        st.session_state["sv_site"] = site_opts[0]
+    site = f[3].selectbox("Site", site_opts, key="sv_site", format_func=lambda s_: s_ or "Whole organisation",
+                          disabled=len(site_opts) == 1)
+    key = here[(here["org"] == org_pick) & (here["site"] == site)].index[0]
     x = data_rows.loc[key]
+
+    def _switcher(label, options, state_key, fmt, on_change, help=None):
+        """Buttons when there are a few choices, a dropdown when there are many."""
+        if len(options) <= 12:
+            st.pills(label, options, key=state_key, format_func=fmt, on_change=on_change, help=help)
+        else:
+            st.selectbox(label, options, index=None, key=state_key, format_func=fmt, on_change=on_change,
+                         placeholder=f"Choose one of {len(options)}…", help=help)
+
+    others = here.drop(index=key)
+    sib = SV.same_service(data_rows, x)
+    sw = st.columns(2)
+    if len(others):
+        with sw[0]:
+            _switcher(f"Same indicator, other organisations or sites ({len(others)})", others.index.tolist(),
+                      "sv_jump_place", lambda i: SV.place_label(data_rows.loc[i]), _jump_place,
+                      "Worst first. ▲ adverse · ● watch · ? unassessed · ✓ within limits")
+    if len(sib):
+        with sw[1]:
+            _switcher(f"Other indicators for {x['service_unit']} ({len(sib)})", sib.index.tolist(), "sv_jump_ind",
+                      lambda i: SV.indicator_label(data_rows.loc[i], labels), _jump_indicator, "Worst first.")
+    st.divider()
     st.markdown(f"### {x['name']}")
     st.markdown(f"**{x['org']}**{' · ' + x['site'] if x['site'] else ''} · {x['domain']} · {x['type']} · {x['service']}")
     c = st.columns(4)
@@ -589,16 +648,18 @@ with tab_detail:
                           (observations["indicator_id"] == x["indicator_id"])].sort_values("period_end")
     cols = st.columns(2)
     nd, ld = x["national_detail"] or {}, x["local_detail"] or {}
-    if x["national_method"] == "funnel_proportion" and "p0" in nd:
-        pool = peers[(peers["indicator_id"] == x["indicator_id"]) & (peers["period_end"] == x["period_end"])]
-        cols[0].plotly_chart(charts.funnel(nd, pool, x["org_code"], x["org"], C), width="stretch")
+    has_funnel = x["national_method"] in ("funnel_proportion", "funnel_rate") and "p0" in nd
+    if has_funnel:
+        pp, k_, n_ = drilldown.national_pool(x, observations, peers, ctx.indicators)
+        cols[0].plotly_chart(charts.funnel(nd, pp, x["org_code"], x["org"], C, target=(k_, n_)), width="stretch")
+        level = (lambda v: f"{v:.1f} per {int(nd['per']):,}") if nd.get("kind") == "rate" else (lambda v: f"{v:.1%}")
         cols[0].caption(
-            f"England {nd['p0']:.1%} across {nd['peers']} providers. Overdispersion: {nd['overdispersion']} "
-            f"(φ = {nd['phi']:.1f}). At this volume the 99.8% limits are {nd['outer'][0]:.1%}–{nd['outer'][1]:.1%}. "
-            "No case-mix adjustment.")
+            f"England {level(nd['p0'])} across {nd['peers']} providers. Overdispersion: {nd['overdispersion']} "
+            f"(φ = {nd['phi']:.1f}). At this volume the 99.8% limits are {level(nd['outer'][0])}–"
+            f"{level(nd['outer'][1])}. No case-mix adjustment.")
     if "values" in ld:
         dates = list(series.dropna(subset=["value"])["period_end"])
-        target = cols[1] if x["national_method"] == "funnel_proportion" else cols[0]
+        target = cols[1] if has_funnel else cols[0]
         target.plotly_chart(charts.control_chart(dates, ld, x["local_method"], C, x["polarity"], x["unit"]),
                             width="stretch")
         target.caption(f"Centre {fmt_value(ld['centre'], x['unit'])}, limits from the first {ld['baseline_points']} points. "
@@ -607,6 +668,11 @@ with tab_detail:
                        "a trend, or two of three points beyond 2σ. The baseline includes seasonal variation.")
     if len(series) > 1 and series["comparator_value"].notna().any():
         cols[1].plotly_chart(charts.trend(series, C, x["unit"]), width="stretch")
+    if len(here) > 1 and here["value"].notna().sum() > 1:
+        st.plotly_chart(charts.comparison_strip(here, key, C, x["unit"], x["polarity"], x["comparator_value"],
+                                                x["comparator_label"] or ""), width="stretch", key="sv_compare")
+        st.caption("Latest value for every local organisation or site with this indicator; this one in colour. "
+                   "Periods can differ where sources publish at different times.")
     with st.expander("Data"):
         st.dataframe(series[["period_label", "value", "numerator", "denominator", "comparator_value",
                              "published_band", "provisional", "note"]], hide_index=True, width="stretch")

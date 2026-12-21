@@ -119,12 +119,12 @@ def comparison_strip(same: pd.DataFrame, me_index, colours: dict, unit: str, pol
                         line=dict(color="white", width=2)),
             hovertemplate="%{y}: %{x:" + fmt + "}<extra></extra>"))
     better = {"lower_is_better": "← better", "higher_is_better": "better →"}.get(polarity, "")
-    fig = _layout(fig, "Compared with " + (comparator_label.lower() if comparator_label else "the comparator")
+    fig = _layout(fig, "Compared with " + (comparator_label if comparator_label else "the comparator")
                   + " and other local sites" if comparator is not None and not pd.isna(comparator)
                   else "Compared with other local organisations or sites", ".0%" if unit == "proportion" else None,
                   colours, better or None, None, max(height, 110 + 28 * len(pts)))
     fig.update_yaxes(gridcolor="rgba(0,0,0,0)", autorange="reversed", automargin=True)
-    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=False)
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=False, tickformat=".0%" if unit == "proportion" else None)
     fig.update_layout(showlegend=False, margin=dict(l=10, r=20, t=50, b=40))
     return fig
 

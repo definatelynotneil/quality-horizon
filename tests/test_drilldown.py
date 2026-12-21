@@ -75,3 +75,19 @@ def test_trend_sort_trust_then_adverse():
     m = pd.Timestamp("2026-10-31")
     c = pd.DataFrame({"service_unit": ["B · x", "A · y", "A · z"], "month": [m] * 3, "adverse": [5, 0, 2], "watch": [0, 3, 0]})
     assert history.order(c, "org_adverse") == ["A · z", "A · y", "B · x"]
+
+
+def test_single_view_pickers():
+    from qhorizon import single_view as SV
+    r = pipeline.run(config.load(as_of="2026-12-04"))
+    rows = r.signals[~r.signals["status"].isin(["missing", "closed"])]
+    opts = SV.indicator_options(rows)
+    assert len(opts) == rows["indicator_id"].nunique()
+    labels = SV.indicator_labels(rows)
+    assert len(set(labels.values())) == len(labels)
+    p = SV.places(rows, "ae_12hr_dta")
+    assert p["org"].nunique() > 1
+    x = p.iloc[0]
+    sib = SV.same_service(rows, x)
+    assert (sib["org_code"] == x["org_code"]).all() and (sib["service"] == x["service"]).all()
+    assert len(SV.search(rows, "trolley")) == len(p)
