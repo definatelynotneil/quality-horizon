@@ -16,8 +16,8 @@ UNIT_SEP = " · "
 
 def add_unit(df: pd.DataFrame) -> pd.DataFrame:
     """A service is one organisation's unit for a service area, e.g. "UHCW · Orthopaedics".
-    The ``service`` column is the area; ``unit`` is the service as people mean it."""
-    return df.assign(unit=df["org"].astype(str) + UNIT_SEP + df["service"].fillna("").astype(str))
+    The ``service`` column is the area; ``service_unit`` is the service as people mean it."""
+    return df.assign(service_unit=df["org"].astype(str) + UNIT_SEP + df["service"].fillna("").astype(str))
 
 
 @dataclass

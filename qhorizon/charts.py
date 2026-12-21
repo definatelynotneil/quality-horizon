@@ -186,7 +186,7 @@ def signal_trend(counts: pd.DataFrame, colours: dict, statuses: list[str], split
     return fig
 
 
-def updates_chart(counts: pd.DataFrame, colours: dict, height: int = 220) -> go.Figure:
+def updates_chart(counts: pd.DataFrame, colours: dict, height: int = 170) -> go.Figure:
     """All results each month: updated vs unchanged since the month before."""
     fig = go.Figure()
     fig.add_trace(go.Bar(x=counts["month"], y=counts["updated"], name="Updated this month",
@@ -197,3 +197,58 @@ def updates_chart(counts: pd.DataFrame, colours: dict, height: int = 220) -> go.
     fig = _layout(fig, "Results with new data each month", None, colours, None, "Results", height)
     fig.update_xaxes(tickformat="%b %y", dtick="M3")
     return fig
+
+
+def _fmt_reading(v, unit) -> str:
+    if v is None or pd.isna(v):
+        return "–"
+    if unit == "proportion":
+        return f"{v:.1%}"
+    if unit == "score":
+        return f"{v:.1f}/10"
+    return f"{v:,.2f}".rstrip("0").rstrip(".")
+
+
+def signal_blocks(rows: pd.DataFrame, months: list, colours: dict, statuses: list[str], split: bool, title: str,
+                  block_px: int = 8) -> tuple[go.Figure, list[list[dict]]]:
+    """One block per indicator signal per month, stacked adverse first. Solid = new data that
+    month; hatched = carried over with no update. ``rows`` is a history slice. Returns the figure
+    and, per trace, the row keys of its points (for click-through)."""
+    base = {"adverse": colours["adverse"], "watch": colours["watch"]}
+    x = rows[rows["status"].isin(statuses)].copy()
+    rank = {s: i for i, s in enumerate(["adverse", "watch"])}
+    x = x.assign(_r=x["status"].map(rank), _u=~x["updated"]).sort_values(["month", "_r", "_u", "name"])
+    x["pos"] = x.groupby("month").cumcount()
+    since = (x.sort_values("month").groupby(["org_code", "site", "indicator_id", "period_end"])["month"]
+             .transform("min"))
+    x["since"] = since
+    fig, keys = go.Figure(), []
+    for status, upd in TREND_TRACES:
+        if status not in statuses:
+            fig.add_trace(go.Bar(x=[], y=[], visible=False))
+            keys.append([])
+            continue
+        t = x[(x["status"] == status) & ((x["updated"] == upd) if split else upd)]
+        hatched = split and not upd
+        where = t["org"] + t["site"].map(lambda s: f" · {s}" if s else "") + " · " + t["service"]
+        what = [f"{'New data' if u else 'Carried over since ' + format(sn, '%b %Y')}"
+                for u, sn in zip(t["updated"], t["since"])]
+        text = [f"<b>{n}</b><br>{w}<br>{status.capitalize()} at {m:%b %Y} · {d}<br>Latest: {_fmt_reading(v, un)} "
+                f"({pl})<br>{wh}<br><i>Click for the single indicator view</i>"
+                for n, w, m, d, v, un, pl, wh in zip(t["name"], where, t["month"], t["domain"], t["value"],
+                                                     t["unit"], t["period_label"], what)]
+        fig.add_trace(go.Bar(
+            x=t["month"], y=[0.86] * len(t), base=t["pos"] + 0.07, width=20 * 24 * 3600 * 1000,
+            marker=dict(color=_fade(base[status], 0.18) if hatched else base[status],
+                        line=dict(color=base[status], width=1),
+                        pattern=dict(shape="/", fgcolor=base[status], size=4, solidity=0.35) if hatched else None),
+            hovertext=text, hovertemplate="%{hovertext}<extra></extra>", name=status))
+        keys.append(t[["org_code", "site", "indicator_id"]].to_dict("records"))
+    top = max(1, int(x["pos"].max()) + 1 if len(x) else 1)
+    fig = _layout(fig, title, None, colours, None, None, 70 + block_px * top + 30)
+    fig.update_layout(barmode="overlay", showlegend=False, margin=dict(l=20, r=10, t=48, b=26),
+                      clickmode="event+select")
+    fig.update_xaxes(tickformat="%b %y", dtick="M3", range=[months[0] - pd.Timedelta(days=20),
+                                                             months[-1] + pd.Timedelta(days=20)])
+    fig.update_yaxes(visible=False, range=[0, top], fixedrange=True)
+    return fig, keys

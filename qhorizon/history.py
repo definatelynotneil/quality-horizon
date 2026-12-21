@@ -24,8 +24,8 @@ import pandas as pd
 from qhorizon.pipeline import add_unit
 from qhorizon.signals import engine
 
-KEEP = ["org_code", "org", "icb", "unit", "site", "indicator_id", "name", "domain", "type", "service", "status",
-        "national_state", "local_state", "period_end", "stale"]
+KEEP = ["org_code", "org", "icb", "service_unit", "site", "indicator_id", "name", "domain", "type", "service", "status",
+        "national_state", "local_state", "period_end", "period_label", "value", "unit", "stale"]
 DATA_STATUSES = ["adverse", "watch", "unassessed", "ok"]
 
 
@@ -33,7 +33,7 @@ def fingerprint(observations: pd.DataFrame, settings: dict | None = None) -> dic
     """Identifies the data and signal settings a saved history was built from."""
     rules = json.dumps({k: (settings or {}).get(k) for k in ("signals", "published_bands")}, sort_keys=True,
                        default=str)
-    return {"rows": int(len(observations)), "latest": str(pd.to_datetime(observations["period_end"]).max().date()),
+    return {"version": 2, "rows": int(len(observations)), "latest": str(pd.to_datetime(observations["period_end"]).max().date()),
             "indicators": int(observations["indicator_id"].nunique()),
             "rules": hashlib.sha1(rules.encode()).hexdigest()[:12]}
 
@@ -86,7 +86,7 @@ def load(folder: Path, fp: dict, months: int) -> pd.DataFrame | None:
     h = pd.read_csv(folder / "signal_history.csv.gz", parse_dates=["month", "period_end"],
                     keep_default_na=False, na_values=[""])
     h["site"] = h["site"].fillna("")
-    if "unit" not in h:
+    if "service_unit" not in h:
         h = add_unit(h)
     h["prev_status"] = h["prev_status"].fillna("")
     for c in ("updated", "stale"):
@@ -94,7 +94,7 @@ def load(folder: Path, fp: dict, months: int) -> pd.DataFrame | None:
     return h
 
 
-def monthly_counts(h: pd.DataFrame, by: str = "unit") -> pd.DataFrame:
+def monthly_counts(h: pd.DataFrame, by: str = "service_unit") -> pd.DataFrame:
     """Per ``by`` value and month: counts by status split into updated and unchanged."""
     g = h.assign(n=1, kind=h["status"] + "_" + h["updated"].map({True: "updated", False: "unchanged"}))
     out = g.pivot_table(index=[by, "month"], columns="kind", values="n", aggfunc="sum", fill_value=0)
@@ -126,7 +126,7 @@ SORTS = {"org_adverse": "Trust, then most adverse now", "adverse_now": "Most adv
          "rise": "Biggest rise over the last 3 months", "name": "Name A–Z"}
 
 
-def order(counts: pd.DataFrame, how: str, by: str = "unit") -> list:
+def order(counts: pd.DataFrame, how: str, by: str = "service_unit") -> list:
     last = counts["month"].max()
     now = counts[counts["month"] == last].set_index(by)
     names = sorted(counts[by].unique())
@@ -135,7 +135,7 @@ def order(counts: pd.DataFrame, how: str, by: str = "unit") -> list:
     if how == "org_adverse":
         adv = now["adverse"].reindex(names).fillna(0)
         wat = now["watch"].reindex(names).fillna(0)
-        trust = (lambda n: n.partition(" · ")[0]) if by == "unit" else (lambda n: n)
+        trust = (lambda n: n.partition(" · ")[0]) if by == "service_unit" else (lambda n: n)
         return sorted(names, key=lambda n: (trust(n), -adv[n], -wat[n], n))
     if how == "rise":
         back = counts[counts["month"] == sorted(counts["month"].unique())[-4]].set_index(by) \

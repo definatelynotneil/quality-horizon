@@ -81,7 +81,7 @@ if not show_missing:
 if not show_closed:
     view = view[view["status"] != "closed"]
 # "Service" rows are services as units within an organisation (e.g. UHCW · Orthopaedics).
-row_col = {"Organisation": "org", "ICB": "icb", "Service": "unit"}[rows_by]
+row_col = {"Organisation": "org", "ICB": "icb", "Service": "service_unit"}[rows_by]
 
 st.title(S["title"])
 st.caption(S["area_name"])
@@ -225,20 +225,17 @@ def signal_history(months: int):
     return h
 
 
-def _open_in_charts(chart_key: str, org: str | None, area: str | None, domains: list[str]):
-    """Click on a Signal trends column: open Indicator charts for that service (or organisation)
-    and the status clicked."""
+def _open_detail(chart_key: str, keys: list[list[dict]]):
+    """Click on a Signal trends block: open that indicator in the single indicator view."""
     pts = st.session_state[chart_key].selection.get("points", [])
-    status = charts.TREND_TRACES[pts[0].get("curve_number", 0)][0] if pts else None
-    defaults = {"dd_type": [], "dd_raised": [], "dd_chart": [], "dd_stale": "include",
-                "dd_q": "", "dd_sort": drilldown.DEFAULT_SORT, "dd_n": 25}
-    for k, v in defaults.items():
-        st.session_state[k] = v
-    st.session_state["dd_org"] = [org] if org else []
-    st.session_state["dd_service"] = [area] if area else []
-    st.session_state["dd_domain"] = list(domains)
-    st.session_state["dd_status"] = [status] if status else list(drilldown.DEFAULT_STATUSES)
-    st.session_state["tab"] = CHARTS_TAB
+    if not pts:
+        return
+    k = keys[pts[0].get("curve_number", 0)][pts[0].get("point_index", 0)]
+    hit = signals[(signals["org_code"] == k["org_code"]) & (signals["site"] == k["site"]) &
+                  (signals["indicator_id"] == k["indicator_id"])]
+    if len(hit):
+        st.session_state["detail_key"] = hit.index[0]
+        st.session_state["tab"] = DETAIL_TAB
 
 
 with tab_trends:
@@ -246,8 +243,8 @@ with tab_trends:
     st.subheader("How have signals changed?")
     st.caption("One chart per organisation; switch to Service to see each unit within an organisation (e.g. "
                "UHCW · Orthopaedics). Each column is what the dashboard would have shown at that month end, using only data "
-               "whose period had ended by then. **Click a column** to open that service's indicators in Indicator "
-               "charts.")
+               "whose period had ended by then. Each block is one indicator signal: hover for the reading, **click a "
+               "block** to open that indicator in the single indicator view.")
     hist = signal_history(int(H.get("months", 24)))
     hv = hist[hist["org"].isin(orgs)]
     if service != "All":
@@ -282,7 +279,7 @@ with tab_trends:
     if not len(hv):
         st.info("No results for these filters.")
     else:
-        by = "unit" if level == "Service" else "org"
+        by = "service_unit" if level == "Service" else "org"
         counts = history.monthly_counts(hv, by=by)
         allc = history.monthly_counts(hv.assign(all="All"), by="all")
         last = hv["month"].max()
@@ -301,25 +298,26 @@ with tab_trends:
         st.markdown(charts.trend_legend_html(C, tr_status, split), unsafe_allow_html=True)
 
         names = history.order(counts, tr_sort, by=by)
+        month_list = sorted(hv["month"].unique())
         cols = None
         for i, name in enumerate(names):
             if i % per_row == 0:
                 cols = st.columns(per_row)
             c = counts[counts[by] == name]
             cn = c.iloc[-1]
-            org, _, area = name.partition(" · ") if by == "unit" else (name, "", "")
+            org, _, area = name.partition(" · ") if by == "service_unit" else (name, "", "")
             title = f"{name}<br><sup>{int(cn['adverse'])} adverse, {int(cn['watch'])} watch now · " \
                     f"{int(cn['updated'])} of {int(cn['results'])} results updated in {last:%b %Y}</sup>"
             key = f"tr_chart_{name}"
+            fig, keys = charts.signal_blocks(hv[hv[by] == name], month_list, C, tr_status, split, title)
             with cols[i % per_row]:
-                st.plotly_chart(charts.signal_trend(c, C, tr_status, split, title, height=250), width="stretch",
-                                key=key, on_select=partial(_open_in_charts, key, org, area or None, tr_dom),
+                st.plotly_chart(fig, width="stretch", key=key, on_select=partial(_open_detail, key, keys),
                                 selection_mode="points")
                 f = {"org": [org]} | ({"service": [area]} if area else {}) | ({"domain": tr_dom} if tr_dom else {})
                 href = drilldown.link(KEEP, CHARTS_TAB, f)
                 st.markdown(f'<div style="font-size:.8rem;margin:-.8rem 0 .6rem">'
-                            f'<a href="{html.escape(href)}" target="_self">Open in {CHARTS_TAB}</a></div>',
-                            unsafe_allow_html=True)
+                            f'<a href="{html.escape(href)}" target="_self">Open all of {html.escape(name)} in '
+                            f'{CHARTS_TAB}</a></div>', unsafe_allow_html=True)
         st.plotly_chart(charts.updates_chart(allc, C), width="stretch", key="tr_updates")
         st.caption("Dark: results whose latest period changed since the month before. Grey: the same result carried "
                    "forward. Monthly sources (A&E, cancer, RTT, diagnostics, HCAI) update most months; annual "

@@ -32,11 +32,11 @@ service across organisations (Orthopaedics, Emergency care, Trust-wide, ...).
 | Months | 24 | 12 or 24 |
 | Per row | 1 | 1 to 4 |
 
-**What a click sets in Indicator charts.** Organisation and Service area = the chart's service
-(or just the organisation, for organisation charts). Domain = this tab's Domain filter. Status =
-the status of the column clicked (Adverse or Watch); the link under a chart keeps the default
-statuses. Everything else returns to its default: sort Adverse first then domain, first 25.
-Indicator charts shows the latest month, whichever month was clicked.
+**Blocks and clicks.** Each block is one indicator signal in that month, stacked adverse first.
+Hover a block for the indicator, where it is, the latest reading and whether it had new data or was
+carried over (and since when). Clicking a block opens that indicator in the single indicator view.
+The link under each chart opens all of that organisation's (or service's) indicators in Indicator
+charts, with this tab's Domain filter and everything else at its default.
 
 **Keeping it up to date.** The past months are saved in `data/derived/history/`. Run
 `python scripts/build_signal_history.py` after loading new data. If the saved copy does not match
