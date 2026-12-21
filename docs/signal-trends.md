@@ -30,7 +30,7 @@ service across organisations (Orthopaedics, Emergency care, Trust-wide, ...).
 | Hatch carry-overs | On | off shows plain totals |
 | Sort | Trust, then most adverse now | Most adverse now; Most adverse + watch now; Biggest rise over the last 3 months; Name A–Z |
 | Months | 24 | 12 or 24 |
-| Per row | 3 | 1 to 4 |
+| Per row | 1 | 1 to 4 |
 
 **What a click sets in Indicator charts.** Organisation and Service area = the chart's service
 (or just the organisation, for organisation charts). Domain = this tab's Domain filter. Status =

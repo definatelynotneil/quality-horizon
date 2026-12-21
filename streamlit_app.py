@@ -270,7 +270,7 @@ with tab_trends:
                                key="tr_sort", bind="query-params")
     months = tc2[3].selectbox("Months", [12, 24], index=1 if int(H.get("months", 24)) >= 24 else 0,
                               key="tr_months", bind="query-params")
-    per_row = tc2[4].selectbox("Per row", [1, 2, 3, 4], index=2, key="tr_cols", bind="query-params")
+    per_row = tc2[4].selectbox("Per row", [1, 2, 3, 4], index=0, key="tr_cols", bind="query-params")
     if len(hv):
         hv = hv[hv["month"] >= sorted(hv["month"].unique())[-months]]
     if tr_org:
