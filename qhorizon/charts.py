@@ -91,3 +91,39 @@ def trend(series: pd.DataFrame, colours: dict, unit: str, height: int = 340) -> 
     fig.add_trace(go.Scatter(x=series["period_end"], y=series["value"], mode="lines+markers", name="Organisation",
                              line=dict(color=colours["heading"], width=2), marker=dict(size=8)))
     return _layout(fig, "Trend", yfmt, colours, height=height)
+
+
+def comparison_strip(same: pd.DataFrame, me_index, colours: dict, unit: str, polarity: str,
+                     comparator: float | None = None, comparator_label: str = "", height: int = 200) -> go.Figure:
+    """One published value per organisation or site: this one against the comparator and the
+    other local organisations or sites with the same indicator. ``same`` is signal rows."""
+    fmt = ".1%" if unit == "proportion" else ".2f"
+    status_col = {"adverse": colours["adverse"], "watch": colours["watch"], "ok": colours["favourable"]}
+    pts = same.dropna(subset=["value"]).copy()
+    pts["label"] = pts["org"] + pts["site"].map(lambda s: f" · {s}" if s else "")
+    fig = go.Figure()
+    if comparator is not None and not pd.isna(comparator):
+        fig.add_vline(x=comparator, line=dict(color=INK, width=1.5), annotation_text=comparator_label or "Comparator",
+                      annotation_position="top", annotation_font_color=MUTED)
+    others = pts[pts.index != me_index]
+    if len(others):
+        fig.add_trace(go.Scatter(
+            x=others["value"], y=others["label"], mode="markers", name="Other local organisations or sites",
+            marker=dict(size=11, color="#B9B9B9", line=dict(color="white", width=1)),
+            hovertemplate="%{y}: %{x:" + fmt + "}<extra></extra>"))
+    me = pts[pts.index == me_index]
+    if len(me):
+        fig.add_trace(go.Scatter(
+            x=me["value"], y=me["label"], mode="markers", name="This one",
+            marker=dict(size=15, color=status_col.get(me["status"].iloc[0], colours["primary"]),
+                        line=dict(color="white", width=2)),
+            hovertemplate="%{y}: %{x:" + fmt + "}<extra></extra>"))
+    better = {"lower_is_better": "← better", "higher_is_better": "better →"}.get(polarity, "")
+    fig = _layout(fig, "Compared with " + (comparator_label.lower() if comparator_label else "the comparator")
+                  + " and other local sites" if comparator is not None and not pd.isna(comparator)
+                  else "Compared with other local organisations or sites", ".0%" if unit == "proportion" else None,
+                  colours, better or None, None, max(height, 110 + 28 * len(pts)))
+    fig.update_yaxes(gridcolor="rgba(0,0,0,0)", autorange="reversed", automargin=True)
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=False)
+    fig.update_layout(showlegend=False, margin=dict(l=10, r=20, t=50, b=40))
+    return fig

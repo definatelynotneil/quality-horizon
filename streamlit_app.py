@@ -284,12 +284,28 @@ with tab_charts:
                                       title="National position: funnel against England"))
         if x["chart"] != "spc" and len(series) > 1:
             figs.append(charts.trend(series, C, x["unit"], height=260))
+        if not figs:
+            # A single published value: compare it with the published comparator and with the same
+            # indicator elsewhere in the area, which is all the public snapshot holds.
+            same = signals[(signals["indicator_id"] == x["indicator_id"]) & signals["status"].isin(D.CHARTED)]
+            if same["value"].notna().any():
+                figs.append(charts.comparison_strip(same, idx, C, x["unit"], x["polarity"], x["comparator_value"],
+                                                    x["comparator_label"] or ""))
         if figs:
             cols = st.columns(2)
             for i, fig in enumerate(figs[:2]):
                 cols[i].plotly_chart(fig, width="stretch", key=f"dd_{idx}_{i}")
+            if x["chart"] == "none":
+                den = series["denominator"].iloc[-1] if len(series) else None
+                extra = [f"{den:,.0f} records analysed" if den is not None and pd.notna(den) else "",
+                         f"[source]({x['source_url']})" if x.get("source_url") else ""]
+                cols[1].caption("Single published value, so no SPC or funnel. The dot plot shows this result against "
+                                + ("the published comparator and " if pd.notna(x["comparator_value"]) else "")
+                                + "the same indicator at other local organisations or sites. "
+                                + " · ".join(e for e in extra if e))
         else:
-            st.caption("Single published value, so there is no chart; the status comes from the judgement above.")
+            st.caption("Single published value with nothing to compare it with; the status comes from the "
+                       "judgement above.")
 
     if len(no_data):
         with st.expander(f"○ {len(no_data)} expected measures with no data in this selection"):
