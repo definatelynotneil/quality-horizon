@@ -1,6 +1,6 @@
-"""Indicator charts: the click-through from Overview v2 to one chart per indicator.
+"""Indicator charts: the click-through from Overview to one chart per indicator.
 
-A click on an Overview v2 cell (or row label) opens this view with default filters for
+A click on an Overview cell (or row label) opens this view with default filters for
 that cell. Everything here is plain pandas so it can be tested without Streamlit; the
 widgets live in streamlit_app.py and are bound to URL query parameters (``dd_*``), so a
 click-through is just a link and any filtered view can be shared as a URL.
@@ -22,7 +22,7 @@ STATUS_LABEL = {"adverse": "Adverse", "watch": "Watch", "unassessed": "Unassesse
 STATUS_ICON = {"adverse": "▲", "watch": "●", "ok": "✓", "unassessed": "?", "missing": "○", "closed": "⊘",
                "context": "·"}
 CHARTED = ["adverse", "watch", "unassessed", "ok", "context"]   # statuses that have data to chart
-DEFAULT_STATUSES = ["adverse", "watch", "unassessed", "ok"]     # what an Overview v2 cell counts, minus missing
+DEFAULT_STATUSES = ["adverse", "watch", "unassessed", "ok"]     # what an Overview cell counts, minus missing
 
 SORTS = {
     "status_domain": "Adverse first, then domain",
@@ -39,7 +39,7 @@ RAISED_BY = {"national": "National position", "local": "Local change (SPC)", "no
 STALE = {"include": "Include", "hide": "Hide", "only": "Only out of date"}
 LIMITS = [10, 25, 50, 100, 0]   # 0 = all
 
-# URL keys for each drill-down filter. The Overview v2 link sets only the first four,
+# URL keys for each drill-down filter. The Overview link sets only the first four,
 # so everything else falls back to its default.
 KEYS = {"org": "dd_org", "service": "dd_service", "domain": "dd_domain", "type": "dd_type",
         "status": "dd_status", "raised_by": "dd_raised", "chart": "dd_chart", "stale": "dd_stale",
@@ -128,7 +128,7 @@ def group_label(row, how: str) -> str:
 
 def cell_filters(row_col: str, row_value, domain: str | None, type_: str | None,
                  organisations: pd.DataFrame | None = None, sidebar_service: str = "All") -> dict:
-    """Default drill-down filters for one Overview v2 cell (domain/type None = whole row)."""
+    """Default drill-down filters for one Overview cell (domain/type None = whole row)."""
     f: dict[str, list] = {}
     if row_col == "org":
         f["org"] = [row_value]

@@ -1,4 +1,4 @@
-**What a click in Overview v2 sets.** A click on a cell sets four filters and leaves every other
+**What a click in Overview sets.** A click on a cell sets four filters and leaves every other
 filter at its default. A click on a row name sets only the row filter. The sidebar stays as it was.
 
 | You click | Organisation | Service | Domain | Donabedian type |

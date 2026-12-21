@@ -1,8 +1,8 @@
-"""Overview v2: the quality matrix as small multiples, one tiny column chart per cell.
+"""Overview: the quality matrix as small multiples, one tiny column chart per cell.
 
 Colour is the only legend. Columns always appear in the same order (adverse, watch,
 within limits, unassessed, missing), so position backs up colour. Cell backgrounds use
-the same tints as Overview v1, set by the worst status in the cell.
+the same tints as the archived table overview, set by the worst status in the cell.
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def legend_html(colours: dict, include_closed: bool = False) -> str:
 
 def matrix_html(counts: pd.DataFrame, row_col: str, rows: list, domains: list[str], types: list[str],
                 colours: dict, tint: dict, include_closed: bool = False, href=None) -> str:
-    """``counts`` is a ``summary.grid`` frame; ``tint`` maps worst status to cell background (as Overview v1).
+    """``counts`` is a ``summary.grid`` frame; ``tint`` maps worst status to cell background (as the archived table overview).
 
     ``href(row_value, domain, type)`` (optional) makes each cell and row label a link; domain and
     type are None for the row label. Used for the click-through to Indicator charts."""
@@ -84,7 +84,7 @@ def matrix_html(counts: pd.DataFrame, row_col: str, rows: list, domains: list[st
 
 
 def css(colours: dict) -> str:
-    """Overview v1 marks cells with nothing assessed with a dashed plum border; do the same here."""
+    """The archived table overview marks cells with nothing assessed with a dashed plum border; do the same here."""
     return CSS + f"table.sm td.gap{{outline:1px dashed {colours['primary']};outline-offset:-1px}}"
 
 

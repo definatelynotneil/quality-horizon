@@ -41,3 +41,11 @@ def test_filters_match_overview_cell_counts():
 def test_no_provider_totals_in_peers():
     r = pipeline.run(config.load(as_of="2026-12-04"))
     assert not r.peers["org_code"].astype(str).str.upper().eq("TOTAL").any()
+
+
+def test_data_dictionary_covers_catalogue_and_indicators():
+    from qhorizon import dictionary
+    r = pipeline.run(config.load(as_of="2026-12-04"))
+    d = dictionary.build(r.ctx.catalogue, r.ctx.indicators, r.signals)
+    assert set(d["Catalogue ID"]) == set(r.ctx.catalogue["id"]) | set(r.ctx.indicators["catalogue_id"])
+    assert (d["Indicator loaded"] != "").sum() == len(r.ctx.indicators)
