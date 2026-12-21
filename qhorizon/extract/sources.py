@@ -48,6 +48,8 @@ def ae_monthly(folder: Path) -> pd.DataFrame:
         admissions = sum(num[c] for c in adm)
         type1 = num[next(c for c in att if c.endswith("Type 1") and "Booked" not in c)]
         for i, code in enumerate(df["Org Code"].str.strip()):
+            if code.upper() == "TOTAL":   # England total row, not a provider
+                continue
             base = dict(org_code=code, org_name=str(df["Org name"].iloc[i]).strip(), **monthly(period),
                         peer_group="type1" if type1[i] > 0 else "no_type1",
                         source="NHS England A&E attendances and emergency admissions", source_file=f.name)

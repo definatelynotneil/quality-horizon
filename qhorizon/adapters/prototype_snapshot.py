@@ -140,6 +140,14 @@ def load(ctx) -> dict:
                              "note": ""})
         else:
             start, end = parse_period(rec["period"])
+            # NJR rows carry the national ratio and the record count only in the description.
+            desc = rec.get("description", "") or ""
+            m = re.search(r"National ratio\s+(\d+(?:\.\d+)?)", desc)
+            if comp is None and m:
+                comp, comp_label = float(m[1]), "National"
+            m = re.search(r"Records analysed:\s*([\d,]+)", desc)
+            if m:
+                common = {**common, "denominator": float(m[1].replace(",", ""))}
             rows.append({**common, "period_start": start, "period_end": end, "period_label": rec["period"],
                          "value": value, "comparator_value": comp, "comparator_label": comp_label,
                          "note": note or rec.get("description", "")})

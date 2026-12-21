@@ -5,11 +5,13 @@ Run locally with:  streamlit run streamlit_app.py
 from __future__ import annotations
 
 import html
+from functools import partial
+from urllib.parse import urlencode
 
 import pandas as pd
 import streamlit as st
 
-from qhorizon import breadth, breadth_view, charts, config, pipeline, small_multiples, summary
+from qhorizon import breadth, breadth_view, charts, config, dictionary, drilldown, history, pipeline, small_multiples, summary
 from qhorizon.signals.engine import COMBINE_NOTE
 
 st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide")
@@ -47,18 +49,27 @@ st.markdown(
 )
 
 # --------------------------------------------------------------------------- sidebar
+# Sidebar widgets are bound to URL query parameters so a click-through link (or a shared URL)
+# keeps the same sidebar settings.
+def _icb_changed():
+    pool = ctx.organisations if st.session_state["icb"] == "All" else \
+        ctx.organisations[ctx.organisations["icb_name"] == st.session_state["icb"]]
+    st.session_state["orgs"] = pool["short_name"].tolist()
+
+
 with st.sidebar:
     st.header("Filters")
     icbs = ["All"] + sorted(ctx.organisations["icb_name"].unique())
-    icb = st.selectbox("ICB", icbs)
+    icb = st.selectbox("ICB", icbs, key="icb", bind="query-params", on_change=_icb_changed)
     org_pool = ctx.organisations if icb == "All" else ctx.organisations[ctx.organisations["icb_name"] == icb]
-    orgs = st.multiselect("Organisations", org_pool["short_name"].tolist(), default=org_pool["short_name"].tolist())
+    orgs = st.multiselect("Organisations", org_pool["short_name"].tolist(), default=org_pool["short_name"].tolist(),
+                          key="orgs", bind="query-params")
     services = ["All"] + sorted(signals.loc[~signals["status"].isin(["missing", "closed"]), "service"].dropna().unique())
-    service = st.selectbox("Service", services,
-                           help="Missing measures come from the catalogue and are shown only when Service is All.")
-    rows_by = st.radio("Rows", ["Organisation", "ICB", "Service"], horizontal=True)
-    show_missing = st.toggle("Count missing measures", value=True)
-    show_closed = st.toggle("Show closed-data measures", value=False,
+    service = st.selectbox("Service area", services, key="service", bind="query-params",
+                           help="A kind of service, across organisations (e.g. Orthopaedics). Missing measures come from the catalogue and are shown only when Service is All.")
+    rows_by = st.radio("Rows", ["Organisation", "ICB", "Service"], horizontal=True, key="rows", bind="query-params")
+    show_missing = st.toggle("Count missing measures", value=True, key="missing", bind="query-params")
+    show_closed = st.toggle("Show closed-data measures", value=False, key="closed", bind="query-params",
                             help="Measures that exist in closed datasets (e.g. Model NHS), out of scope for the public prototype.")
     st.caption(f"Out-of-date checks are measured from {ctx.as_of:%d %b %Y}.")
 
@@ -69,15 +80,24 @@ if not show_missing:
     view = view[view["status"] != "missing"]
 if not show_closed:
     view = view[view["status"] != "closed"]
-row_col = {"Organisation": "org", "ICB": "icb", "Service": "service"}[rows_by]
+# "Service" rows are services as units within an organisation (e.g. UHCW · Orthopaedics).
+row_col = {"Organisation": "org", "ICB": "icb", "Service": "service_unit"}[rows_by]
 
 st.title(S["title"])
 st.caption(S["area_name"])
 for w in warnings:
     st.warning(w)
 
-tab_overview, tab_overview2, tab_families, tab_breadth, tab_detail, tab_coverage, tab_method = st.tabs(
-    ["Overview", "Overview v2", "Families", "Signal breadth", "Indicator detail", "Coverage", "Method"])
+OVERVIEW_TAB, CHARTS_TAB, DETAIL_TAB = "Overview", "Indicator charts", "Single indicator view"
+tab_overview, tab_trends, tab_charts, tab_detail, tab_dictionary, tab_method, tab_experiments = st.tabs(
+    [OVERVIEW_TAB, "Signal trends", CHARTS_TAB, DETAIL_TAB, "Data dictionary", "Method", "Experiments"],
+    key="tab", bind="query-params")
+with tab_experiments:
+    st.caption("Earlier and experimental views, kept for comparison. They use the same sidebar filters.")
+    tab_archive, tab_families, tab_breadth = st.tabs(["Overview (archive)", "Families", "Signal breadth"],
+                                                     key="exp", bind="query-params")
+# Sidebar query parameters to carry through every in-app link.
+KEEP = [(k, v) for k in st.query_params for v in st.query_params.get_all(k)]
 
 
 def fmt_value(v, unit):
@@ -90,8 +110,8 @@ def fmt_value(v, unit):
     return f"{v:,.2f}".rstrip("0").rstrip(".")
 
 
-# --------------------------------------------------------------------------- overview
-with tab_overview:
+# --------------------------------------------------------------------------- overview (archive): the first table version
+with tab_archive:
     scored = view[view["status"].isin(["adverse", "watch", "ok", "unassessed"])]
     fams = summary.families(view, ctx.catalogue, S.get("headline_exclude_families", []))
     m = st.columns(5)
@@ -156,28 +176,271 @@ with tab_overview:
         "Domain": table["domain"], "Type": table["type"], "Out of date": table["stale"].map({True: "◷", False: ""}),
         "Source": table["source"],
     })
-    st.caption(f"{len(shown)} rows. Select a row to open it in Indicator detail.")
+    st.caption(f"{len(shown)} rows. Select a row to open it in Single indicator view.")
     ev = st.dataframe(shown, hide_index=True, width="stretch", on_select="rerun",
                       selection_mode="single-row", key="explore")
     if ev and ev.selection.rows:
         st.session_state["detail_key"] = table.index[ev.selection.rows[0]]
-        st.info("Opened in the **Indicator detail** tab.")
+        st.info("Opened in the **Single indicator view** tab.")
 
-# --------------------------------------------------------------------------- overview v2
-with tab_overview2:
+# --------------------------------------------------------------------------- overview: small multiples matrix
+with tab_overview:
     st.markdown(f"<style>{small_multiples.css(C)}</style>", unsafe_allow_html=True)
     st.subheader("Quality matrix at a glance")
     st.caption("Each cell is one row × domain × Donabedian type. Columns count indicator results by status on one "
-               "scale shared by every cell, so heights compare across the whole grid. The cell background uses the "
-               "same tint as Overview, set by the worst status in the cell. Hover a cell for its counts.")
+               "scale shared by every cell, so heights compare across the whole grid. The cell background is "
+               "tinted by the worst status in the cell. Hover a cell for its counts. "
+               f"**Click a cell** to see its indicators as charts in the {CHARTS_TAB} tab; click a row name to see "
+               "the whole row.")
     st.markdown(small_multiples.legend_html(C, show_closed), unsafe_allow_html=True)
     g2 = summary.grid(view, row_col, S["domains"], S["types"])
+
+    def cell_href(rv, d, t):
+        return drilldown.link(KEEP, CHARTS_TAB, drilldown.cell_filters(
+            row_col, rv, d, t, ctx.organisations, service))
+
     st.markdown(small_multiples.matrix_html(g2, row_col, sorted(view[row_col].dropna().unique()), S["domains"],
-                                            S["types"], C, TINT, show_closed), unsafe_allow_html=True)
+                                            S["types"], C, TINT, show_closed, href=cell_href),
+                unsafe_allow_html=True)
     st.caption("Unassessed: data is loaded but no statistical test could be applied (for example too few time points "
                "or no comparator). Missing: a public catalogue measure expected for this kind of organisation with no "
                "data loaded. A dashed plum border marks a cell with nothing assessed. Switch off \"Count missing "
                "measures\" in the sidebar to see only results with data loaded, which also rescales the columns.")
+
+# --------------------------------------------------------------------------- signal trends
+@st.cache_data(show_spinner=False)
+def signal_history(months: int):
+    folder = ctx.root / S.get("history", {}).get("dir", "data/derived/history")
+    fp = history.fingerprint(observations, S)
+    h = history.load(folder, fp, months)
+    if h is None:
+        bar = st.progress(0.0, "Rebuilding past months' signals (about 40 seconds; run "
+                               "scripts/build_signal_history.py to save this)…")
+        h = history.build(ctx, observations, peers, months, progress=lambda f: bar.progress(f))
+        bar.empty()
+        try:
+            history.save(h, folder, fp)
+        except OSError:
+            pass
+    return h
+
+
+def _open_detail(chart_key: str, keys: list[list[dict]]):
+    """Click on a Signal trends block: open that indicator in the single indicator view."""
+    pts = st.session_state[chart_key].selection.get("points", [])
+    if not pts:
+        return
+    k = keys[pts[0].get("curve_number", 0)][pts[0].get("point_index", 0)]
+    hit = signals[(signals["org_code"] == k["org_code"]) & (signals["site"] == k["site"]) &
+                  (signals["indicator_id"] == k["indicator_id"])]
+    if len(hit):
+        st.session_state["detail_key"] = hit.index[0]
+        st.session_state["tab"] = DETAIL_TAB
+
+
+with tab_trends:
+    H = S.get("history", {})
+    st.subheader("How have signals changed?")
+    st.caption("One chart per organisation; switch to Service to see each unit within an organisation (e.g. "
+               "UHCW · Orthopaedics). Each column is what the dashboard would have shown at that month end, using only data "
+               "whose period had ended by then. Each block is one indicator signal: hover for the reading, **click a "
+               "block** to open that indicator in the single indicator view.")
+    hist = signal_history(int(H.get("months", 24)))
+    hv = hist[hist["org"].isin(orgs)]
+    if service != "All":
+        hv = hv[hv["service"] == service]
+    tc = st.columns([1.3, 2, 2, 2])
+    level = tc[0].radio("One chart per", ["Organisation", "Service"], key="tr_level", bind="query-params",
+                        help="Service = organisation · service area, e.g. UHCW · Orthopaedics.")
+    tr_org = tc[1].multiselect("Organisation", sorted(hv["org"].unique()), key="tr_org", bind="query-params",
+                               placeholder="All", help="Pick one organisation to see each of its services.")
+    tr_area = tc[2].multiselect("Service area", sorted(hv["service"].dropna().unique()), key="tr_service",
+                                bind="query-params", placeholder="All")
+    tr_dom = tc[3].multiselect("Domain", [d for d in S["domains"] if d in set(hv["domain"])], key="tr_domain",
+                               bind="query-params", placeholder="All")
+    tc2 = st.columns([1.6, 1.2, 2, 1, 1])
+    tr_status = tc2[0].multiselect("Signals", ["adverse", "watch"], default=["adverse", "watch"], key="tr_status",
+                                   bind="query-params", format_func=lambda k: drilldown.STATUS_LABEL[k])
+    split = tc2[1].toggle("Hatch carry-overs", value=True, key="tr_split", bind="query-params",
+                          help="Hatched = signal carried over from an earlier month with no new data.")
+    tr_sort = tc2[2].selectbox("Sort", list(history.SORTS), format_func=lambda k: history.SORTS[k],
+                               key="tr_sort", bind="query-params")
+    months = tc2[3].selectbox("Months", [12, 24], index=1 if int(H.get("months", 24)) >= 24 else 0,
+                              key="tr_months", bind="query-params")
+    per_row = tc2[4].selectbox("Per row", [1, 2, 3, 4], index=0, key="tr_cols", bind="query-params")
+    if len(hv):
+        hv = hv[hv["month"] >= sorted(hv["month"].unique())[-months]]
+    if tr_org:
+        hv = hv[hv["org"].isin(tr_org)]
+    if tr_area:
+        hv = hv[hv["service"].isin(tr_area)]
+    if tr_dom:
+        hv = hv[hv["domain"].isin(tr_dom)]
+    if not len(hv):
+        st.info("No results for these filters.")
+    else:
+        by = "service_unit" if level == "Service" else "org"
+        counts = history.monthly_counts(hv, by=by)
+        allc = history.monthly_counts(hv.assign(all="All"), by="all")
+        last = hv["month"].max()
+        t = history.transitions(hv, last)
+        m = st.columns(4)
+        now = allc.iloc[-1]
+        m[0].metric(f"Adverse at {last:%b %Y}", int(now["adverse"]),
+                    delta=int(now["adverse"] - allc.iloc[-2]["adverse"]) if len(allc) > 1 else None,
+                    delta_color="inverse", help="Change from the month before.")
+        m[1].metric(f"Watch at {last:%b %Y}", int(now["watch"]),
+                    delta=int(now["watch"] - allc.iloc[-2]["watch"]) if len(allc) > 1 else None, delta_color="inverse")
+        m[2].metric("New / continuing / resolved", f"{t['new']} / {t['continuing']} / {t['resolved']}",
+                    help="Adverse or watch signals this month that were not signals last month (new), were "
+                         "(continuing), or signals last month that are not now (resolved).")
+        m[3].metric("Results with new data this month", f"{int(now['updated'])} of {int(now['results'])}")
+        st.markdown(charts.trend_legend_html(C, tr_status, split), unsafe_allow_html=True)
+
+        names = history.order(counts, tr_sort, by=by)
+        month_list = sorted(hv["month"].unique())
+        cols = None
+        for i, name in enumerate(names):
+            if i % per_row == 0:
+                cols = st.columns(per_row)
+            c = counts[counts[by] == name]
+            cn = c.iloc[-1]
+            org, _, area = name.partition(" · ") if by == "service_unit" else (name, "", "")
+            title = f"{name}<br><sup>{int(cn['adverse'])} adverse, {int(cn['watch'])} watch now · " \
+                    f"{int(cn['updated'])} of {int(cn['results'])} results updated in {last:%b %Y}</sup>"
+            key = f"tr_chart_{name}"
+            fig, keys = charts.signal_blocks(hv[hv[by] == name], month_list, C, tr_status, split, title)
+            with cols[i % per_row]:
+                st.plotly_chart(fig, width="stretch", key=key, on_select=partial(_open_detail, key, keys),
+                                selection_mode="points")
+                f = {"org": [org]} | ({"service": [area]} if area else {}) | ({"domain": tr_dom} if tr_dom else {})
+                href = drilldown.link(KEEP, CHARTS_TAB, f)
+                st.markdown(f'<div style="font-size:.8rem;margin:-.8rem 0 .6rem">'
+                            f'<a href="{html.escape(href)}" target="_self">Open all of {html.escape(name)} in '
+                            f'{CHARTS_TAB}</a></div>', unsafe_allow_html=True)
+        st.plotly_chart(charts.updates_chart(allc, C), width="stretch", key="tr_updates")
+        st.caption("Dark: results whose latest period changed since the month before. Grey: the same result carried "
+                   "forward. Monthly sources (A&E, cancer, RTT, diagnostics, HCAI) update most months; annual "
+                   "surveys, ratings and registry figures stay grey for long stretches.")
+    with st.expander("How this works, and what a click sets"):
+        st.markdown(open(ctx.root / "docs" / "signal-trends.md").read())
+
+# --------------------------------------------------------------------------- indicator charts (click-through)
+with tab_charts:
+    D = drilldown
+    st.markdown(f"<style>{D.css(C)}</style>", unsafe_allow_html=True)
+    st.subheader("Indicator charts")
+    pool = D.annotate(view)
+    K = D.KEYS
+    crumb_slot = st.empty()
+
+    def ms(col, label, options, key, default=None, fmt=str, help=None):  # noqa: A002
+        return col.multiselect(label, options, default=default or [], key=K[key], bind="query-params",
+                               format_func=fmt, placeholder="All", help=help)
+
+    r1 = st.columns(4)
+    f = {
+        "org": ms(r1[0], "Organisation", sorted(pool["org"].dropna().unique()), "org"),
+        "service": ms(r1[1], "Service area", sorted(pool["service"].dropna().unique()), "service",
+                      help="With Organisation, picks one service, e.g. UHCW + Orthopaedics."),
+        "domain": ms(r1[2], "Domain", [d for d in S["domains"] if d in set(pool["domain"])], "domain"),
+        "type": ms(r1[3], "Donabedian type", [t for t in S["types"] if t in set(pool["type"])], "type"),
+    }
+    r2 = st.columns(4)
+    f["status"] = ms(r2[0], "Status", D.CHARTED, "status", D.DEFAULT_STATUSES, lambda k: D.STATUS_LABEL[k],
+                     "What an Overview cell counts, apart from Missing (no data, so nothing to chart).")
+    f["raised_by"] = ms(r2[1], "Signal raised by", list(D.RAISED_BY), "raised_by", fmt=lambda k: D.RAISED_BY[k],
+                        help="National position (funnel, published band, registry or gap to comparator) or local "
+                             "change (SPC special cause, concern). Adverse always comes from national position.")
+    f["chart"] = ms(r2[2], "Chart available", list(D.CHARTS), "chart", fmt=lambda k: D.CHARTS[k],
+                    help="Pick SPC chart to see only indicators with a long enough series for an SPC chart.")
+    f["stale"] = r2[3].radio("Out of date", list(D.STALE), format_func=lambda k: D.STALE[k], horizontal=True,
+                             key=K["stale"], bind="query-params")
+    r3 = st.columns([2, 2, 1])
+    f["search"] = r3[0].text_input("Search indicator, organisation, site or service", key=K["search"],
+                                   bind="query-params")
+    sort_by = r3[1].selectbox("Sort", list(D.SORTS), format_func=lambda k: D.SORTS[k], key=K["sort"],
+                              bind="query-params")
+    limit = r3[2].selectbox("Show", D.LIMITS, index=1, format_func=lambda n: "All" if n == 0 else f"First {n}",
+                            key=K["limit"], bind="query-params")
+
+    picked = ([f"{f['org'][0]} · {f['service'][0]}"] if len(f["org"]) == 1 and len(f["service"]) == 1 else
+              [v for k in ("org", "service") for v in f[k]]) + [v for k in ("domain", "type") for v in f[k]]
+    back, reset = D.link(KEEP, OVERVIEW_TAB, {}), D.link(KEEP, CHARTS_TAB, {})
+    crumb = (f"Showing <b>{html.escape(' · '.join(picked))}</b>. " if picked else
+             "Click a cell in the Overview to open its indicators here, or set the filters yourself. ")
+    crumb_slot.markdown(f'<div class="dd-crumb">{crumb}<a href="{html.escape(back)}" target="_self">Back to '
+                        f'Overview</a> · <a href="{html.escape(reset)}" target="_self">Reset filters</a></div>',
+                        unsafe_allow_html=True)
+
+    hits = D.sort(D.apply_filters(pool[pool["status"].isin(D.CHARTED)], f), sort_by, S["domains"], S["types"])
+    no_data = D.apply_filters(pool[pool["status"].isin(["missing", "closed"])],
+                              {k: v for k, v in f.items() if k in ("org", "service", "domain", "type", "search")})
+    counts = hits["status"].value_counts()
+    st.markdown(" &nbsp; ".join(
+        f'<span class="{k}">{D.STATUS_ICON[k]} {int(counts.get(k, 0))} {D.STATUS_LABEL[k].lower()}</span>'
+        for k in D.CHARTED if counts.get(k, 0)) + (f' &nbsp; <span class="muted">○ {len(no_data)} with no data '
+                                                     f'(listed at the end)</span>' if len(no_data) else ""),
+                unsafe_allow_html=True)
+    shown = hits if limit == 0 else hits.head(limit)
+    if len(shown) < len(hits):
+        st.caption(f"Showing the first {len(shown)} of {len(hits)}. Change **Show** to see more.")
+    if not len(hits):
+        st.info("No indicators match these filters.")
+
+    last_group = None
+    for idx, x in shown.iterrows():
+        g = D.group_label(x, sort_by)
+        if g and g != last_group:
+            st.markdown(f'<div class="dd-group">{html.escape(g)}</div>', unsafe_allow_html=True)
+            last_group = g
+        detail_href = D.link(KEEP, DETAIL_TAB, {}) + "&" + urlencode({"indicator": x["indicator_id"],
+                                                                       "org": x["org_code"]})
+        st.markdown(D.card_header(x, C, detail_href, fmt_value), unsafe_allow_html=True)
+        series = observations[(observations["org_code"] == x["org_code"]) & (observations["site"] == x["site"]) &
+                              (observations["indicator_id"] == x["indicator_id"])].sort_values("period_end")
+        figs = []
+        ld, nd = x["local_detail"] or {}, x["national_detail"] or {}
+        if x["chart"] == "spc":
+            dates = list(series.dropna(subset=["value"])["period_end"])
+            figs.append(charts.control_chart(dates, ld, x["local_method"], C, x["polarity"], x["unit"], height=260))
+        if x["national_method"] in ("funnel_proportion", "funnel_rate") and "p0" in nd:
+            pp, k_, n_ = D.national_pool(x, observations, peers, ctx.indicators)
+            figs.append(charts.funnel(nd, pp, x["org_code"], x["org"], C, target=(k_, n_), height=260,
+                                      title="National position: funnel against England"))
+        if x["chart"] != "spc" and len(series) > 1:
+            figs.append(charts.trend(series, C, x["unit"], height=260))
+        if not figs:
+            # A single published value: compare it with the published comparator and with the same
+            # indicator elsewhere in the area, which is all the public snapshot holds.
+            same = signals[(signals["indicator_id"] == x["indicator_id"]) & signals["status"].isin(D.CHARTED)]
+            if same["value"].notna().any():
+                figs.append(charts.comparison_strip(same, idx, C, x["unit"], x["polarity"], x["comparator_value"],
+                                                    x["comparator_label"] or ""))
+        if figs:
+            cols = st.columns(2)
+            for i, fig in enumerate(figs[:2]):
+                cols[i].plotly_chart(fig, width="stretch", key=f"dd_{idx}_{i}")
+            if x["chart"] == "none":
+                den = series["denominator"].iloc[-1] if len(series) else None
+                extra = [f"{den:,.0f} records analysed" if den is not None and pd.notna(den) else "",
+                         f"[source]({x['source_url']})" if x.get("source_url") else ""]
+                cols[1].caption("Single published value, so no SPC or funnel. The dot plot shows this result against "
+                                + ("the published comparator and " if pd.notna(x["comparator_value"]) else "")
+                                + "the same indicator at other local organisations or sites. "
+                                + " · ".join(e for e in extra if e))
+        else:
+            st.caption("Single published value with nothing to compare it with; the status comes from the "
+                       "judgement above.")
+
+    if len(no_data):
+        with st.expander(f"○ {len(no_data)} expected measures with no data in this selection"):
+            st.dataframe(no_data[["status", "org", "name", "domain", "type", "service", "source"]]
+                         .assign(status=no_data["status"].map(D.STATUS_LABEL)), hide_index=True, width="stretch")
+
+    with st.expander("Filters, defaults and what a click sets"):
+        st.markdown(open(ctx.root / "docs" / "indicator-charts.md").read())
+
 
 # --------------------------------------------------------------------------- families
 with tab_families:
@@ -350,28 +613,39 @@ with tab_detail:
     if x["source_url"]:
         st.markdown(f"Source: [{x['source']}]({x['source_url']})")
 
-# --------------------------------------------------------------------------- coverage
-with tab_coverage:
-    st.subheader("What do we know, and what is missing?")
-    cat = ctx.catalogue.copy()
-    have = signals[~signals["status"].isin(["missing", "closed"])].groupby("catalogue_id")["org"].nunique()
-    cat["organisations with data"] = cat["id"].map(have).fillna(0).astype(int)
-    cat["indicators loaded"] = cat["id"].map(ctx.indicators.groupby("catalogue_id").size()).fillna(0).astype(int)
-    fam = st.selectbox("Family", ["All"] + sorted(cat["cluster"].unique()))
+# --------------------------------------------------------------------------- data dictionary (was Coverage)
+with tab_dictionary:
+    st.subheader("Data dictionary")
+    st.caption("Every catalogue measure and every indicator loaded: how it is measured, which way is better, how it is "
+               "judged, where it comes from and how many organisations have data. A measure with several loaded "
+               "indicators (for example NJR hip and knee ratios) has one row per indicator.")
+    dd = dictionary.build(ctx.catalogue, ctx.indicators, signals)
+    f = st.columns([2, 1, 1, 2])
+    fam = f[0].selectbox("Family", ["All"] + sorted(ctx.catalogue["cluster"].unique()), key="dict_family")
+    dom = f[1].selectbox("Domain", ["All"] + sorted(dd["Domain"].dropna().unique()), key="dict_domain")
+    status = f[2].selectbox("Data status", ["All"] + sorted(dd["Data status"].unique()), key="dict_status")
+    q = f[3].text_input("Search", key="dict_q")
     if fam != "All":
-        cat = cat[cat["cluster"] == fam]
-    a, b, c3 = st.columns(3)
-    a.metric("Catalogue measures", len(cat))
-    b.metric("With any data loaded", int((cat["organisations with data"] > 0).sum()))
-    c3.metric("Available to the team, no data yet",
-              int((cat["available_to_team"].str.startswith("Yes") & (cat["organisations with data"] == 0)).sum()),
+        dd = dd[dd["Family"] == fam]
+    if dom != "All":
+        dd = dd[dd["Domain"] == dom]
+    if status != "All":
+        dd = dd[dd["Data status"] == status]
+    if q.strip():
+        dd = dd[dd.astype(str).apply(" ".join, axis=1).str.lower().str.contains(q.strip().lower(), regex=False)]
+    measures = dd.drop_duplicates("Catalogue ID")
+    a, b, c3, d4 = st.columns(4)
+    a.metric("Catalogue measures", measures["Catalogue ID"].nunique())
+    b.metric("Measures with data loaded", int(dd.loc[dd["Data status"] == "Loaded", "Catalogue ID"].nunique()))
+    c3.metric("Indicators loaded", int((dd["Indicator loaded"] != "").sum()))
+    c3_quick = measures[(measures["Data status"] == "Not loaded") &
+                        measures["Available to team"].fillna("").str.startswith("Yes")]
+    d4.metric("Available to the team, no data yet", len(c3_quick),
               help="Quick wins: measures the team can already access that have no adapter yet.")
-    st.dataframe(cat[["id", "indicator", "cluster", "domain", "donabedian", "phase", "source", "access", "available_to_team",
-                      "frequency",
-                      "signal_method", "organisations with data", "indicators loaded"]],
-                 hide_index=True, width="stretch")
+    st.dataframe(dd, hide_index=True, width="stretch", height=560)
+    st.download_button("Download as CSV", dd.to_csv(index=False).encode(), "data_dictionary.csv", "text/csv")
     stale = signals[signals["stale"].fillna(False).astype(bool)]
-    st.markdown(f"**Out of date:** {len(stale)} indicator results are older than their catalogue staleness rule.")
+    st.markdown(f"**Out of date:** {len(stale)} indicator results are older than their staleness rule.")
     if len(stale):
         st.dataframe(stale[["org", "site", "name", "period_label", "age_days", "source"]], hide_index=True,
                      width="stretch")
