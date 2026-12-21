@@ -10,6 +10,9 @@ from qhorizon.schema import conform
 from qhorizon.signals import engine
 
 
+NOT_PROVIDERS = {"TOTAL", "ENGLAND", "ENG"}
+
+
 @dataclass
 class Results:
     ctx: config.Context
@@ -36,5 +39,8 @@ def run(ctx: config.Context | None = None) -> Results:
     peers_df = pd.concat(peers, ignore_index=True) if peers else pd.DataFrame(
         columns=["indicator_id", "period_end", "org_code", "org_name", "numerator", "denominator"])
     peers_df["period_end"] = pd.to_datetime(peers_df["period_end"])
+    # National totals (e.g. the "TOTAL" row in the A&E monthly CSV) are not providers: keeping
+    # them in the funnel pool double-counts England and inflates both the mean and overdispersion.
+    peers_df = peers_df[~peers_df["org_code"].astype(str).str.strip().str.upper().isin(NOT_PROVIDERS)]
     signals = engine.score(ctx, observations, peers_df)
     return Results(ctx, observations, peers_df, signals, warnings)

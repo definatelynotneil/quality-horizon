@@ -5,11 +5,12 @@ Run locally with:  streamlit run streamlit_app.py
 from __future__ import annotations
 
 import html
+from urllib.parse import urlencode
 
 import pandas as pd
 import streamlit as st
 
-from qhorizon import breadth, breadth_view, charts, config, pipeline, small_multiples, summary
+from qhorizon import breadth, breadth_view, charts, config, drilldown, pipeline, small_multiples, summary
 from qhorizon.signals.engine import COMBINE_NOTE
 
 st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide")
@@ -47,18 +48,27 @@ st.markdown(
 )
 
 # --------------------------------------------------------------------------- sidebar
+# Sidebar widgets are bound to URL query parameters so a click-through link (or a shared URL)
+# keeps the same sidebar settings.
+def _icb_changed():
+    pool = ctx.organisations if st.session_state["icb"] == "All" else \
+        ctx.organisations[ctx.organisations["icb_name"] == st.session_state["icb"]]
+    st.session_state["orgs"] = pool["short_name"].tolist()
+
+
 with st.sidebar:
     st.header("Filters")
     icbs = ["All"] + sorted(ctx.organisations["icb_name"].unique())
-    icb = st.selectbox("ICB", icbs)
+    icb = st.selectbox("ICB", icbs, key="icb", bind="query-params", on_change=_icb_changed)
     org_pool = ctx.organisations if icb == "All" else ctx.organisations[ctx.organisations["icb_name"] == icb]
-    orgs = st.multiselect("Organisations", org_pool["short_name"].tolist(), default=org_pool["short_name"].tolist())
+    orgs = st.multiselect("Organisations", org_pool["short_name"].tolist(), default=org_pool["short_name"].tolist(),
+                          key="orgs", bind="query-params")
     services = ["All"] + sorted(signals.loc[~signals["status"].isin(["missing", "closed"]), "service"].dropna().unique())
-    service = st.selectbox("Service", services,
+    service = st.selectbox("Service", services, key="service", bind="query-params",
                            help="Missing measures come from the catalogue and are shown only when Service is All.")
-    rows_by = st.radio("Rows", ["Organisation", "ICB", "Service"], horizontal=True)
-    show_missing = st.toggle("Count missing measures", value=True)
-    show_closed = st.toggle("Show closed-data measures", value=False,
+    rows_by = st.radio("Rows", ["Organisation", "ICB", "Service"], horizontal=True, key="rows", bind="query-params")
+    show_missing = st.toggle("Count missing measures", value=True, key="missing", bind="query-params")
+    show_closed = st.toggle("Show closed-data measures", value=False, key="closed", bind="query-params",
                             help="Measures that exist in closed datasets (e.g. Model NHS), out of scope for the public prototype.")
     st.caption(f"Out-of-date checks are measured from {ctx.as_of:%d %b %Y}.")
 
@@ -76,8 +86,12 @@ st.caption(S["area_name"])
 for w in warnings:
     st.warning(w)
 
-tab_overview, tab_overview2, tab_families, tab_breadth, tab_detail, tab_coverage, tab_method = st.tabs(
-    ["Overview", "Overview v2", "Families", "Signal breadth", "Indicator detail", "Coverage", "Method"])
+CHARTS_TAB, DETAIL_TAB = "Indicator charts", "Indicator detail"
+tab_overview, tab_overview2, tab_charts, tab_families, tab_breadth, tab_detail, tab_coverage, tab_method = st.tabs(
+    ["Overview", "Overview v2", CHARTS_TAB, "Families", "Signal breadth", DETAIL_TAB, "Coverage", "Method"],
+    key="tab", bind="query-params")
+# Sidebar query parameters to carry through every in-app link.
+KEEP = [(k, v) for k in st.query_params for v in st.query_params.get_all(k)]
 
 
 def fmt_value(v, unit):
@@ -169,15 +183,122 @@ with tab_overview2:
     st.subheader("Quality matrix at a glance")
     st.caption("Each cell is one row × domain × Donabedian type. Columns count indicator results by status on one "
                "scale shared by every cell, so heights compare across the whole grid. The cell background uses the "
-               "same tint as Overview, set by the worst status in the cell. Hover a cell for its counts.")
+               "same tint as Overview, set by the worst status in the cell. Hover a cell for its counts. "
+               f"**Click a cell** to see its indicators as charts in the {CHARTS_TAB} tab; click a row name to see "
+               "the whole row.")
     st.markdown(small_multiples.legend_html(C, show_closed), unsafe_allow_html=True)
     g2 = summary.grid(view, row_col, S["domains"], S["types"])
+
+    def cell_href(rv, d, t):
+        return drilldown.link(KEEP, CHARTS_TAB, drilldown.cell_filters(
+            row_col, rv, d, t, ctx.organisations, service))
+
     st.markdown(small_multiples.matrix_html(g2, row_col, sorted(view[row_col].dropna().unique()), S["domains"],
-                                            S["types"], C, TINT, show_closed), unsafe_allow_html=True)
+                                            S["types"], C, TINT, show_closed, href=cell_href),
+                unsafe_allow_html=True)
     st.caption("Unassessed: data is loaded but no statistical test could be applied (for example too few time points "
                "or no comparator). Missing: a public catalogue measure expected for this kind of organisation with no "
                "data loaded. A dashed plum border marks a cell with nothing assessed. Switch off \"Count missing "
                "measures\" in the sidebar to see only results with data loaded, which also rescales the columns.")
+
+# --------------------------------------------------------------------------- indicator charts (click-through)
+with tab_charts:
+    D = drilldown
+    st.markdown(f"<style>{D.css(C)}</style>", unsafe_allow_html=True)
+    st.subheader("Indicator charts")
+    pool = D.annotate(view)
+    K = D.KEYS
+    crumb_slot = st.empty()
+
+    def ms(col, label, options, key, default=None, fmt=str, help=None):
+        return col.multiselect(label, options, default=default or [], key=K[key], bind="query-params",
+                               format_func=fmt, placeholder="All", help=help)
+
+    r1 = st.columns(4)
+    f = {
+        "org": ms(r1[0], "Organisation", sorted(pool["org"].dropna().unique()), "org"),
+        "service": ms(r1[1], "Service", sorted(pool["service"].dropna().unique()), "service"),
+        "domain": ms(r1[2], "Domain", [d for d in S["domains"] if d in set(pool["domain"])], "domain"),
+        "type": ms(r1[3], "Donabedian type", [t for t in S["types"] if t in set(pool["type"])], "type"),
+    }
+    r2 = st.columns(4)
+    f["status"] = ms(r2[0], "Status", D.CHARTED, "status", D.DEFAULT_STATUSES, lambda k: D.STATUS_LABEL[k],
+                     "What the Overview v2 cell counts, apart from Missing (no data, so nothing to chart).")
+    f["raised_by"] = ms(r2[1], "Signal raised by", list(D.RAISED_BY), "raised_by", fmt=lambda k: D.RAISED_BY[k],
+                        help="National position (funnel, published band, registry or gap to comparator) or local "
+                             "change (SPC special cause, concern). Adverse always comes from national position.")
+    f["chart"] = ms(r2[2], "Chart available", list(D.CHARTS), "chart", fmt=lambda k: D.CHARTS[k],
+                    help="Pick SPC chart to see only indicators with a long enough series for an SPC chart.")
+    f["stale"] = r2[3].radio("Out of date", list(D.STALE), format_func=lambda k: D.STALE[k], horizontal=True,
+                             key=K["stale"], bind="query-params")
+    r3 = st.columns([2, 2, 1])
+    f["search"] = r3[0].text_input("Search indicator, organisation, site or service", key=K["search"],
+                                   bind="query-params")
+    sort_by = r3[1].selectbox("Sort", list(D.SORTS), format_func=lambda k: D.SORTS[k], key=K["sort"],
+                              bind="query-params")
+    limit = r3[2].selectbox("Show", D.LIMITS, index=1, format_func=lambda n: "All" if n == 0 else f"First {n}",
+                            key=K["limit"], bind="query-params")
+
+    picked = [v for k in ("org", "service", "domain", "type") for v in f[k]]
+    back, reset = D.link(KEEP, "Overview v2", {}), D.link(KEEP, CHARTS_TAB, {})
+    crumb = (f"Showing <b>{html.escape(' · '.join(picked))}</b>. " if picked else
+             "Click a cell in Overview v2 to open its indicators here, or set the filters yourself. ")
+    crumb_slot.markdown(f'<div class="dd-crumb">{crumb}<a href="{html.escape(back)}" target="_self">Back to '
+                        f'Overview v2</a> · <a href="{html.escape(reset)}" target="_self">Reset filters</a></div>',
+                        unsafe_allow_html=True)
+
+    hits = D.sort(D.apply_filters(pool[pool["status"].isin(D.CHARTED)], f), sort_by, S["domains"], S["types"])
+    no_data = D.apply_filters(pool[pool["status"].isin(["missing", "closed"])],
+                              {k: v for k, v in f.items() if k in ("org", "service", "domain", "type", "search")})
+    counts = hits["status"].value_counts()
+    st.markdown(" &nbsp; ".join(
+        f'<span class="{k}">{D.STATUS_ICON[k]} {int(counts.get(k, 0))} {D.STATUS_LABEL[k].lower()}</span>'
+        for k in D.CHARTED if counts.get(k, 0)) + (f' &nbsp; <span class="muted">○ {len(no_data)} with no data '
+                                                     f'(listed at the end)</span>' if len(no_data) else ""),
+                unsafe_allow_html=True)
+    shown = hits if limit == 0 else hits.head(limit)
+    if len(shown) < len(hits):
+        st.caption(f"Showing the first {len(shown)} of {len(hits)}. Change **Show** to see more.")
+    if not len(hits):
+        st.info("No indicators match these filters.")
+
+    last_group = None
+    for idx, x in shown.iterrows():
+        g = D.group_label(x, sort_by)
+        if g and g != last_group:
+            st.markdown(f'<div class="dd-group">{html.escape(g)}</div>', unsafe_allow_html=True)
+            last_group = g
+        detail_href = D.link(KEEP, DETAIL_TAB, {}) + "&" + urlencode({"indicator": x["indicator_id"],
+                                                                       "org": x["org_code"]})
+        st.markdown(D.card_header(x, C, detail_href, fmt_value), unsafe_allow_html=True)
+        series = observations[(observations["org_code"] == x["org_code"]) & (observations["site"] == x["site"]) &
+                              (observations["indicator_id"] == x["indicator_id"])].sort_values("period_end")
+        figs = []
+        ld, nd = x["local_detail"] or {}, x["national_detail"] or {}
+        if x["chart"] == "spc":
+            dates = list(series.dropna(subset=["value"])["period_end"])
+            figs.append(charts.control_chart(dates, ld, x["local_method"], C, x["polarity"], x["unit"], height=260))
+        if x["national_method"] in ("funnel_proportion", "funnel_rate") and "p0" in nd:
+            pp, k_, n_ = D.national_pool(x, observations, peers, ctx.indicators)
+            figs.append(charts.funnel(nd, pp, x["org_code"], x["org"], C, target=(k_, n_), height=260,
+                                      title="National position: funnel against England"))
+        if x["chart"] != "spc" and len(series) > 1:
+            figs.append(charts.trend(series, C, x["unit"], height=260))
+        if figs:
+            cols = st.columns(2)
+            for i, fig in enumerate(figs[:2]):
+                cols[i].plotly_chart(fig, width="stretch", key=f"dd_{idx}_{i}")
+        else:
+            st.caption("Single published value, so there is no chart; the status comes from the judgement above.")
+
+    if len(no_data):
+        with st.expander(f"○ {len(no_data)} expected measures with no data in this selection"):
+            st.dataframe(no_data[["status", "org", "name", "domain", "type", "service", "source"]]
+                         .assign(status=no_data["status"].map(D.STATUS_LABEL)), hide_index=True, width="stretch")
+
+    with st.expander("Filters, defaults and what a click sets"):
+        st.markdown(open(ctx.root / "docs" / "indicator-charts.md").read())
+
 
 # --------------------------------------------------------------------------- families
 with tab_families:
