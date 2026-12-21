@@ -78,3 +78,8 @@ breadth:
   level_states: [adverse, watch]    # national states that count as a level signal
   story_cut: 0.75                   # signals closer than this (1 - r) on the tree are one story
   null_draws: 1000
+
+# Signal trends tab: statuses rebuilt at each past month end (scripts/build_signal_history.py).
+history:
+  dir: data/derived/history
+  months: 24

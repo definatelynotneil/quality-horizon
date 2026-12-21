@@ -5,12 +5,13 @@ Run locally with:  streamlit run streamlit_app.py
 from __future__ import annotations
 
 import html
+from functools import partial
 from urllib.parse import urlencode
 
 import pandas as pd
 import streamlit as st
 
-from qhorizon import breadth, breadth_view, charts, config, dictionary, drilldown, pipeline, small_multiples, summary
+from qhorizon import breadth, breadth_view, charts, config, dictionary, drilldown, history, pipeline, small_multiples, summary
 from qhorizon.signals.engine import COMBINE_NOTE
 
 st.set_page_config(page_title="Quality horizon", page_icon="🔭", layout="wide")
@@ -86,9 +87,9 @@ st.caption(S["area_name"])
 for w in warnings:
     st.warning(w)
 
-OVERVIEW_TAB, CHARTS_TAB, DETAIL_TAB = "Overview", "Indicator charts", "Indicator detail"
-tab_overview, tab_charts, tab_detail, tab_dictionary, tab_method, tab_experiments = st.tabs(
-    [OVERVIEW_TAB, CHARTS_TAB, DETAIL_TAB, "Data dictionary", "Method", "Experiments"],
+OVERVIEW_TAB, CHARTS_TAB, DETAIL_TAB = "Overview", "Indicator charts", "Single indicator view"
+tab_overview, tab_trends, tab_charts, tab_detail, tab_dictionary, tab_method, tab_experiments = st.tabs(
+    [OVERVIEW_TAB, "Signal trends", CHARTS_TAB, DETAIL_TAB, "Data dictionary", "Method", "Experiments"],
     key="tab", bind="query-params")
 with tab_experiments:
     st.caption("Earlier and experimental views, kept for comparison. They use the same sidebar filters.")
@@ -174,12 +175,12 @@ with tab_archive:
         "Domain": table["domain"], "Type": table["type"], "Out of date": table["stale"].map({True: "◷", False: ""}),
         "Source": table["source"],
     })
-    st.caption(f"{len(shown)} rows. Select a row to open it in Indicator detail.")
+    st.caption(f"{len(shown)} rows. Select a row to open it in Single indicator view.")
     ev = st.dataframe(shown, hide_index=True, width="stretch", on_select="rerun",
                       selection_mode="single-row", key="explore")
     if ev and ev.selection.rows:
         st.session_state["detail_key"] = table.index[ev.selection.rows[0]]
-        st.info("Opened in the **Indicator detail** tab.")
+        st.info("Opened in the **Single indicator view** tab.")
 
 # --------------------------------------------------------------------------- overview: small multiples matrix
 with tab_overview:
@@ -204,6 +205,115 @@ with tab_overview:
                "or no comparator). Missing: a public catalogue measure expected for this kind of organisation with no "
                "data loaded. A dashed plum border marks a cell with nothing assessed. Switch off \"Count missing "
                "measures\" in the sidebar to see only results with data loaded, which also rescales the columns.")
+
+# --------------------------------------------------------------------------- signal trends
+@st.cache_data(show_spinner=False)
+def signal_history(months: int):
+    folder = ctx.root / S.get("history", {}).get("dir", "data/derived/history")
+    fp = history.fingerprint(observations, S)
+    h = history.load(folder, fp, months)
+    if h is None:
+        bar = st.progress(0.0, "Rebuilding past months' signals (about 40 seconds; run "
+                               "scripts/build_signal_history.py to save this)…")
+        h = history.build(ctx, observations, peers, months, progress=lambda f: bar.progress(f))
+        bar.empty()
+        try:
+            history.save(h, folder, fp)
+        except OSError:
+            pass
+    return h
+
+
+def _open_in_charts(chart_key: str, svc: str, domains: list[str]):
+    """Click on a Signal trends column: open Indicator charts for that service and status."""
+    pts = st.session_state[chart_key].selection.get("points", [])
+    status = None
+    if pts:
+        status = charts.TREND_TRACES[pts[0].get("curve_number", 0)][0]
+    defaults = {"dd_org": [], "dd_type": [], "dd_raised": [], "dd_chart": [], "dd_stale": "include",
+                "dd_q": "", "dd_sort": drilldown.DEFAULT_SORT, "dd_n": 25}
+    for k, v in defaults.items():
+        st.session_state[k] = v
+    st.session_state["dd_service"] = [svc]
+    st.session_state["dd_domain"] = list(domains)
+    st.session_state["dd_status"] = [status] if status else list(drilldown.DEFAULT_STATUSES)
+    st.session_state["tab"] = CHARTS_TAB
+
+
+with tab_trends:
+    H = S.get("history", {})
+    st.subheader("How have signals changed?")
+    st.caption("Each chart shows one service: the adverse and watch signals the dashboard would have shown at each "
+               "month end, using only data whose period had ended by then. Solid = the result had new data that "
+               "month; faded = unchanged since the month before (carried forward). **Click a column** to open that "
+               "service's indicators in Indicator charts.")
+    tc = st.columns([2, 2, 1.4, 1, 1.6])
+    months = tc[4].selectbox("Months", [12, 24], index=1 if int(H.get("months", 24)) >= 24 else 0, key="tr_months",
+                             bind="query-params")
+    hist = signal_history(int(H.get("months", 24)))
+    hv = hist[hist["org"].isin(orgs)]
+    if service != "All":
+        hv = hv[hv["service"] == service]
+    hv = hv[hv["month"] >= sorted(hv["month"].unique())[-months]] if len(hv) else hv
+    svc_options = sorted(hv["service"].dropna().unique())
+    tr_svc = tc[0].multiselect("Service", svc_options, key="tr_service", bind="query-params", placeholder="All")
+    tr_dom = tc[1].multiselect("Domain", [d for d in S["domains"] if d in set(hv["domain"])], key="tr_domain",
+                               bind="query-params", placeholder="All")
+    tr_status = tc[2].multiselect("Signals", ["adverse", "watch"], default=["adverse", "watch"], key="tr_status",
+                                  bind="query-params", format_func=lambda k: drilldown.STATUS_LABEL[k])
+    split = tc[3].toggle("Split by update", value=True, key="tr_split", bind="query-params")
+    tc2 = st.columns([2, 1, 3])
+    tr_sort = tc2[0].selectbox("Sort services", list(history.SORTS), format_func=lambda k: history.SORTS[k],
+                               key="tr_sort", bind="query-params")
+    per_row = tc2[1].selectbox("Charts per row", [1, 2, 3], index=1, key="tr_cols", bind="query-params")
+    if tr_svc:
+        hv = hv[hv["service"].isin(tr_svc)]
+    if tr_dom:
+        hv = hv[hv["domain"].isin(tr_dom)]
+    if not len(hv):
+        st.info("No results for these filters.")
+    else:
+        counts = history.monthly_counts(hv)
+        allc = history.monthly_counts(hv.assign(all="All"), by="all")
+        last = hv["month"].max()
+        t = history.transitions(hv, last)
+        m = st.columns(4)
+        now = allc.iloc[-1]
+        m[0].metric(f"Adverse at {last:%b %Y}", int(now["adverse"]),
+                    delta=int(now["adverse"] - allc.iloc[-2]["adverse"]) if len(allc) > 1 else None,
+                    delta_color="inverse", help="Change from the month before.")
+        m[1].metric(f"Watch at {last:%b %Y}", int(now["watch"]),
+                    delta=int(now["watch"] - allc.iloc[-2]["watch"]) if len(allc) > 1 else None, delta_color="inverse")
+        m[2].metric("New / continuing / resolved", f"{t['new']} / {t['continuing']} / {t['resolved']}",
+                    help="Adverse or watch signals this month that were not signals last month (new), were "
+                         "(continuing), or signals last month that are not now (resolved).")
+        m[3].metric("Results with new data this month", f"{int(now['updated'])} of {int(now['results'])}")
+
+        order = history.order(counts, tr_sort)
+        cols = None
+        for i, svc in enumerate(order):
+            if i % per_row == 0:
+                cols = st.columns(per_row)
+            c = counts[counts["service"] == svc]
+            cn = c.iloc[-1]
+            title = f"{svc} · {int(cn['adverse'])} adverse, {int(cn['watch'])} watch now"
+            key = f"tr_chart_{svc}"
+            with cols[i % per_row]:
+                st.plotly_chart(charts.signal_trend(c, C, tr_status, split, title), width="stretch", key=key,
+                                on_select=partial(_open_in_charts, key, svc, tr_dom),
+                                selection_mode="points")
+                href = drilldown.link(KEEP, CHARTS_TAB, {"service": [svc]} | ({"domain": tr_dom} if tr_dom else {}))
+                st.markdown(f'<div style="font-size:.8rem;margin-top:-.6rem">{int(cn["updated"])} of '
+                            f'{int(cn["results"])} results had new data in {last:%b %Y} · '
+                            f'<a href="{html.escape(href)}" target="_self">Open in {CHARTS_TAB}</a></div>',
+                            unsafe_allow_html=True)
+        st.plotly_chart(charts.updates_chart(allc, C), width="stretch", key="tr_updates")
+        st.caption("Dark: results whose latest period changed since the month before. Grey: the same result carried "
+                   "forward. Monthly sources (A&E, cancer, RTT, diagnostics, HCAI) update most months; annual "
+                   "surveys, ratings and registry figures stay grey for long stretches.")
+    with st.expander("How this works, and what a click sets"):
+        st.markdown(open(ctx.root / "docs" / "signal-trends.md").read())
+
 
 # --------------------------------------------------------------------------- indicator charts (click-through)
 with tab_charts:

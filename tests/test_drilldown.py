@@ -49,3 +49,16 @@ def test_data_dictionary_covers_catalogue_and_indicators():
     d = dictionary.build(r.ctx.catalogue, r.ctx.indicators, r.signals)
     assert set(d["Catalogue ID"]) == set(r.ctx.catalogue["id"]) | set(r.ctx.indicators["catalogue_id"])
     assert (d["Indicator loaded"] != "").sum() == len(r.ctx.indicators)
+
+
+def test_signal_history_matches_today_and_marks_updates():
+    from qhorizon import history
+    r = pipeline.run(config.load(as_of="2026-12-04"))
+    h = history.build(r.ctx, r.observations, r.peers, months=3)
+    assert h["month"].nunique() == 3
+    last = h[h["month"] == h["month"].max()]
+    now = r.signals[r.signals["status"].isin(history.DATA_STATUSES)]
+    assert (last["status"] == "adverse").sum() == (now["status"] == "adverse").sum()
+    c = history.monthly_counts(h)
+    assert len(c) == c["service"].nunique() * 3
+    assert (c["updated"] <= c["results"]).all()

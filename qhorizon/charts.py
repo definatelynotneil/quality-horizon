@@ -127,3 +127,53 @@ def comparison_strip(same: pd.DataFrame, me_index, colours: dict, unit: str, pol
     fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=False)
     fig.update_layout(showlegend=False, margin=dict(l=10, r=20, t=50, b=40))
     return fig
+
+
+def _fade(hex_colour: str, alpha: float) -> str:
+    h = hex_colour.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return f"rgba({r},{g},{b},{alpha})"
+
+
+# Trace order for signal_trend; the Signal trends click-through maps a clicked trace back to its status.
+TREND_TRACES = [("adverse", True), ("adverse", False), ("watch", True), ("watch", False)]
+
+
+def signal_trend(counts: pd.DataFrame, colours: dict, statuses: list[str], split: bool, title: str,
+                 height: int = 260) -> go.Figure:
+    """Monthly stacked columns of signals for one service. Solid = result updated that month,
+    faded = unchanged since the month before. ``counts`` is a history.monthly_counts slice."""
+    names = {"adverse": "Adverse", "watch": "Watch"}
+    base = {"adverse": colours["adverse"], "watch": colours["watch"]}
+    fig = go.Figure()
+    for status, upd in TREND_TRACES:
+        show = status in statuses and (split or upd)
+        y = (counts[f"{status}_updated"] if upd else counts[f"{status}_unchanged"]) if split else counts[status]
+        label = names[status] + ((" · updated" if upd else " · unchanged") if split else "")
+        fig.add_trace(go.Bar(
+            x=counts["month"], y=y if show else [0] * len(counts), name=label, visible=True if show else False,
+            marker=dict(color=base[status] if upd or not split else _fade(base[status], 0.35),
+                        line=dict(color=base[status], width=1)),
+            customdata=counts[["results", "updated"]],
+            hovertemplate="%{x|%b %Y}: %{y} " + label.lower()
+                          + "<br>%{customdata[1]} of %{customdata[0]} results updated this month<extra></extra>"))
+    fig.update_layout(barmode="stack", bargap=0.15, clickmode="event+select")
+    fig = _layout(fig, title, None, colours, None, "Signals", height)
+    fig.update_xaxes(tickformat="%b %y", dtick="M3")
+    fig.update_yaxes(rangemode="tozero", dtick=max(1, int(counts[[s for s in statuses]].sum(axis=1).max() // 4) or 1)
+                     if statuses else None)
+    fig.update_layout(showlegend=False, margin=dict(l=45, r=10, t=45, b=30))
+    return fig
+
+
+def updates_chart(counts: pd.DataFrame, colours: dict, height: int = 220) -> go.Figure:
+    """All results each month: updated vs unchanged since the month before."""
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=counts["month"], y=counts["updated"], name="Updated this month",
+                         marker_color=INK, hovertemplate="%{x|%b %Y}: %{y} updated<extra></extra>"))
+    fig.add_trace(go.Bar(x=counts["month"], y=counts["results"] - counts["updated"], name="Unchanged",
+                         marker_color="#C9C9C9", hovertemplate="%{x|%b %Y}: %{y} unchanged<extra></extra>"))
+    fig.update_layout(barmode="stack", bargap=0.15)
+    fig = _layout(fig, "Results with new data each month", None, colours, None, "Results", height)
+    fig.update_xaxes(tickformat="%b %y", dtick="M3")
+    return fig

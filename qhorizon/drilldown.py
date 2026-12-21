@@ -203,7 +203,7 @@ def card_header(row, colours: dict, detail_href: str, fmt) -> str:
         f'<div class="dd-why">{html.escape(why(row))}</div></div>'
         f'<div class="dd-side"><span class="dd-chip" style="background:{chip_bg};color:{chip_fg}">'
         f'{STATUS_ICON.get(status, "")} {html.escape(STATUS_LABEL.get(status, status))}</span>'
-        f'<a class="dd-open" href="{html.escape(detail_href)}" target="_self">Open in Indicator detail</a></div>'
+        f'<a class="dd-open" href="{html.escape(detail_href)}" target="_self">Open in Single indicator view</a></div>'
         f'</div>')
 
 
