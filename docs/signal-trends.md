@@ -22,13 +22,13 @@ service across organisations (Orthopaedics, Emergency care, Trust-wide, ...).
 | Filter | Default | Choices |
 |---|---|---|
 | Sidebar (ICB, organisations, service area) | as set | same as every tab |
-| One chart per | Service | Service or Organisation |
+| One chart per | Organisation | Organisation or Service |
 | Organisation | All | pick one to see each of its services |
 | Service area | All | any area with data |
 | Domain | All | Safety, Effectiveness, Experience |
 | Signals | Adverse and Watch | either or both |
 | Hatch carry-overs | On | off shows plain totals |
-| Sort | Most adverse now | Most adverse + watch now; Biggest rise over the last 3 months; Name A–Z |
+| Sort | Trust, then most adverse now | Most adverse now; Most adverse + watch now; Biggest rise over the last 3 months; Name A–Z |
 | Months | 24 | 12 or 24 |
 | Per row | 3 | 1 to 4 |
 

@@ -244,8 +244,8 @@ def _open_in_charts(chart_key: str, org: str | None, area: str | None, domains: 
 with tab_trends:
     H = S.get("history", {})
     st.subheader("How have signals changed?")
-    st.caption("One chart per service (a unit within an organisation, e.g. UHCW · Orthopaedics), or per "
-               "organisation. Each column is what the dashboard would have shown at that month end, using only data "
+    st.caption("One chart per organisation; switch to Service to see each unit within an organisation (e.g. "
+               "UHCW · Orthopaedics). Each column is what the dashboard would have shown at that month end, using only data "
                "whose period had ended by then. **Click a column** to open that service's indicators in Indicator "
                "charts.")
     hist = signal_history(int(H.get("months", 24)))
@@ -253,7 +253,7 @@ with tab_trends:
     if service != "All":
         hv = hv[hv["service"] == service]
     tc = st.columns([1.3, 2, 2, 2])
-    level = tc[0].radio("One chart per", ["Service", "Organisation"], key="tr_level", bind="query-params",
+    level = tc[0].radio("One chart per", ["Organisation", "Service"], key="tr_level", bind="query-params",
                         help="Service = organisation · service area, e.g. UHCW · Orthopaedics.")
     tr_org = tc[1].multiselect("Organisation", sorted(hv["org"].unique()), key="tr_org", bind="query-params",
                                placeholder="All", help="Pick one organisation to see each of its services.")

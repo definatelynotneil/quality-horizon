@@ -67,3 +67,11 @@ def test_signal_history_matches_today_and_marks_updates():
 def test_service_unit_click_sets_org_and_area():
     assert D.cell_filters("unit", "UHCW · Orthopaedics", "Safety", None) == {
         "org": ["UHCW"], "service": ["Orthopaedics"], "domain": ["Safety"]}
+
+
+def test_trend_sort_trust_then_adverse():
+    import pandas as pd
+    from qhorizon import history
+    m = pd.Timestamp("2026-10-31")
+    c = pd.DataFrame({"unit": ["B · x", "A · y", "A · z"], "month": [m] * 3, "adverse": [5, 0, 2], "watch": [0, 3, 0]})
+    assert history.order(c, "org_adverse") == ["A · z", "A · y", "B · x"]

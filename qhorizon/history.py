@@ -122,7 +122,7 @@ def transitions(h: pd.DataFrame, month: pd.Timestamp) -> dict:
     }
 
 
-SORTS = {"adverse_now": "Most adverse now", "signals_now": "Most adverse + watch now",
+SORTS = {"org_adverse": "Trust, then most adverse now", "adverse_now": "Most adverse now", "signals_now": "Most adverse + watch now",
          "rise": "Biggest rise over the last 3 months", "name": "Name A–Z"}
 
 
@@ -132,6 +132,11 @@ def order(counts: pd.DataFrame, how: str, by: str = "unit") -> list:
     names = sorted(counts[by].unique())
     if how == "name":
         return names
+    if how == "org_adverse":
+        adv = now["adverse"].reindex(names).fillna(0)
+        wat = now["watch"].reindex(names).fillna(0)
+        trust = (lambda n: n.partition(" · ")[0]) if by == "unit" else (lambda n: n)
+        return sorted(names, key=lambda n: (trust(n), -adv[n], -wat[n], n))
     if how == "rise":
         back = counts[counts["month"] == sorted(counts["month"].unique())[-4]].set_index(by) \
             if counts["month"].nunique() >= 4 else now
